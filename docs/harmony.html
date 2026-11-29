@@ -53,8 +53,10 @@
     <p class="lead">面向 HarmonyOS 手机、平板和鸿蒙电脑的 Minecraft Java 版启动器。基于 ArkTS 原生界面，保留 Java 运行时、版本安装、模组、整合包、账户、皮肤、服务器和日志能力。</p>
 
     <div class="notice">
-      <b>当前为未签名测试构建。</b><br>
-      鸿蒙手机/平板和鸿蒙电脑 HAP 不能直接安装到真机。需要先在 DevEco Studio 中配置签名，或使用 DevEco 模拟器运行。正式上架包会在华为 AppGallery Connect 完成发布签名后提供。
+      <b>当前为未签名测试构建，不能直接点按安装。</b><br>
+      HAP 不是 APK：手机文件管理器双击 HAP 不会安装。未签名 HAP 只适用于 DevEco 模拟器；真机必须使用华为开发者证书和 Profile 签名后，通过 DevEco Studio 或 <code>hdc install</code> 安装。正式上架包会在华为 AppGallery Connect 完成发布签名后提供。
+      <br><br>
+      如果手机是 HarmonyOS 4 或更低版本（兼容 Android），请直接安装 <a href="./android.html">EMCL Android APK</a>，不要使用 HAP。
     </div>
 
     <section class="grid">
@@ -90,10 +92,13 @@
         <li>安装 DevEco Studio 6.1.1 或更高版本。</li>
         <li>打开手机/平板或鸿蒙电脑的开发者模式与 USB 调试。</li>
         <li>在 DevEco Studio 中打开 EMCL Harmony 工程。</li>
-        <li>文件 → 项目结构 → 签名配置 → 自动生成签名。</li>
+        <li>文件 → 项目结构 → 签名配置 → 自动生成签名（需要登录华为开发者账号）。</li>
         <li>连接设备后点击运行，或使用 DevEco 模拟器安装。</li>
       </ol>
-      <p>没有 DevEco Studio 的用户请等待华为应用市场正式版。上架需要开发者实名认证和发布签名。</p>
+      <p>命令行安装已签名 HAP：</p>
+      <pre style="font-size:11px;background:#0B2B52;color:#EAF3FF;padding:12px;border-radius:8px;overflow:auto"><code>hdc install EMCL-Harmony-1.0.0-signed.hap</code></pre>
+      <p>常见错误：<code>9568289 signature verification failed</code> 表示 HAP 未签名或证书不被设备信任；<code>install failed due to grant request permissions failed</code> 通常是签名 Profile 与设备不匹配。这两种情况都需要重新生成华为签名，不能通过修改文件解决。</p>
+      <p>没有 DevEco Studio 或无法完成华为开发者认证的用户，请使用 Android APK 或等待华为应用市场正式版。上架需要开发者实名认证和发布签名。</p>
       <a class="btn ghost" href="./guides/index.html">查看使用说明</a>
     </section>
 
