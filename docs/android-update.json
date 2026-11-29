@@ -1,14 +1,15 @@
 {
-  "version": "1.0.0-beta2",
+  "version": "1.0.0-beta3",
   "releaseDate": "2026-11-29",
   "notes": [
     "正式包名 com.emcl.launcher",
     "EMCL 专属切角八边形按键",
     "Minecraft 1.20.1 可进入主菜单",
+    "设置页支持检查更新、下载并安装 APK",
     "修复 Java 运行时状态误报",
     "内置 Java 17 运行时"
   ],
   "url": "https://www.emcl.life/android.html",
   "downloadUrl": "https://www.emcl.life/downloads/android/EMCL-Android-1.0.0-beta.apk",
-  "sha256": "049FD8F56F1AE6C2D55FC3764E06AA57C2BFD5E15FC7C4D231BB7CFED55991CA"
+  "sha256": "547701EC4F47A10223019C52FDD6D5D645FBF5E78FA0D4DCF3E971B650A74A70"
 }
