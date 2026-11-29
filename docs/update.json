@@ -1,9 +1,11 @@
 {
   "version": "1.26.26.39",
-  "releaseDate": "2026-11-27",
+  "releaseDate": "2026-11-29",
   "notes": [
+    "Windows 安装版、便携版同步到 1.26.26.39",
+    "Windows 7 / 8 兼容版 x64 / x86 已更新",
+    "Microsoft Store 版本 1.26.39.0 已构建",
     "启动器内直接下载并安装更新",
-    "只提供安装包",
     "渲染辅助/OpenGL 检测"
   ],
   "url": "https://www.emcl.life/download.html",
