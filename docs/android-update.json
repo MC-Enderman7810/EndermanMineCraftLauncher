@@ -4,14 +4,14 @@
   "notes": [
     "首个正式签名版",
     "正式包名 com.emcl.launcher",
+    "首次启动自动安装 Java 17",
     "Minecraft 1.20.1 可进入主菜单",
     "EMCL 专属切角八边形按键",
     "离线账户用户名设置",
     "模组搜索、安装、列表与删除",
-    "官网公告与应用内更新",
-    "内置 Java 17 运行时"
+    "官网公告与应用内更新"
   ],
   "url": "https://www.emcl.life/android.html",
   "downloadUrl": "https://www.emcl.life/downloads/android/EMCL-Android-1.0.0.apk",
-  "sha256": "B563E48D65D9CE5BCCAF1C6BC750A437B081244D5D39AEB08CB3BD8F4D3F83C4"
+  "sha256": "5E891DAEECD689C7BF524B59B2BF30CC18284F99AE3CD46E47F35E0A23CC13AA"
 }
