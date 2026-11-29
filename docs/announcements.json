@@ -1,6 +1,16 @@
 {
   "announcements": [
     {
+      "id": "2026-11-29-emcl-android-beta5",
+      "title": "EMCL Android beta5 发布",
+      "body": "Android 原生版 beta5 已上线：正式包名 com.emcl.launcher、EMCL 专属切角八边形按键、离线账户、模组安装/删除、应用内检查更新和安装。Minecraft 1.20.1 已验证可进入主菜单。\n\n下载页已同时提供 Android APK、鸿蒙手机/平板 HAP 和鸿蒙电脑 HAP。",
+      "date": "2026-11-29",
+      "tag": "Android",
+      "kind": "update",
+      "pinned": true,
+      "url": "https://www.emcl.life/android.html"
+    },
+    {
       "id": "2026-10-31-emcl-1.26.26.09",
       "title": "EMCL 1.26.26.09 已发布",
       "body": "所有版本加入 Steve / Alex 模型选择。安装包改为 emcl.life 直接下载，不再跳转 GitHub。",
