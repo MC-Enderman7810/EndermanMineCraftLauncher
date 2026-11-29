@@ -1,17 +1,17 @@
 {
-  "version": "1.0.0-beta5",
+  "version": "1.0.0",
   "releaseDate": "2026-11-29",
   "notes": [
+    "首个正式签名版",
     "正式包名 com.emcl.launcher",
-    "EMCL 专属切角八边形按键",
     "Minecraft 1.20.1 可进入主菜单",
-    "新增离线账户用户名设置",
-    "资源页新增已安装模组列表和删除",
-    "设置页支持检查更新、下载并安装 APK",
-    "修复 Java 运行时状态误报",
+    "EMCL 专属切角八边形按键",
+    "离线账户用户名设置",
+    "模组搜索、安装、列表与删除",
+    "官网公告与应用内更新",
     "内置 Java 17 运行时"
   ],
   "url": "https://www.emcl.life/android.html",
-  "downloadUrl": "https://www.emcl.life/downloads/android/EMCL-Android-1.0.0-beta.apk",
-  "sha256": "8BCB15979E75E91B50EE3F874C7CB7DEAE0FAC0FB29A41A135DD24C2839DF3F8"
+  "downloadUrl": "https://www.emcl.life/downloads/android/EMCL-Android-1.0.0.apk",
+  "sha256": "B563E48D65D9CE5BCCAF1C6BC750A437B081244D5D39AEB08CB3BD8F4D3F83C4"
 }
