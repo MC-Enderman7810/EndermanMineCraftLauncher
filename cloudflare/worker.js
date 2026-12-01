@@ -50,6 +50,29 @@ export default {
         return Response.redirect(path, 302);
       }
 
+      if (url.pathname === '/api/android/update' && request.method === 'GET') {
+        const upstream = await fetch('https://www.emcl.life/android-update.json?t=' + Date.now(), { cf: { cacheTtl: 30 } });
+        if (!upstream.ok) return json({ ok: false, error: 'android update manifest unavailable' }, cors, 502);
+        const data = await upstream.json();
+        try {
+          const name = new URL(String(data.downloadUrl || '')).pathname.split('/').pop();
+          if (name) data.downloadUrl = 'https://api.emcl.life/api/android/download/' + encodeURIComponent(name);
+        } catch { /* keep upstream URL only if it is official */ }
+        data.source = 'api.emcl.life';
+        return json(data, cors);
+      }
+
+      const androidDownload = url.pathname.match(/^\/api\/android\/download\/([^/]+)$/);
+      if (androidDownload && request.method === 'GET') {
+        const name = decodeURIComponent(androidDownload[1]);
+        if (!/^EMCL-Android-[0-9A-Za-z.\-]+\.apk$/i.test(name)) {
+          return json({ ok: false, error: 'invalid android update file' }, cors, 400);
+        }
+        return Response.redirect(
+          'https://www.emcl.life/downloads/android/' + encodeURIComponent(name), 302
+        );
+      }
+
       if (url.pathname === '/api/health') {
         return json({ ok: true, service: 'emcl-api', time: Date.now() }, cors);
       }

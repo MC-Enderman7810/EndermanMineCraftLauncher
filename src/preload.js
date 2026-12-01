@@ -50,7 +50,7 @@ contextBridge.exposeInMainWorld('emcl', {
   uploadSkin: (dataUrl, variant) => ipcRenderer.invoke('skin:upload', dataUrl, variant),
   setCape: (capeId) => ipcRenderer.invoke('skin:setCape', capeId),
   disableCape: () => ipcRenderer.invoke('skin:disableCape'),
-  recommendMods: (gameVersion, loader) => ipcRenderer.invoke('recommend:list', gameVersion, loader),
+  recommendMods: (gameVersion, loader, kind) => ipcRenderer.invoke('recommend:list', gameVersion, loader, kind),
 
   searchContent: (kind, query, gameVersion, loader, source) =>
     ipcRenderer.invoke('content:search', kind, query, gameVersion, loader, source),

@@ -171,12 +171,14 @@
 </style>
   <link rel="stylesheet" href="./site-common.css">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
+<link rel="icon" type="image/png" href="./assets/emcl-icon.png">
+<link rel="apple-touch-icon" href="./assets/emcl-icon.png">
 </head>
 <body>
 <div class="wrap">
   <header>
     <a class="brand" href="./index.html" aria-label="EMCL 首页">
-      <span class="gem"></span>
+      <img class="brand-icon" src="./assets/emcl-icon.png" alt="EMCL">
       <span>EMCL <small>ENDERMAN MINECRAFT LAUNCHER</small></span>
     </a>
     <nav>
@@ -195,7 +197,7 @@
 
   <main>
     <section class="hero">
-      <div class="kicker"><span class="dot"></span> 正式版 1.26.26.39</div>
+      <div class="kicker"><span class="dot"></span> 正式版 1.26.26.40</div>
       <h1>下载 <span>EMCL</span></h1>
       <p class="lead">蓝色主题的 Minecraft Java 版启动器。管理版本、加载器、模组、整合包和服务器，把启动游戏需要的东西放在一个清爽的界面里。</p>
       <div class="meta">
@@ -219,29 +221,29 @@
 <section class="platform-grid" id="allPlatforms" aria-label="所有平台下载">
   <article class="platform-card" data-platform="windows">
     <div class="platform-head">
-      <div class="platform-icon">Win</div>
+      <img class="platform-icon" src="./assets/emcl-icon.png" alt="EMCL">
       <div><div class="tag">Windows 10 / 11</div><h2>Windows 版</h2></div>
     </div>
     <p>提供安装版、便携版和 Microsoft Store。安装版带开始菜单和卸载程序，便携版解压即用。</p>
     <div class="platform-actions">
-      <a class="btn" href="./downloads/EMCL-Setup-1.26.26.39.exe">下载安装版 <span class="arrow">↓</span></a>
-      <a class="btn ghost" href="./downloads/EMCL-Portable-1.26.26.39.exe">下载便携版 <span class="arrow">↓</span></a>
+      <a class="btn" href="./downloads/EMCL-Setup-1.26.26.40.exe">下载安装版 <span class="arrow">↓</span></a>
+      <a class="btn ghost" href="./downloads/EMCL-Portable-1.26.26.40.exe">下载便携版 <span class="arrow">↓</span></a>
       <a class="store-badge" href="https://apps.microsoft.com/detail/9PHPTWV56WXB" target="_blank" rel="noopener" aria-label="从 Microsoft Store 获取 EMCL">
         <img src="./assets/microsoft-store-zh.svg" width="161" height="44" alt="从 Microsoft Store 获取">
       </a>
     </div>
-    <div class="platform-meta">当前版本 1.26.26.39 · x64 · 安装版 / 便携版 / Store</div>
+    <div class="platform-meta">当前版本 1.26.26.40 · x64 · 安装版 / 便携版 / Store</div>
   </article>
 
   <article class="platform-card" data-platform="mac">
     <div class="platform-head">
-      <div class="platform-icon">Mac</div>
+      <img class="platform-icon" src="./assets/emcl-icon.png" alt="EMCL">
       <div><div class="tag">macOS</div><h2>macOS 版</h2></div>
     </div>
     <p>同时提供 Intel 和 Apple Silicon 构建。未签名版本，首次打开如被拦截请右键 → 打开。</p>
     <div class="platform-actions">
-      <a class="btn" href="https://gh-proxy.com/https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/platforms-v6/EMCL-1.26.2-6.16-mac.zip">macOS Intel <span class="arrow">↓</span></a>
-      <a class="btn ghost" href="https://gh-proxy.com/https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/platforms-v6/EMCL-1.26.2-6.16-arm64-mac.zip">Apple Silicon <span class="arrow">↓</span></a>
+      <a class="btn" href="https://gh-proxy.com/https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/platforms-v8/EMCL-1.26.2-6.16-mac.zip">macOS Intel <span class="arrow">↓</span></a>
+      <a class="btn ghost" href="https://gh-proxy.com/https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/platforms-v8/EMCL-1.26.2-6.16-arm64-mac.zip">Apple Silicon <span class="arrow">↓</span></a>
     </div>
     <div class="platform-meta">ZIP · 临时签名 · 不需要 Apple 开发者账号</div>
     <details class="platform-help"><summary>macOS 提示“已损坏”怎么办？</summary><p>这是下载隔离属性导致的，不是文件损坏。把 App 拖到“应用程序”后，在终端执行：</p><code>xattr -dr com.apple.quarantine /Applications/EMCL.app</code><p>然后右键 App → 打开。若仍在下载目录，先执行 <code>xattr -dr com.apple.quarantine ~/Downloads/EMCL.app</code>。</p></details>
@@ -249,7 +251,7 @@
 
   <article class="platform-card" data-platform="linux">
     <div class="platform-head">
-      <div class="platform-icon">Lx</div>
+      <img class="platform-icon" src="./assets/emcl-icon.png" alt="EMCL">
       <div><div class="tag">Linux</div><h2>Linux 版</h2></div>
     </div>
     <p>提供 AppImage 和 Debian / Ubuntu 的 .deb 包。AppImage 需要先赋予执行权限。</p>
@@ -262,7 +264,7 @@
 
   <article class="platform-card" data-platform="legacy">
     <div class="platform-head">
-      <div class="platform-icon">旧</div>
+      <img class="platform-icon" src="./assets/emcl-icon.png" alt="EMCL">
       <div><div class="tag">Windows 7 / 8 / 8.1</div><h2>旧版 Windows</h2></div>
     </div>
     <p>基于 Electron 22 的兼容构建，适合 Windows 7 / 8 / 8.1。提供 64 位和 32 位。</p>
@@ -275,12 +277,12 @@
 
   <article class="platform-card" data-platform="android">
     <div class="platform-head">
-      <div class="platform-icon">A</div>
-      <div><div class="tag">Android 1.1.0</div><h2>EMCL Android</h2></div>
+      <img class="platform-icon" src="./assets/emcl-icon.png" alt="EMCL">
+      <div><div class="tag">Android 1.1.1</div><h2>EMCL Android</h2></div>
     </div>
     <p>原生 Compose 界面 + Pojav 游戏内核，专属 EMCL 按键。支持微软登录、第三方 Yggdrasil、离线账户和应用内更新。</p>
     <div class="platform-actions">
-      <a class="btn" href="./downloads/android/EMCL-Android-1.1.0.apk">下载 APK 1.1.0 <span class="arrow">↓</span></a>
+      <a class="btn" href="./downloads/android/EMCL-Android-1.1.1.apk">下载 APK 1.1.1 <span class="arrow">↓</span></a>
       <a class="btn ghost" href="./android.html">查看 Android 说明 <span class="arrow">→</span></a>
     </div>
     <div class="platform-meta">Android 8+ · arm64 / x86_64 · 内测版</div>
@@ -288,7 +290,7 @@
 
   <article class="platform-card" data-platform="harmony">
     <div class="platform-head">
-      <div class="platform-icon">鸿</div>
+      <img class="platform-icon" src="./assets/emcl-icon.png" alt="EMCL">
       <div><div class="tag">HarmonyOS / 鸿蒙电脑</div><h2>鸿蒙版</h2></div>
     </div>
     <p>基于 ArkTS / ArkUI 的鸿蒙原生版本，包含手机、平板、2in1 和鸿蒙电脑构建。</p>
@@ -336,7 +338,7 @@
       <h3>全部 EMCL 版本</h3>
       <p class="note">正式版、商弦特供版、开发者版和 Microsoft Store 版本都在这里。开发者版需要开发者密码。</p>
       <div class="links" style="margin-top:10px">
-        <a href="./downloads/EMCL-Setup-1.26.26.39.exe?v=22">正式版安装版 1.26.26.39</a>
+        <a href="./downloads/EMCL-Setup-1.26.26.40.exe?v=22">正式版安装版 1.26.26.40</a>
         
         <a href="https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/sianh-v1.26.26.26/EMCL-SianhGheln-Setup-1.26.26.26.exe">商弦特供版安装版 1.26.26.26</a>
         <a href="https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.25.34/EMCL-Dev-Setup-1.26.25.34.exe">开发者版安装版 1.26.25.34（需密码）</a>

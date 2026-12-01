@@ -1,17 +1,16 @@
 {
-  "version": "1.1.0",
-  "releaseDate": "2026-11-29",
+  "version": "1.1.1",
+  "releaseDate": "2026-12-01",
   "notes": [
-    "新增微软账户登录",
-    "新增第三方 Yggdrasil / authlib-injector 登录",
+    "应用内更新改为仅通过 api.emcl.life 检查与下载",
+    "公告改为通过 api.emcl.life 获取",
+    "新增微软账户登录与第三方 Yggdrasil 登录",
     "正式包名 com.emcl.launcher",
-    "首次启动自动安装 Java 17",
     "Minecraft 1.20.1 可进入主菜单",
     "EMCL 专属切角八边形按键",
-    "模组搜索、安装、列表与删除",
-    "官网公告与应用内更新"
+    "模组搜索、安装、列表与删除"
   ],
   "url": "https://www.emcl.life/android.html",
-  "downloadUrl": "https://www.emcl.life/downloads/android/EMCL-Android-1.1.0.apk",
-  "sha256": "1A4C16DEEBC1D7C14FD01598973E8B481D8D85E1513F0FB0C3E8DE38163E6FFB"
+  "downloadUrl": "https://www.emcl.life/downloads/android/EMCL-Android-1.1.1.apk",
+  "sha256": "10A3BF4217BAF37EB37F58E92E4DB992DDEA0845317E4ACAF4C0EB121BD144D0"
 }

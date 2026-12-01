@@ -8,10 +8,10 @@ const { spawn } = require('child_process');
 const { fetchJson, downloadFile } = require('./util');
 const { isDev } = require('./channel');
 
-const REPO = 'https://github.com/MC-Enderman7810/EndermanMineCraftLauncher';
+const SITE = 'https://www.emcl.life/download.html';
+const REPO = SITE;
 const UPDATE_URL = 'https://api.emcl.life/api/update';
 const ANNOUNCEMENT_URL = 'https://api.emcl.life/api/announcements';
-const CONTENT_API = 'https://api.github.com/repos/MC-Enderman7810/EndermanMineCraftLauncher/contents/';
 const CACHE_MS = 15 * 60 * 1000;
 
 let updateCache = { at: 0, value: null };
@@ -45,22 +45,15 @@ function compareVersions(a, b) {
   return 0;
 }
 
-function officialUrl(value) {
+function officialUrl(value, requireApi = false) {
   try {
     const url = new URL(String(value || ''));
     if (url.protocol !== 'https:') return '';
     const host = url.hostname.toLowerCase();
-    if ((host === 'www.emcl.life' || host === 'emcl.life' || host === 'api.emcl.life') && url.protocol === 'https:') {
-      return url.toString();
-    }
-    if (host === 'github.com' && url.pathname.toLowerCase().startsWith('/mc-enderman7810/')) {
-      return url.toString();
-    }
-    if (host === 'raw.githubusercontent.com' &&
-      url.pathname.toLowerCase().startsWith('/mc-enderman7810/endermanminecraftlauncher/')) {
-      return url.toString();
-    }
-    return '';
+    const isEmcl = host === 'www.emcl.life' || host === 'emcl.life' || host === 'api.emcl.life';
+    if (!isEmcl) return '';
+    if (requireApi && host !== 'api.emcl.life') return '';
+    return url.toString();
   } catch {
     return '';
   }
@@ -74,33 +67,6 @@ function normalizeNotes(value) {
     return value.split(/\r?\n/).map((x) => x.replace(/^[-*]\s*/, '').trim()).filter(Boolean).slice(0, 20);
   }
   return [];
-}
-
-/**
- * 优先读取 emcl.life 上的更新清单，避免 GitHub raw / API 的缓存和网络差异。
- * 域名失败时再回退 GitHub Contents API。
- */
-async function readRepoJson(fileName, rawUrl) {
-  try {
-    return await fetchJson(rawUrl + '?t=' + Date.now(), {
-      timeout: 15000,
-      headers: { 'Cache-Control': 'no-cache' }
-    });
-  } catch { /* fall through to GitHub */ }
-  try {
-    const data = await fetchJson(CONTENT_API + fileName + '?ref=main', {
-      timeout: 15000,
-      headers: {
-        'Accept': 'application/vnd.github+json',
-        'Cache-Control': 'no-cache'
-      }
-    });
-    if (data && typeof data.content === 'string') {
-      const text = Buffer.from(data.content.replace(/\s/g, ''), 'base64').toString('utf8');
-      return JSON.parse(text);
-    }
-  } catch { /* ignore */ }
-  throw new Error('无法读取更新清单');
 }
 
 async function checkUpdates(force = false) {
@@ -138,14 +104,9 @@ async function checkUpdates(force = false) {
     return updateCache.value;
   }
   try {
-    let data;
-    try {
-      data = await fetchJson(UPDATE_URL, { timeout: 15000, headers: { 'Cache-Control': 'no-cache' } });
-    } catch (apiError) {
-      data = await readRepoJson('update.json', 'https://raw.githubusercontent.com/MC-Enderman7810/EndermanMineCraftLauncher/main/update.json');
-    }
+    const data = await fetchJson(UPDATE_URL, { timeout: 15000, headers: { 'Cache-Control': 'no-cache' } });
     const latest = String(data.version || '').trim();
-    if (!latest) throw new Error('update.json 缺少 version');
+    if (!latest) throw new Error('更新清单缺少 version');
     const result = {
       ok: true,
       current: currentVersion(),
@@ -153,10 +114,10 @@ async function checkUpdates(force = false) {
       hasUpdate: compareVersions(latest, currentVersion()) > 0,
       releaseDate: String(data.releaseDate || ''),
       notes: normalizeNotes(data.notes),
-      url: officialUrl(data.url) || REPO,
-      downloadUrl: officialUrl(data.downloadUrl) || officialUrl(data.url) || REPO,
+      url: officialUrl(data.url) || SITE,
+      downloadUrl: officialUrl(data.downloadUrl, true),
       sha256: String(data.sha256 || '').toLowerCase(),
-      asarUrl: officialUrl(data.asarUrl) || '',
+      asarUrl: officialUrl(data.asarUrl, true),
       asarSha256: String(data.asarSha256 || '').toLowerCase(),
       store: !!process.windowsStore,
       platform: process.platform,
@@ -234,12 +195,10 @@ async function getAnnouncements(force = false) {
     return announcementCache.value;
   }
   try {
-    let data;
-    try {
-      data = await fetchJson(ANNOUNCEMENT_URL + '?t=' + Date.now(), { timeout: 15000, headers: { 'Cache-Control': 'no-cache' } });
-    } catch {
-      data = await readRepoJson('announcements.json', 'https://www.emcl.life/announcements.json');
-    }
+    const data = await fetchJson(ANNOUNCEMENT_URL + '?t=' + Date.now(), {
+      timeout: 15000,
+      headers: { 'Cache-Control': 'no-cache' }
+    });
     const result = { ok: true, items: normalizeAnnouncements(data), checkedAt: now, error: '' };
     announcementCache = { at: now, value: result };
     return result;
@@ -253,7 +212,7 @@ async function getAnnouncements(force = false) {
 
 async function openUpdate(url) {
   const target = officialUrl(url);
-  if (!target) throw new Error('更新地址不是 EMCL 官方 GitHub 地址，已拒绝');
+  if (!target) throw new Error('更新地址不是 EMCL 官方地址，已拒绝');
   await shell.openExternal(target);
   return true;
 }
@@ -269,8 +228,8 @@ function updateFileName(update) {
 async function downloadUpdate(update, onProgress) {
   if (!update || !update.hasUpdate) throw new Error('当前没有可下载的更新');
   if (update.store || process.windowsStore) throw new Error('Microsoft Store 版本请通过 Store 更新');
-  const url = officialUrl(update.downloadUrl);
-  if (!url) throw new Error('更新下载地址不是 EMCL 官方地址，已拒绝');
+  const url = officialUrl(update.downloadUrl, true);
+  if (!url) throw new Error('更新下载地址不是 api.emcl.life，已拒绝');
   const dir = path.join(app.getPath('temp'), 'emcl-updates');
   fs.mkdirSync(dir, { recursive: true });
   const dest = path.join(dir, updateFileName(update));
@@ -298,8 +257,8 @@ async function downloadAsarUpdate(update, onProgress) {
   if (!update || !update.hasUpdate) throw new Error('当前没有可下载的更新');
   if (update.store || process.windowsStore) throw new Error('Microsoft Store 版本请通过 Store 更新');
   if (process.env.PORTABLE_EXECUTABLE_FILE) throw new Error('便携版不能使用增量更新');
-  const url = officialUrl(update.asarUrl);
-  if (!url) throw new Error('增量更新地址无效');
+  const url = officialUrl(update.asarUrl, true);
+  if (!url) throw new Error('增量更新地址必须来自 api.emcl.life');
   const dir = path.join(app.getPath('temp'), 'emcl-updates');
   fs.mkdirSync(dir, { recursive: true });
   const dest = path.join(dir, 'app-' + String(update.latest || 'new').replace(/[^\w.\-]+/g, '-') + '.asar');

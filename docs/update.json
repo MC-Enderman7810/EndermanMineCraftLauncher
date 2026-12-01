@@ -1,16 +1,17 @@
 {
-  "version": "1.26.26.39",
-  "releaseDate": "2026-11-29",
+  "version": "1.26.26.40",
+  "releaseDate": "2026-12-01",
   "notes": [
-    "Windows 安装版、便携版同步到 1.26.26.39",
-    "Windows 7 / 8 兼容版 x64 / x86 已更新",
-    "Microsoft Store 版本 1.26.39.0 已构建",
-    "启动器内直接下载并安装更新",
-    "渲染辅助/OpenGL 检测"
+    "Windows 安装版、便携版同步到 1.26.26.40",
+    "更新检查与下载改为仅使用 api.emcl.life",
+    "修复外部链接无默认应用时的 0x483 错误",
+    "修复启动时 config is not defined",
+    "模组、光影、整合包按栏目展示推荐",
+    "增加 CurseForge / Planet Minecraft / MC百科 外部来源入口"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.39.exe",
-  "sha256": "FD8EAAB5AAE78472FAA7733929B92676B7DD5B89ECB01FF0E08EDB0A12EA51C7",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.39.asar",
-  "asarSha256": "1CCD10F4B8E895BFF1E886C7AEDBC3F9328AED04BAB511F0743547983B9CF557"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.40.exe",
+  "sha256": "A7CA07DB3A0C81FBB227B61AD9BE66B1C2C8AF394DEC1886E3C44EA5CCD1668B",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.40.asar",
+  "asarSha256": "5F7562F04C333E991A2B478B4A553ABE0A803173190573C54212C92B93DE9871"
 }

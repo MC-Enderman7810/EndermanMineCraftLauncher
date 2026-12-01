@@ -37,6 +37,11 @@ const state = {
   resourceFallback: false,
   resourceVersionId: '',
   resourceWorld: '',
+  categoryRecommendKey: '',
+  categoryRecommendKind: '',
+  categoryRecommendHits: [],
+  categoryRecommendLoading: false,
+  categoryRecommendError: '',
   servers: [],
   serverId: '',
   serverLogs: [],
@@ -726,7 +731,7 @@ function quietEmpty(title, detail = '') {
 function downloadNavigation() {
   const selected = state.downloadTab === 'resources' ? state.resourceKind : 'versions';
   return '<nav class="page-tabs" aria-label="下载分类">' + [['versions', '游戏版本'], ['mod', '模组'], ['shader', '光影'],
-    ['resourcepack', '资源包'], ['datapack', '数据包'], ['modpack', '整合包'], ['recommend', '推荐']].map(([id, label]) =>
+    ['resourcepack', '资源包'], ['datapack', '数据包'], ['modpack', '整合包']].map(([id, label]) =>
       '<button class="page-tab ' + (selected === id ? 'active' : '') + '" data-action="download-section" data-value="' + id +
       '" aria-pressed="' + (selected === id) + '">' + label + '</button>').join('') + '</nav>';
 }
@@ -791,7 +796,6 @@ function versionsOnline() {
 /* ---------------- Resources ---------------- */
 
 const RESOURCE_TABS = [
-  { id: 'recommend', label: '推荐' },
   { id: 'mod', label: '模组' },
   { id: 'shader', label: '光影' },
   { id: 'resourcepack', label: '资源包' },
@@ -821,12 +825,85 @@ function pageResources() {
           : '<option value="">没有存档</option>') + '</select>' : '') +
       '<div class="spacer"></div><button class="btn btn-ghost btn-sm" data-action="refresh-content">刷新本地</button>' +
       (isDeveloper() ? rowMenu('更多', '<button data-action="cf-key-manager">CurseForge 密钥管理</button>') : '') + '</div></div>' +
+    categoryRecommendBlock(state.resourceKind, vid, gv, ld) +
+    '<div class="resource-source-links">其他来源：' +
+      '<a href="https://www.curseforge.com/minecraft/search?search=' + encodeURIComponent(state.resourceQuery || '') + '" data-action="open-url" data-url="https://www.curseforge.com/minecraft/search?search=' + encodeURIComponent(state.resourceQuery || '') + '">CurseForge</a>' +
+      ' · <a href="https://www.planetminecraft.com/projects/?keywords=' + encodeURIComponent(state.resourceQuery || '') + '" data-action="open-url" data-url="https://www.planetminecraft.com/projects/?keywords=' + encodeURIComponent(state.resourceQuery || '') + '">Planet Minecraft</a>' +
+      ' · <a href="https://www.mcmod.cn/" data-action="open-url" data-url="https://www.mcmod.cn/">MC百科</a></div>' +
     (state.resourceError ? '<p class="inline-error" role="alert">' + esc(state.resourceError) + '</p>' : '') +
     (state.resourceFallback ? '<p class="inline-note">没有完全匹配的结果，安装前请确认版本兼容性。</p>' : '') +
     (state.resourceHits.length ? '<section class="resource-results">' + sectionHeading('搜索结果', state.resourceHits.length + ' 项') +
       '<div class="resource-grid">' + state.resourceHits.map(resourceCard).join('') + '</div></section>' : '') + resourceInstalled(kind);
 }
 
+
+function categoryRecommendBlock(kind, vid, gv, ld) {
+  if (!vid) return '';
+  if (kind === 'mod' && !ld) {
+    return '<div class="card resource-recommend-empty"><div class="card-subtitle">推荐模组需要先安装 Fabric / Quilt / Forge / NeoForge 加载器。</div>' +
+      '<button class="btn btn-primary btn-sm" data-action="goto-versions" style="margin-top:10px">去安装加载器</button></div>';
+  }
+  const key = kind + ':' + gv + ':' + (kind === 'mod' ? ld : '');
+  if (state.categoryRecommendKey !== key && !state.categoryRecommendLoading) {
+    setTimeout(() => loadCategoryRecommendations(false), 0);
+  }
+  const label = { mod: '模组', shader: '光影', resourcepack: '资源包', modpack: '整合包' }[kind] || '资源';
+  let html = '<section class="resource-recommend"><div class="recommend-head"><div><div class="card-title">推荐' + label + '</div>' +
+    '<div class="card-subtitle">按 Minecraft ' + esc(gv) + (kind === 'mod' && ld ? ' · ' + esc(ld) : '') + ' 匹配，按下载量排序。</div></div>' +
+    '<button class="btn btn-ghost btn-sm" data-action="refresh-category-recommend">' + icon('refresh', 14) + '刷新推荐</button></div>';
+  if (state.categoryRecommendLoading && !state.categoryRecommendHits.length) {
+    html += '<div class="card">' + emptyState('正在匹配推荐' + label + '…', 'box') + '</div>';
+  } else if (state.categoryRecommendError) {
+    html += '<div class="inline-error" role="alert">' + esc(state.categoryRecommendError) + '</div>';
+  } else if (!state.categoryRecommendHits.length) {
+    html += '<div class="inline-note">当前版本暂无推荐' + label + '，可以直接搜索。</div>';
+  } else {
+    html += '<div class="recommend-grid">' + state.categoryRecommendHits.slice(0, 24).map((item) => {
+      const busy = state.installing === item.projectId;
+      return '<article class="recommend-card"><div class="recommend-icon">' +
+        (item.icon ? '<img src="' + esc(item.icon) + '" alt="" loading="lazy" />' : icon('box', 24)) +
+        '</div><div class="recommend-content"><div class="recommend-title-row"><div class="recommend-title">' + esc(item.title) + '</div>' +
+        '<span class="tag tag-blue">' + esc(item.category || label) + '</span></div>' +
+        '<div class="recommend-desc">' + esc(item.description) + '</div>' +
+        '<div class="recommend-meta">' + formatDownloads(item.downloads) + '</div></div>' +
+        '<button class="btn btn-primary btn-sm" data-action="install-category-recommend" data-project="' + esc(item.projectId) + '" data-kind="' + esc(kind) + '"' + (busy ? ' disabled' : '') + '>' +
+        (busy ? '安装中…' : '安装') + '</button></article>';
+    }).join('') + '</div>';
+  }
+  return html + '</section>';
+}
+
+async function loadCategoryRecommendations(force = false) {
+  const kind = state.resourceKind;
+  const vid = state.resourceVersionId || currentVersionId();
+  const gv = gameVersionOf(vid);
+  const ld = loaderOf(vid);
+  if (!vid || !gv) return;
+  if (kind === 'mod' && !ld) return;
+  const key = kind + ':' + gv + ':' + (kind === 'mod' ? ld : '');
+  if (!force && state.categoryRecommendKey === key && (state.categoryRecommendLoading || state.categoryRecommendHits.length)) return;
+  state.categoryRecommendKey = key;
+  state.categoryRecommendKind = kind;
+  state.categoryRecommendHits = [];
+  state.categoryRecommendLoading = true;
+  state.categoryRecommendError = '';
+  render();
+  try {
+    const res = await api.recommendMods(gv, ld, kind);
+    if (!res.ok) throw new Error(res.error || '读取推荐失败');
+    state.categoryRecommendHits = res.items || [];
+  } catch (e) {
+    state.categoryRecommendError = e.message || '读取推荐失败';
+  } finally {
+    state.categoryRecommendLoading = false;
+    if (state.page === 'resources' && state.resourceKind === kind) render();
+  }
+}
+
+async function installCategoryRecommendation(projectId, kind) {
+  if (!projectId) return;
+  await installResource(projectId, { project_id: projectId, title: projectId }, kind);
+}
 
 function resourceCard(hit) {
   const busy = state.installing === hit.project_id;
@@ -2088,9 +2165,13 @@ async function handleAction(action, el) {
         state.resourceError = '';
         state.resourceFallback = false;
         state.contentData = null;
+        state.categoryRecommendKey = '';
         render();
         if (dataset.value === 'recommend') await loadRecommendations(false);
-        else await loadContent();
+        else {
+          await loadContent();
+          await loadCategoryRecommendations(true);
+        }
       }
       render();
       break;
@@ -2102,7 +2183,10 @@ async function handleAction(action, el) {
       state.downloadTab = dataset.value;
       if (dataset.value === 'resources') {
         if (state.resourceKind === 'recommend') loadRecommendations(false).then(render).catch(() => {});
-        else loadContent().then(render).catch(() => {});
+        else {
+          loadContent().then(render).catch(() => {});
+          loadCategoryRecommendations(false).then(render).catch(() => {});
+        }
       } else if (!state.manifest && !state.manifestLoading) {
         loadManifest(false).catch(() => {});
       }
@@ -2127,7 +2211,11 @@ async function handleAction(action, el) {
     case 'goto-resources-modpack': state.resourceKind = 'modpack'; state.downloadTab = 'resources'; setPage('resources'); break;
     case 'copy-error': await copyErrorInfo(); break;
     case 'email-error': await emailErrorInfo(); break;
-    case 'open-url': await api.openExternal(dataset.url); break;
+    case 'open-url': {
+      const res = await api.openExternal(dataset.url);
+      if (res && res.ok === false) toast(res.error || '无法打开链接', 'error');
+      break;
+    }
     case 'skin-refresh': await loadSkinPage(true); break;
     case 'skin-apply': await applyRecommendedSkin(dataset.file); break;
     case 'skin-cape': await setCape(dataset.id); break;
@@ -2147,7 +2235,11 @@ async function handleAction(action, el) {
       if (pending) await doLaunch(pending.versionId, pending.accountId, { ...(pending.options || {}), skipOpenGL: true });
       break;
     }
-    case 'render-helper-store': await api.openExternal('ms-windows-store://search/?query=OpenGL%20Compatibility%20Pack'); break;
+    case 'render-helper-store': {
+      const res = await api.openExternal('https://apps.microsoft.com/detail/9PHPTWV56WXB');
+      if (res && res.ok === false) toast(res.error || '无法打开 Microsoft Store', 'error');
+      break;
+    }
     case 'render-helper-driver': await api.openExternal('https://www.google.com/search?q=' + encodeURIComponent('update graphics driver OpenGL')); break;
     case 'render-helper-mesa': await api.openExternal('https://github.com/pal1000/mesa-dist-win/releases'); break;
     case 'render-helper-log': await analyzeRenderLog(); break;
@@ -2249,6 +2341,8 @@ async function handleAction(action, el) {
     case 'search-resources': await doSearch(); break;
     case 'install-resource': await installResource(dataset.project); break;
     case 'install-recommend': await installRecommendation(dataset.slug); break;
+    case 'install-category-recommend': await installCategoryRecommendation(dataset.project, dataset.kind); break;
+    case 'refresh-category-recommend': await loadCategoryRecommendations(true); break;
     case 'more-recommend': state.recommendLimit += 30; render(); break;
     case 'refresh-recommend': await loadRecommendations(true); render(); break;
     case 'toggle-content': await toggleContent(dataset.kind, dataset.path, dataset.enabled === '1'); break;
@@ -3925,11 +4019,14 @@ async function emailErrorInfo() {
     '?subject=' + encodeURIComponent(subject) +
     '&body=' + encodeURIComponent(body);
   try {
-    const ok = await api.openExternal(url);
-    if (!ok) toast('无法打开邮件客户端', 'error');
-    else toast('已打开邮件客户端，请确认发送', 'success');
-  } catch {
-    toast('无法打开邮件客户端', 'error');
+    const res = await api.openExternal(url);
+    if (!res || res.ok === false) {
+      toast((res && res.error) || '无法打开邮件客户端，邮箱地址可手动复制', 'error');
+    } else {
+      toast('已打开邮件客户端，请确认发送', 'success');
+    }
+  } catch (e) {
+    toast(e.message || '无法打开邮件客户端，邮箱地址可手动复制', 'error');
   }
 }
 

@@ -287,10 +287,41 @@ function registerIpc() {
   });
 
   ipcMain.handle('shell:openExternal', async (event, url) => {
-    if (!url || typeof url !== 'string') return false;
-    if (!/^(https?:|mailto:|ms-windows-store:)/i.test(url)) return false;
-    await shell.openExternal(url);
-    return true;
+    if (!url || typeof url !== 'string') return { ok: false, error: '链接为空' };
+    if (!/^(https?:|mailto:|ms-windows-store:)/i.test(url)) {
+      return { ok: false, error: '不支持的链接类型' };
+    }
+
+    // Microsoft Store URI 在精简版 Windows / 无 Store 的系统上会报 0x483。
+    // 优先打开网页商店；失败时复制链接，避免把系统关联错误抛给 UI。
+    if (/^ms-windows-store:/i.test(url)) {
+      try {
+        await shell.openExternal('https://apps.microsoft.com/detail/9PHPTWV56WXB');
+        return { ok: true };
+      } catch (storeError) {
+        clipboard.writeText('https://apps.microsoft.com/detail/9PHPTWV56WXB');
+        return { ok: false, error: '系统没有 Microsoft Store，已复制商店网页地址：https://apps.microsoft.com/detail/9PHPTWV56WXB' };
+      }
+    }
+
+    try {
+      await shell.openExternal(url);
+      return { ok: true };
+    } catch (error) {
+      const message = String((error && error.message) || error || '');
+      if (/^mailto:/i.test(url)) {
+        const address = url.replace(/^mailto:/i, '').split('?')[0];
+        clipboard.writeText(address);
+        return { ok: false, error: '系统没有邮件客户端，邮箱地址已复制：' + address };
+      }
+      clipboard.writeText(url);
+      return {
+        ok: false,
+        error: '系统没有可打开此链接的应用' +
+          (message ? '（' + message.replace(/^Error:\s*/, '') + '）' : '') +
+          '，链接已复制'
+      };
+    }
   });
 
   ipcMain.handle('shell:showItem', async (event, target) => {
@@ -806,9 +837,9 @@ function registerIpc() {
   ipcMain.handle('servers:setJava', async (event, id, javaPath) => serverManager.setJava(id, javaPath));
   ipcMain.handle('servers:remove', async (event, id) => serverManager.remove(id));
 
-  ipcMain.handle('recommend:list', async (event, gameVersion, loader) => {
+  ipcMain.handle('recommend:list', async (event, gameVersion, loader, kind) => {
     try {
-      return await recommend.getRecommendations(gameVersion, loader);
+      return await recommend.getRecommendations(gameVersion, loader, kind || 'mod');
     } catch (e) {
       return { ok: false, error: e.message, items: [] };
     }

@@ -704,6 +704,15 @@ textarea.input { height: auto; padding: 9px 11px; resize: vertical; line-height:
   .recommend-grid { grid-template-columns: 1fr; }
 }
 
+/* PCL2-style per-category recommendations and external resource sources. */
+.resource-recommend { margin: 8px 0 16px; }
+.resource-recommend-empty { padding: 14px 16px; }
+.resource-source-links {
+  margin: 8px 0 4px; padding: 9px 12px; border: 1px dashed var(--line);
+  border-radius: 10px; color: var(--muted); font-size: 12px;
+}
+.resource-source-links a { color: var(--blue); font-weight: 650; }
+
 /* ---------------- Update / announcements ---------------- */
 .update-chip {
   border-color: #F0D3A4; background: #FFF7EA; color: #B56C00; cursor: pointer;
