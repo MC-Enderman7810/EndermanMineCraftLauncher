@@ -11,7 +11,10 @@
   var common = {
     '功能': 'Features', '说明': 'Guides', '下载': 'Download', '公告': 'News',
     '反馈': 'Feedback', '商弦': 'Sianh', '主页': 'Home', '首页': 'Home',
-    '开发者模式': 'Developer mode', '隐私政策': 'Privacy', '服务条款': 'Terms',
+    '开发者模式': 'Developer mode', 'EMCL 开发者模式': 'EMCL Developer Mode',
+    '此页面仅向内部开发人员开放。请输入访问密码。': 'This page is restricted to internal developers. Enter the access password.',
+    '访问密码': 'Access password', '进入开发者模式': 'Enter developer mode',
+    '隐私政策': 'Privacy', '服务条款': 'Terms',
     '历史版本': 'Version history', '使用说明': 'Guides', '返回首页': 'Back to home',
     '下载 EMCL': 'Download EMCL', '商弦特供版': 'Sianh Edition',
     '选择下载方式': 'Choose a download', '安装版': 'Installer', '便携版': 'Portable',
@@ -48,6 +51,8 @@
 
   var originals = new WeakMap();
   var textNodes = [];
+  var attrOriginals = new WeakMap();
+  var attrNodes = [];
 
   function collectText() {
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -63,6 +68,15 @@
       originals.set(walker.currentNode, walker.currentNode.nodeValue);
       textNodes.push(walker.currentNode);
     }
+    document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function (el) {
+      ['placeholder', 'aria-label', 'title'].forEach(function (attr) {
+        if (!el.hasAttribute(attr)) return;
+        var key = el.getAttribute(attr);
+        attrOriginals.set(el, attrOriginals.get(el) || {});
+        attrOriginals.get(el)[attr] = key;
+        attrNodes.push({ el: el, attr: attr });
+      });
+    });
   }
 
   function applyLanguage(lang) {
@@ -80,6 +94,15 @@
       var key = raw.trim();
       var value = dict[key];
       node.nodeValue = value ? raw.replace(key, value) : raw;
+    });
+    attrNodes.forEach(function (item) {
+      var rawMap = attrOriginals.get(item.el);
+      var raw = rawMap && rawMap[item.attr];
+      if (raw == null) return;
+      if (!dict) { item.el.setAttribute(item.attr, raw); return; }
+      var key = raw.trim();
+      var value = dict[key];
+      item.el.setAttribute(item.attr, value ? raw.replace(key, value) : raw);
     });
     var sel = document.getElementById('siteLangSelect');
     if (sel && sel.value !== lang) sel.value = lang;
