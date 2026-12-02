@@ -2311,7 +2311,7 @@ function pageNbt() {
       '<h2>打开一个 NBT 文件开始</h2>' +
       '<p>支持 <code>level.dat</code>、<code>playerdata/*.dat</code>、<code>.nbt</code>、<code>.schem</code>。<br>写入前会自动备份原文件，不会直接覆盖而没有退路。</p>' +
       '<div class="actions"><button class="btn btn-primary" data-action="nbt-open">选择 NBT 文件</button>' +
-      '<a class="btn ghost" href="https://github.com/jaquadro/NBTExplorer/releases/latest" data-action="open-url" data-url="https://github.com/jaquadro/NBTExplorer/releases/latest">下载 NBTExplorer</a></div>' +
+      '<a class="btn ghost" href="https://github.com/jaquadro/NBTExplorer/releases/download/v2.8.0-win/NBTExplorer-2.8.0.zip" data-action="open-url" data-url="https://github.com/jaquadro/NBTExplorer/releases/download/v2.8.0-win/NBTExplorer-2.8.0.zip">下载 NBTExplorer</a></div>' +
       '</section>';
   }
 
@@ -2326,14 +2326,14 @@ function pageNbt() {
       return '<button class="btn ghost" data-action="' + (level ? 'nbt-open-path' : 'nbt-open') + '"' +
         (level ? ' data-path="' + esc(level.path) + '"' : '') + '>打开 level.dat</button>';
     })() +
-    '<a class="btn ghost" href="https://github.com/jaquadro/NBTExplorer/releases/latest" data-action="open-url" data-url="https://github.com/jaquadro/NBTExplorer/releases/latest">下载 NBTExplorer</a></div>' +
+    '<a class="btn ghost" href="https://github.com/jaquadro/NBTExplorer/releases/download/v2.8.0-win/NBTExplorer-2.8.0.zip" data-action="open-url" data-url="https://github.com/jaquadro/NBTExplorer/releases/download/v2.8.0-win/NBTExplorer-2.8.0.zip">下载 NBTExplorer</a></div>' +
     '</div><div class="nbt-hero-mark">' + icon('layers', 54) + '</div></section>' +
     '<div class="nbt-quick-grid">' +
     '<section class="card"><div class="nbt-section-head"><h2>快捷打开</h2><span class="nbt-muted">当前游戏目录</span></div>' +
     '<div class="nbt-presets">' + quick + '</div></section>' +
     '<section class="card"><div class="nbt-section-head"><h2>外部工具</h2><span class="nbt-muted">可选</span></div>' +
     '<p class="nbt-muted">需要 region/区块级编辑时，使用 NBTExplorer。EMCL 内置编辑器只处理单个 NBT 文件，避免误改 .mca 区块。</p>' +
-    '<a class="btn ghost" href="https://github.com/jaquadro/NBTExplorer/releases/latest" data-action="open-url" data-url="https://github.com/jaquadro/NBTExplorer/releases/latest">打开 NBTExplorer 下载页</a></section>' +
+    '<a class="btn ghost" href="https://github.com/jaquadro/NBTExplorer/releases/download/v2.8.0-win/NBTExplorer-2.8.0.zip" data-action="open-url" data-url="https://github.com/jaquadro/NBTExplorer/releases/download/v2.8.0-win/NBTExplorer-2.8.0.zip">打开 NBTExplorer 下载页</a></section>' +
     '</div>' + editor + '</div>';
 }
 
