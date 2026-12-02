@@ -52,6 +52,12 @@ contextBridge.exposeInMainWorld('emcl', {
   disableCape: () => ipcRenderer.invoke('skin:disableCape'),
   recommendMods: (gameVersion, loader, kind) => ipcRenderer.invoke('recommend:list', gameVersion, loader, kind),
 
+  nbtPick: () => ipcRenderer.invoke('nbt:pick'),
+  nbtRead: (filePath) => ipcRenderer.invoke('nbt:read', filePath),
+  nbtSave: (filePath, root, type, compressed) => ipcRenderer.invoke('nbt:save', filePath, root, type, compressed),
+  nbtRestore: (filePath) => ipcRenderer.invoke('nbt:restore', filePath),
+  nbtPresets: () => ipcRenderer.invoke('nbt:presets'),
+
   searchContent: (kind, query, gameVersion, loader, source) =>
     ipcRenderer.invoke('content:search', kind, query, gameVersion, loader, source),
   installContent: (kind, project, options) => ipcRenderer.invoke('content:install', kind, project, options),

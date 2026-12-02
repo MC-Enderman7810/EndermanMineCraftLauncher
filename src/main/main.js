@@ -50,6 +50,7 @@ const { launchGame, buildLaunch } = require('./launch');
 const auth = require('./auth');
 const modrinth = require('./modrinth');
 const content = require('./content');
+const nbtEditor = require('./nbt');
 const modpack = require('./modpack');
 const { exists, ensureDir, formatBytes } = require('./util');
 const java = require('./java');
@@ -326,6 +327,69 @@ function registerIpc() {
 
   ipcMain.handle('shell:showItem', async (event, target) => {
     if (target && typeof target === 'string') shell.showItemInFolder(target);
+  });
+
+  ipcMain.handle('nbt:pick', async () => {
+    const gameDir = store.getConfig().gameDir;
+    const defaultLevel = path.join(gameDir, 'level.dat');
+    const result = await dialog.showOpenDialog(mainWindow, {
+      title: '打开 NBT 文件',
+      defaultPath: fs.existsSync(defaultLevel) ? defaultLevel : gameDir,
+      filters: [
+        { name: 'NBT / 存档数据', extensions: ['dat', 'nbt', 'schem', 'schematic'] },
+        { name: '所有文件', extensions: ['*'] }
+      ],
+      properties: ['openFile']
+    });
+    if (result.canceled || !result.filePaths || !result.filePaths.length) {
+      return { ok: false, canceled: true };
+    }
+    try {
+      return await nbtEditor.readFile(result.filePaths[0]);
+    } catch (e) {
+      return { ok: false, error: e.message || '读取 NBT 失败' };
+    }
+  });
+
+  ipcMain.handle('nbt:read', async (event, filePath) => {
+    try {
+      return await nbtEditor.readFile(filePath);
+    } catch (e) {
+      return { ok: false, error: e.message || '读取 NBT 失败' };
+    }
+  });
+
+  ipcMain.handle('nbt:save', async (event, filePath, root, type, compressed) => {
+    try {
+      return await nbtEditor.saveFile(filePath, root, type, compressed);
+    } catch (e) {
+      return { ok: false, error: e.message || '保存 NBT 失败' };
+    }
+  });
+
+  ipcMain.handle('nbt:restore', async (event, filePath) => {
+    try {
+      return await nbtEditor.restoreBackup(filePath);
+    } catch (e) {
+      return { ok: false, error: e.message || '恢复备份失败' };
+    }
+  });
+
+  ipcMain.handle('nbt:presets', async () => {
+    const gameDir = store.getConfig().gameDir;
+    const files = [];
+    const add = async (label, filePath, kind) => {
+      const exists = await fsp.stat(filePath).then((s) => s.isFile()).catch(() => false);
+      if (exists) files.push({ label, path: filePath, kind });
+    };
+    await add('level.dat（主世界）', path.join(gameDir, 'level.dat'), 'world');
+    await add('level.dat_old（旧存档备份）', path.join(gameDir, 'level.dat_old'), 'backup');
+    const playerDir = path.join(gameDir, 'playerdata');
+    const playerFiles = await fsp.readdir(playerDir).catch(() => []);
+    for (const name of playerFiles.filter((x) => x.toLowerCase().endsWith('.dat')).slice(0, 100)) {
+      await add('playerdata/' + name, path.join(playerDir, name), 'player');
+    }
+    return { ok: true, gameDir, files };
   });
 
   ipcMain.handle('window:minimize', () => mainWindow && mainWindow.minimize());

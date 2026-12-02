@@ -92,7 +92,21 @@ const state = {
   noticeOpenId: '',
   noticeOpenedAt: 0,
   noticeRetry: null,
-  noticeSchedule: null
+  noticeSchedule: null,
+  nbtFile: '',
+  nbtName: '',
+  nbtRoot: null,
+  nbtType: 'big',
+  nbtCompressed: false,
+  nbtSize: 0,
+  nbtDirty: false,
+  nbtLoading: false,
+  nbtSaving: false,
+  nbtError: '',
+  nbtSearch: '',
+  nbtBackup: '',
+  nbtPresets: [],
+  nbtPresetsLoading: false
 };
 
 const PAGE_META = {
@@ -105,6 +119,7 @@ const PAGE_META = {
   skins: { title: '皮肤库', subtitle: '正面预览 · 推荐皮肤 · 披风' },
   servers: { title: '服务器', subtitle: '本地 Java 服务端与远程 RCON 管理' },
   settings: { title: '设置', subtitle: '目录、Java、内存与主题' },
+  nbt: { title: 'NBT 编辑器', subtitle: '浏览、编辑和备份存档 NBT 数据' },
   logs: { title: '日志', subtitle: '启动输出与错误现场' }
 };
 
@@ -115,6 +130,7 @@ const NAVS = [
   { id: 'servers', label: '服务器', icon: 'server' },
   { id: 'accounts', label: '账户', icon: 'user' },
   { id: 'skins', label: '皮肤', icon: 'skin' },
+  { id: 'nbt', label: 'NBT', icon: 'layers' },
   { id: 'settings', label: '设置', icon: 'settings' },
   { id: 'logs', label: '日志', icon: 'terminal' }
 ];
@@ -374,6 +390,7 @@ function render() {
     skins: pageSkins,
     servers: pageServers,
     settings: pageSettings,
+    nbt: pageNbt,
     logs: pageLogs
   }[state.page] || pageHome)();
   $('content').innerHTML = html;
@@ -2121,6 +2138,312 @@ function pageSettings() {
 
 /* ---------------- Logs ---------------- */
 
+function nbtTypeLabel(tag) {
+  if (!tag) return '未知';
+  if (tag.type === 'compound') return 'Compound';
+  if (tag.type === 'list') return 'List<' + ((tag.value && tag.value.type) || '?') + '>';
+  const labels = {
+    byte: 'Byte', short: 'Short', int: 'Int', long: 'Long', float: 'Float',
+    double: 'Double', string: 'String', byteArray: 'ByteArray',
+    intArray: 'IntArray', longArray: 'LongArray'
+  };
+  return labels[tag.type] || tag.type;
+}
+
+function nbtIsContainer(tag) {
+  return !!tag && (tag.type === 'compound' || tag.type === 'list');
+}
+
+function nbtChildCount(tag) {
+  if (!tag) return 0;
+  if (tag.type === 'compound') return Object.keys(tag.value || {}).length;
+  if (tag.type === 'list') return (tag.value && Array.isArray(tag.value.value)) ? tag.value.value.length : 0;
+  return 0;
+}
+
+function nbtPathData(path) {
+  return encodeURIComponent(JSON.stringify(path || []));
+}
+
+function nbtPathFromData(value) {
+  try { return JSON.parse(decodeURIComponent(value || '[]')); } catch { return []; }
+}
+
+function nbtGetByPath(root, path) {
+  let current = { type: 'compound', value: root.value };
+  for (const key of path) {
+    if (!current) return null;
+    if (current.type === 'compound') current = current.value[key];
+    else if (current.type === 'list') current = current.value.value[Number(key)];
+    else return null;
+  }
+  return current || null;
+}
+
+function nbtLeafText(tag) {
+  if (!tag) return '';
+  if (tag.type === 'long') return Array.isArray(tag.value) ? tag.value.join(',') : String(tag.value);
+  if (tag.type === 'longArray' && Array.isArray(tag.value)) {
+    return tag.value.map((v) => Array.isArray(v) ? v.join(':') : String(v)).join(', ');
+  }
+  if (Array.isArray(tag.value)) return tag.value.map((v) => Array.isArray(v) ? v.join(',') : String(v)).join(', ');
+  if (typeof tag.value === 'boolean') return tag.value ? '1' : '0';
+  return String(tag.value == null ? '' : tag.value);
+}
+
+function nbtParseLeafValue(type, raw) {
+  const text = String(raw == null ? '' : raw).trim();
+  if (type === 'string') return text;
+  if (type === 'byte' || type === 'short' || type === 'int') {
+    const n = Number(text);
+    if (!Number.isInteger(n)) throw new Error('请输入整数');
+    return n;
+  }
+  if (type === 'long') {
+    const parts = text.split(',').map((x) => Number(x.trim()));
+    if (parts.length !== 2 || parts.some((x) => !Number.isInteger(x))) throw new Error('Long 需要 high,low 两个整数');
+    return parts;
+  }
+  if (type === 'float' || type === 'double') {
+    const n = Number(text);
+    if (!Number.isFinite(n)) throw new Error('请输入数字');
+    return n;
+  }
+  if (type === 'byteArray' || type === 'intArray' || type === 'longArray') {
+    if (!text) return [];
+    if (type === 'longArray') {
+      return text.split(/[;,\s]+/).filter(Boolean).map((pair) => {
+        const p = pair.split(':').map(Number);
+        if (p.length !== 2 || p.some((x) => !Number.isInteger(x))) throw new Error('LongArray 每项写成 high:low');
+        return p;
+      });
+    }
+    const values = text.split(/[,\s]+/).filter(Boolean).map(Number);
+    if (values.some((x) => !Number.isInteger(x))) throw new Error('数组只能包含整数');
+    return values;
+  }
+  return text;
+}
+
+function nbtRenderNode(name, tag, path, depth, query) {
+  if (!tag) return '';
+  const q = String(query || '').trim().toLowerCase();
+  const selfText = (String(name) + ' ' + nbtLeafText(tag) + ' ' + nbtTypeLabel(tag)).toLowerCase();
+  const container = nbtIsContainer(tag);
+  const childHtml = container ? nbtRenderChildren(tag, path, depth, query) : '';
+  if (q && !selfText.includes(q) && !childHtml) return '';
+  const encodedPath = nbtPathData(path);
+  const indent = Math.min(depth, 10) * 16;
+  if (!container) {
+    const type = tag.type;
+    const inputType = ['byte', 'short', 'int', 'float', 'double'].includes(type) ? 'number' : 'text';
+    return '<div class="nbt-row" style="--nbt-indent:' + indent + 'px">' +
+      '<span class="nbt-key">' + esc(name) + '</span>' +
+      '<span class="nbt-type">' + esc(nbtTypeLabel(tag)) + '</span>' +
+      '<input class="nbt-value-input" type="' + inputType + '" data-nbt-edit="' + encodedPath + '" data-nbt-type="' + esc(type) + '" value="' + esc(nbtLeafText(tag)) + '" spellcheck="false">' +
+      (path.length ? '<button class="nbt-icon-btn" data-action="nbt-delete" data-path="' + encodedPath + '" title="删除">×</button>' : '') +
+      '</div>';
+  }
+  const open = depth < 2 || !!q;
+  const count = nbtChildCount(tag);
+  return '<details class="nbt-node" ' + (open ? 'open' : '') + ' style="--nbt-indent:' + indent + 'px">' +
+    '<summary class="nbt-summary">' +
+    '<span class="nbt-key">' + esc(name) + '</span>' +
+    '<span class="nbt-type">' + esc(nbtTypeLabel(tag)) + '</span>' +
+    '<span class="nbt-count">' + count + ' 项</span>' +
+    '<span class="nbt-node-actions">' +
+    (path.length ? '<button class="nbt-icon-btn" data-action="nbt-rename" data-path="' + encodedPath + '" title="重命名">✎</button>' +
+      '<button class="nbt-icon-btn" data-action="nbt-delete" data-path="' + encodedPath + '" title="删除">×</button>' : '') +
+    '<button class="nbt-icon-btn" data-action="nbt-add" data-path="' + encodedPath + '" title="新增标签">+</button>' +
+    '</span></summary>' + childHtml + '</details>';
+}
+
+function nbtRenderChildren(tag, path, depth, query) {
+  if (tag.type === 'compound') {
+    return Object.keys(tag.value || {}).map((key) => nbtRenderNode(key, tag.value[key], path.concat(key), depth + 1, query)).join('');
+  }
+  const list = tag.value && tag.value.value;
+  if (!Array.isArray(list)) return '';
+  const limit = 500;
+  return list.slice(0, limit).map((child, index) => nbtRenderNode('[' + index + ']', child, path.concat(String(index)), depth + 1, query)).join('') +
+    (list.length > limit ? '<div class="nbt-limit">列表超过 ' + limit + ' 项，仅显示前 ' + limit + ' 项；可先导出或使用 NBTExplorer 处理。</div>' : '');
+}
+
+function pageNbt() {
+  if (!state.nbtPresets.length && !state.nbtPresetsLoading) {
+    state.nbtPresetsLoading = true;
+    setTimeout(async () => {
+      const res = await api.nbtPresets();
+      state.nbtPresets = res && res.ok ? res.files || [] : [];
+      state.nbtPresetsLoading = false;
+      if (state.page === 'nbt') render();
+    }, 0);
+  }
+  const quick = state.nbtPresets.length
+    ? state.nbtPresets.map((file) => '<button class="nbt-preset" data-action="nbt-open-path" data-path="' + esc(file.path) + '">' +
+      '<span class="nbt-preset-icon">' + icon(file.kind === 'player' ? 'user' : 'layers', 17) + '</span>' +
+      '<span><b>' + esc(file.label) + '</b><small>' + esc(file.path) + '</small></span></button>').join('')
+    : '<div class="inline-note">' + (state.nbtPresetsLoading ? '正在读取当前存档…' : '当前游戏目录没有找到 level.dat 或 playerdata。') + '</div>';
+
+  let editor = '';
+  if (state.nbtFile) {
+    const tree = state.nbtRoot ? nbtRenderNode('Root', state.nbtRoot, [], 0, state.nbtSearch) : '';
+    editor = '<section class="card nbt-editor">' +
+      '<div class="nbt-toolbar">' +
+      '<div><div class="nbt-file-name">' + esc(state.nbtName || state.nbtFile) + '</div>' +
+      '<div class="nbt-file-meta">' + (state.nbtCompressed ? 'GZip 压缩' : '未压缩') + ' · ' + esc(state.nbtType) + ' endian · ' + formatBytes(state.nbtSize) +
+      (state.nbtDirty ? ' · <b class="nbt-dirty">有未保存修改</b>' : '') + '</div></div>' +
+      '<div class="nbt-toolbar-actions">' +
+      '<button class="btn btn-primary btn-sm" data-action="nbt-save"' + (state.nbtSaving ? ' disabled' : '') + '>' + (state.nbtSaving ? '保存中…' : '保存') + '</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="nbt-restore">恢复备份</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="nbt-close">关闭</button>' +
+      '</div></div>' +
+      (state.nbtBackup ? '<div class="inline-note">上次保存备份：' + esc(state.nbtBackup) + '</div>' : '') +
+      (state.nbtError ? '<p class="inline-error" role="alert">' + esc(state.nbtError) + '</p>' : '') +
+      '<div class="nbt-search-box">' + icon('search', 15) + '<input id="nbtSearch" placeholder="搜索键名或值" value="' + esc(state.nbtSearch) + '" data-input="nbt-search"></div>' +
+      '<div class="nbt-tree">' + (tree || '<div class="inline-note">没有匹配的 NBT 节点。</div>') + '</div>' +
+      '<div class="nbt-tip">修改值后点“保存”。保存前会自动把原文件备份为 <code>.emcl.bak</code>；长数组可用 NBTExplorer 处理。</div>' +
+      '</section>';
+  } else {
+    editor = '<section class="card nbt-empty"><div class="nbt-empty-icon">' + icon('layers', 30) + '</div>' +
+      '<h2>打开一个 NBT 文件开始</h2>' +
+      '<p>支持 <code>level.dat</code>、<code>playerdata/*.dat</code>、<code>.nbt</code>、<code>.schem</code>。<br>写入前会自动备份原文件，不会直接覆盖而没有退路。</p>' +
+      '<div class="actions"><button class="btn btn-primary" data-action="nbt-open">选择 NBT 文件</button>' +
+      '<a class="btn ghost" href="https://github.com/jaquadro/NBTExplorer/releases/latest" data-action="open-url" data-url="https://github.com/jaquadro/NBTExplorer/releases/latest">下载 NBTExplorer</a></div>' +
+      '</section>';
+  }
+
+  return '<div class="nbt-page">' +
+    '<section class="nbt-hero card"><div class="nbt-hero-copy">' +
+    '<div class="badge">EMCL TOOLS · NBT</div>' +
+    '<h1>NBT 编辑器</h1>' +
+    '<p>直接浏览和修改存档数据。常用入口放在最前面，编辑区、备份和外部工具各自独立，不和普通设置混在一起。</p>' +
+    '<div class="actions"><button class="btn btn-primary" data-action="nbt-open">打开 NBT 文件</button>' +
+    (() => {
+      const level = state.nbtPresets.find((f) => f.kind === 'world');
+      return '<button class="btn ghost" data-action="' + (level ? 'nbt-open-path' : 'nbt-open') + '"' +
+        (level ? ' data-path="' + esc(level.path) + '"' : '') + '>打开 level.dat</button>';
+    })() +
+    '<a class="btn ghost" href="https://github.com/jaquadro/NBTExplorer/releases/latest" data-action="open-url" data-url="https://github.com/jaquadro/NBTExplorer/releases/latest">下载 NBTExplorer</a></div>' +
+    '</div><div class="nbt-hero-mark">' + icon('layers', 54) + '</div></section>' +
+    '<div class="nbt-quick-grid">' +
+    '<section class="card"><div class="nbt-section-head"><h2>快捷打开</h2><span class="nbt-muted">当前游戏目录</span></div>' +
+    '<div class="nbt-presets">' + quick + '</div></section>' +
+    '<section class="card"><div class="nbt-section-head"><h2>外部工具</h2><span class="nbt-muted">可选</span></div>' +
+    '<p class="nbt-muted">需要 region/区块级编辑时，使用 NBTExplorer。EMCL 内置编辑器只处理单个 NBT 文件，避免误改 .mca 区块。</p>' +
+    '<a class="btn ghost" href="https://github.com/jaquadro/NBTExplorer/releases/latest" data-action="open-url" data-url="https://github.com/jaquadro/NBTExplorer/releases/latest">打开 NBTExplorer 下载页</a></section>' +
+    '</div>' + editor + '</div>';
+}
+
+async function openNbtFile(filePath) {
+  state.nbtLoading = true;
+  state.nbtError = '';
+  render();
+  const res = filePath ? await api.nbtRead(filePath) : await api.nbtPick();
+  state.nbtLoading = false;
+  if (!res || !res.ok) {
+    if (res && res.canceled) { render(); return; }
+    state.nbtError = (res && res.error) || '读取 NBT 失败';
+    render();
+    return;
+  }
+  state.nbtFile = res.file;
+  state.nbtName = res.name;
+  state.nbtRoot = res.root;
+  state.nbtType = res.type || 'big';
+  state.nbtCompressed = !!res.compressed;
+  state.nbtSize = res.size || 0;
+  state.nbtDirty = false;
+  state.nbtBackup = '';
+  state.nbtSearch = '';
+  render();
+}
+
+async function saveNbtFile() {
+  if (!state.nbtFile || !state.nbtRoot) return;
+  state.nbtSaving = true;
+  state.nbtError = '';
+  render();
+  const res = await api.nbtSave(state.nbtFile, state.nbtRoot, state.nbtType, state.nbtCompressed);
+  state.nbtSaving = false;
+  if (!res || !res.ok) {
+    state.nbtError = (res && res.error) || '保存失败';
+    render();
+    toast(state.nbtError, 'error');
+    return;
+  }
+  state.nbtDirty = false;
+  state.nbtBackup = res.backup || '';
+  state.nbtSize = res.size || state.nbtSize;
+  toast('NBT 已保存' + (res.backup ? '，原文件已备份' : ''), 'success');
+  render();
+}
+
+async function restoreNbtBackup() {
+  if (!state.nbtFile) return;
+  if (!confirm('用 .emcl.bak 覆盖当前 NBT 文件？当前未保存修改会丢失。')) return;
+  const res = await api.nbtRestore(state.nbtFile);
+  if (!res || !res.ok) { toast((res && res.error) || '恢复失败', 'error'); return; }
+  toast('已恢复备份，正在重新读取', 'success');
+  await openNbtFile(state.nbtFile);
+}
+
+function nbtParentOf(path) {
+  if (!state.nbtRoot || !path.length) return null;
+  return nbtGetByPath(state.nbtRoot, path.slice(0, -1));
+}
+
+async function deleteNbtPath(path) {
+  const parent = nbtParentOf(path);
+  const key = path[path.length - 1];
+  if (!parent) return;
+  if (!confirm('删除这个 NBT 标签？保存前仍可关闭文件放弃修改。')) return;
+  if (parent.type === 'compound') delete parent.value[key];
+  else if (parent.type === 'list') parent.value.value.splice(Number(key), 1);
+  else return;
+  state.nbtDirty = true;
+  render();
+}
+
+async function renameNbtPath(path) {
+  const parent = nbtParentOf(path);
+  const key = path[path.length - 1];
+  if (!parent || parent.type !== 'compound') { toast('只有 Compound 下的键可以重命名', 'error'); return; }
+  const next = prompt('新的键名', key);
+  if (next == null) return;
+  const name = String(next).trim();
+  if (!name) return;
+  if (name !== key && Object.prototype.hasOwnProperty.call(parent.value, name)) {
+    toast('同名键已存在', 'error');
+    return;
+  }
+  const tag = parent.value[key];
+  delete parent.value[key];
+  parent.value[name] = tag;
+  state.nbtDirty = true;
+  render();
+}
+
+async function addNbtTag(path) {
+  const parent = nbtGetByPath(state.nbtRoot, path);
+  if (!parent) return;
+  if (parent.type === 'list') {
+    parent.value.value.push({ type: 'string', value: '' });
+    state.nbtDirty = true;
+    render();
+    return;
+  }
+  if (parent.type !== 'compound') { toast('只能在 Compound 或 List 下新增', 'error'); return; }
+  const key = prompt('新增标签名', 'NewTag');
+  if (key == null) return;
+  const name = String(key).trim();
+  if (!name) return;
+  if (Object.prototype.hasOwnProperty.call(parent.value, name)) { toast('同名键已存在', 'error'); return; }
+  parent.value[name] = { type: 'string', value: '' };
+  state.nbtDirty = true;
+  render();
+}
+
 function pageLogs() {
   const lines = state.logLines.length ? state.logLines : state.latestLog ? state.latestLog.split(/\r?\n/).map((text) => ({level:'out',text})) : [];
   return '<div class="log-workspace"><div class="section-toolbar log-toolbar"><span class="log-file" title="' + esc(state.launchLogFile || '') + '">' +
@@ -2216,6 +2539,18 @@ async function handleAction(action, el) {
       if (res && res.ok === false) toast(res.error || '无法打开链接', 'error');
       break;
     }
+    case 'nbt-open': await openNbtFile(); break;
+    case 'nbt-open-path': await openNbtFile(dataset.path); break;
+    case 'nbt-save': await saveNbtFile(); break;
+    case 'nbt-restore': await restoreNbtBackup(); break;
+    case 'nbt-close':
+      state.nbtFile = ''; state.nbtName = ''; state.nbtRoot = null; state.nbtDirty = false;
+      state.nbtBackup = ''; state.nbtError = ''; state.nbtSearch = '';
+      render();
+      break;
+    case 'nbt-delete': await deleteNbtPath(nbtPathFromData(dataset.path)); break;
+    case 'nbt-rename': await renameNbtPath(nbtPathFromData(dataset.path)); break;
+    case 'nbt-add': await addNbtTag(nbtPathFromData(dataset.path)); break;
     case 'skin-refresh': await loadSkinPage(true); break;
     case 'skin-apply': await applyRecommendedSkin(dataset.file); break;
     case 'skin-cape': await setCape(dataset.id); break;
@@ -4065,6 +4400,28 @@ function bind() {
   $('content').addEventListener('change', async (e) => {
     if (e.target.id === 'skinFileInput') {
       await uploadLocalSkin(e.target.files && e.target.files[0]);
+      return;
+    }
+    if (e.target.id === 'nbtSearch') {
+      state.nbtSearch = e.target.value;
+      render();
+      return;
+    }
+    if (e.target.dataset && e.target.dataset.nbtEdit) {
+      const path = nbtPathFromData(e.target.dataset.nbtEdit);
+      const parent = nbtParentOf(path);
+      const key = path[path.length - 1];
+      const tag = nbtGetByPath(state.nbtRoot, path);
+      if (!parent || !tag) return;
+      try {
+        tag.value = nbtParseLeafValue(tag.type, e.target.value);
+        state.nbtDirty = true;
+        state.nbtError = '';
+        render();
+      } catch (err) {
+        toast(err.message || 'NBT 值格式错误', 'error');
+        render();
+      }
       return;
     }
     if (e.target.dataset && e.target.dataset.skinVariant) {

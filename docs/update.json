@@ -1,17 +1,15 @@
 {
-  "version": "1.26.26.40",
-  "releaseDate": "2026-12-01",
+  "version": "1.26.26.41",
+  "releaseDate": "2026-12-02",
   "notes": [
-    "Windows 安装版、便携版同步到 1.26.26.40",
-    "更新检查与下载改为仅使用 api.emcl.life",
-    "修复外部链接无默认应用时的 0x483 错误",
-    "修复启动时 config is not defined",
-    "模组、光影、整合包按栏目展示推荐",
-    "增加 CurseForge / Planet Minecraft / MC百科 外部来源入口"
+    "内置 NBT 编辑器：树形浏览、基础编辑、搜索、备份与恢复",
+    "新增独立 NBT 页面，level.dat / playerdata 快捷入口",
+    "内置编辑器与 NBTExplorer 下载入口分离，避免误改 .mca 区块",
+    "更新检查与下载继续仅使用 api.emcl.life"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.40.exe",
-  "sha256": "A7CA07DB3A0C81FBB227B61AD9BE66B1C2C8AF394DEC1886E3C44EA5CCD1668B",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.40.asar",
-  "asarSha256": "5F7562F04C333E991A2B478B4A553ABE0A803173190573C54212C92B93DE9871"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.41.exe",
+  "sha256": "EA8B8FACEB78CAF7A9759616515D03C6A2F965184B0B5C5C333457D9175E350B",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.41.asar",
+  "asarSha256": "5312206D0B57B3B4BC80E1900BAFFE65E5EBC93ED1DEB63FEC35817751DC9CAD"
 }

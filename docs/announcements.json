@@ -1,6 +1,16 @@
 {
   "announcements": [
     {
+      "id": "2026-12-02-emcl-1.26.26.41-nbt",
+      "title": "EMCL 1.26.26.41 已发布：内置 NBT 编辑器",
+      "body": "新增独立 NBT 编辑器页面：支持 level.dat、playerdata/*.dat、.nbt、.schem 的树形浏览、基础字段编辑、搜索、保存与自动备份恢复。\n\n常用入口、编辑区、备份和外部工具分开布局；需要区块级编辑时可从页面打开 NBTExplorer 官方下载页。\n\n更新检查与下载继续仅使用 api.emcl.life。",
+      "date": "2026-12-02",
+      "tag": "更新",
+      "kind": "update",
+      "pinned": true,
+      "url": "https://www.emcl.life/download.html"
+    },
+    {
       "id": "2026-12-01-emcl-1.26.26.40",
       "title": "EMCL 1.26.26.40 与 Android 1.1.1 已发布",
       "body": "Windows 安装版、便携版、Windows 7/8 x64/x86 兼容版已同步到 1.26.26.40；更新检查和下载改为仅使用 api.emcl.life，不再回退 GitHub。修复外部链接无默认应用时的 0x483 错误，以及启动时 config is not defined。\n\nAndroid 1.1.1 同步迁移到 api.emcl.life 更新与公告接口；模组、光影、整合包现按栏目展示推荐，并增加 CurseForge、Planet Minecraft、MC百科外部来源入口。\n\nMicrosoft Store 商店包 1.26.40.0 已构建，等待 Partner Center 提交。",
