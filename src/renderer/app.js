@@ -106,7 +106,8 @@ const state = {
   nbtSearch: '',
   nbtBackup: '',
   nbtPresets: [],
-  nbtPresetsLoading: false
+  nbtPresetsLoading: false,
+  nbtPresetsLoaded: false
 };
 
 const PAGE_META = {
@@ -2270,12 +2271,13 @@ function nbtRenderChildren(tag, path, depth, query) {
 }
 
 function pageNbt() {
-  if (!state.nbtPresets.length && !state.nbtPresetsLoading) {
+  if (!state.nbtPresetsLoaded && !state.nbtPresetsLoading) {
     state.nbtPresetsLoading = true;
     setTimeout(async () => {
-      const res = await api.nbtPresets();
+      const res = await api.nbtPresets().catch(() => null);
       state.nbtPresets = res && res.ok ? res.files || [] : [];
       state.nbtPresetsLoading = false;
+      state.nbtPresetsLoaded = true;
       if (state.page === 'nbt') render();
     }, 0);
   }
@@ -2291,7 +2293,7 @@ function pageNbt() {
     editor = '<section class="card nbt-editor">' +
       '<div class="nbt-toolbar">' +
       '<div><div class="nbt-file-name">' + esc(state.nbtName || state.nbtFile) + '</div>' +
-      '<div class="nbt-file-meta">' + (state.nbtCompressed ? 'GZip 压缩' : '未压缩') + ' · ' + esc(state.nbtType) + ' endian · ' + formatBytes(state.nbtSize) +
+      '<div class="nbt-file-meta">' + (state.nbtCompressed ? 'GZip 压缩' : '未压缩') + ' · ' + esc(state.nbtType) + ' endian · ' + bytes(state.nbtSize) +
       (state.nbtDirty ? ' · <b class="nbt-dirty">有未保存修改</b>' : '') + '</div></div>' +
       '<div class="nbt-toolbar-actions">' +
       '<button class="btn btn-primary btn-sm" data-action="nbt-save"' + (state.nbtSaving ? ' disabled' : '') + '>' + (state.nbtSaving ? '保存中…' : '保存') + '</button>' +

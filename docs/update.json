@@ -1,15 +1,16 @@
 {
-  "version": "1.26.26.41",
+  "version": "1.26.26.42",
   "releaseDate": "2026-12-02",
   "notes": [
     "内置 NBT 编辑器：树形浏览、基础编辑、搜索、备份与恢复",
     "新增独立 NBT 页面，level.dat / playerdata 快捷入口",
     "内置编辑器与 NBTExplorer 下载入口分离，避免误改 .mca 区块",
+    "修复 NBT 快捷入口在空目录反复读取的问题",
     "更新检查与下载继续仅使用 api.emcl.life"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.41.exe",
-  "sha256": "EA8B8FACEB78CAF7A9759616515D03C6A2F965184B0B5C5C333457D9175E350B",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.41.asar",
-  "asarSha256": "5312206D0B57B3B4BC80E1900BAFFE65E5EBC93ED1DEB63FEC35817751DC9CAD"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.42.exe",
+  "sha256": "F8607AA634A0EA336A7E4A437C60708611786EC03BCBE58FED3B229B25D18294",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.42.asar",
+  "asarSha256": "1D0AEFA22E81E9BE263056B2A3761F5F4DB94B378306D80395DA0E7432FE91BF"
 }
