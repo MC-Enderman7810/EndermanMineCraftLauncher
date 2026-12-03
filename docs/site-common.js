@@ -107,7 +107,7 @@
     var script = document.currentScript;
     var src = script && script.src ? script.src.replace(/site-common\.js.*$/, '') : (location.origin + '/');
     var tag = document.createElement('script');
-    tag.src = src + 'assets/opencc-cn2t.js';
+    tag.src = src + 'assets/opencc-cn2t.js?v=1';
     tag.onload = function () {
       zhTwLoading = false;
       try {
