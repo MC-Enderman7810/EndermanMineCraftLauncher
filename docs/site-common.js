@@ -70,10 +70,10 @@
   var zhTwLoading = false;
   var NOTICE_TEXTS = {
     'en-US': 'English translation is partial; some content remains in Chinese.',
-    'ja-JP': '日本語訳は未完成です。一部の内容は中国語のまま表示されます。',
-    'ko-KR': '한국어 번역이 완성되지 않아 일부 내용이 중국어로 표시됩니다.',
-    'fr-FR': 'La traduction française est incomplète ; certains contenus restent en chinois.',
-    'ru-RU': 'Русский перевод не завершён; часть содержимого остаётся на китайском.'
+    'ja-JP': '日本語訳は未完成です。一部は英語または中国語で表示されます。',
+    'ko-KR': '한국어 번역이 완성되지 않아 일부 내용이 영어 또는 중국어로 표시됩니다.',
+    'fr-FR': 'La traduction française est incomplète ; certains contenus restent en anglais ou en chinois.',
+    'ru-RU': 'Русский перевод не завершён; часть содержимого отображается на английском или китайском.'
   };
 
   function collectText() {
