@@ -369,6 +369,9 @@ function displayVersion() {
 function render() {
   if (!state.config) return;
   applyAccent(state.config.accent);
+  if ((state.page === 'nbt' && !featureOn('nbt')) || (state.page === 'servers' && !featureOn('servers'))) {
+    state.page = 'home';
+  }
   document.body.dataset.page = state.page;
   const oldScroll = $('content').scrollTop;
   renderNav();
@@ -408,13 +411,20 @@ function render() {
   if (window.EMCL_I18N) window.EMCL_I18N.apply();
 }
 
+function featureOn(id) {
+  if (!state.config) return true;
+  if (id === 'nbt') return state.config.featureNbt !== false;
+  if (id === 'servers') return state.config.featureServers !== false;
+  return true;
+}
+
 function renderNav() {
   const activePage = state.page === 'versionPicker' ? 'home' : state.page;
   const item = (n) => '<button class="nav-item ' + (activePage === n.id ? 'active' : '') +
     '" data-nav="' + n.id + '" title="' + n.label + '" aria-label="' + n.label + '"' +
     (activePage === n.id ? ' aria-current="page"' : '') + '>' +
     uiIcon(n.icon) + '<span class="nav-label">' + n.label + '</span></button>';
-  $('nav').innerHTML = NAVS.filter((n) => !['accounts', 'settings', 'logs'].includes(n.id)).map(item).join('');
+  $('nav').innerHTML = NAVS.filter((n) => !['accounts', 'settings', 'logs'].includes(n.id) && featureOn(n.id)).map(item).join('');
   $('utilityNav').innerHTML = NAVS.filter((n) => ['settings', 'logs'].includes(n.id)).map(item).join('');
 }
 
@@ -2072,8 +2082,8 @@ function settingOption(title, hint, controls) {
 
 function pageSettings() {
   const c = state.config, java = state.java;
-  const groups = [['game','游戏'],['runtime','Java 与内存'],['downloads','下载'],['appearance','外观'],['render','渲染'],
-    ...(c.localAdmin === true ? [['developer','开发者']] : []), ['about','关于']];
+  const groups = [['game','游戏'],['runtime','Java 与内存'],['downloads','下载'],['appearance','外观'],['render','渲染'],['features','功能'],
+    ...(c.localAdmin === true && c.featureDevTools !== false ? [['developer','开发者']] : []), ['about','关于']];
   const section = groups.some(([id]) => id === state.settingsSection) ? state.settingsSection : 'game';
   const toggle = (key, label) => '<label class="switch"><input type="checkbox" data-change="' + key + '" aria-label="' + label + '"' +
     (c[key] ? ' checked' : '') + '><span></span></label>';
@@ -2124,6 +2134,12 @@ function pageSettings() {
     settingOption('Mesa3D 软件渲染', '实验性；需要系统已安装 Mesa3D。显卡不支持 OpenGL 时可尝试。', '<label class="switch"><input type="checkbox" data-change="mesaRenderer"' + (c.mesaRenderer ? ' checked' : '') + '><span></span></label>') +
     settingOption('Mesa3D 下载', '打开 Mesa3D Windows 构建发布页。', '<button class="btn btn-ghost" data-action="render-helper-mesa">打开</button>');
 
+  if (section === 'features') content = '<h2 class="detail-title">功能管理</h2>' +
+    settingOption('NBT 编辑器', '在侧栏显示 NBT 编辑器，用于查看和修改 level.dat / playerdata。关闭后入口隐藏，数据不会删除。', toggle('featureNbt', 'NBT 编辑器')) +
+    settingOption('服务器工具', '显示本地服务器、RCON 和内网穿透入口。关闭后入口隐藏，已创建的服务器配置保留。', toggle('featureServers', '服务器工具')) +
+    (isDeveloper() ? settingOption('开发者工具', '显示开发者设置和公告管理入口。', toggle('featureDevTools', '开发者工具')) : '') +
+    settingOption('自动安装 Java 17', '首次启动需要 Java 时，自动下载并安装 Java 17。也可以随时在“Java 与内存”中手动安装其他版本。', toggle('autoInstallJava', '自动安装 Java 17')) +
+    '<p class="form-footnote">功能开关默认开启。关闭只隐藏入口，不会卸载或删除游戏数据。</p>';
   if (section === 'developer') content = '<h2 class="detail-title">开发者</h2>' + announcerCard();
   if (section === 'about') content = '<h2 class="detail-title">EMCL</h2><p class="about-name">Enderman MineCraft Launcher</p>' +
     '<p class="section-meta">' + (isDeveloper() ? '开发者版本 · ' : '') + esc(displayVersion()) + '</p>' + updateSettingsCard() +
@@ -2541,6 +2557,7 @@ async function handleAction(action, el) {
       if (res && res.ok === false) toast(res.error || '无法打开链接', 'error');
       break;
     }
+    case 'first-run-finish': await finishFirstRunSetup(); break;
     case 'nbt-open': await openNbtFile(); break;
     case 'nbt-open-path': await openNbtFile(dataset.path); break;
     case 'nbt-save': await saveNbtFile(); break;
@@ -4174,6 +4191,64 @@ function closeModal() {
   state.modalReturnFocus = null;
 }
 
+function showFirstRunSetup() {
+  const c = state.config || {};
+  const features = [
+    { id: 'frNbt', key: 'featureNbt', title: 'NBT 编辑器', hint: '查看和修改 level.dat、playerdata 和 .nbt 文件', checked: c.featureNbt !== false },
+    { id: 'frServers', key: 'featureServers', title: '服务器工具', hint: '本地服务器、RCON、内网穿透和服务器推荐', checked: c.featureServers !== false },
+    ...(isDeveloper() ? [{ id: 'frDevTools', key: 'featureDevTools', title: '开发者工具', hint: '开发者设置、公告管理和内部测试入口', checked: c.featureDevTools !== false }] : [])
+  ];
+  const cards = features.map((f) => '<label class="first-run-option"><input type="checkbox" id="' + f.id + '"' + (f.checked ? ' checked' : '') + '>' +
+    '<span class="first-run-check"></span><span><b>' + f.title + '</b><small>' + f.hint + '</small></span></label>').join('');
+  openModal({
+    title: '选择你需要的功能',
+    desc: 'EMCL 会记住这次选择，以后可以在“设置 → 功能”中随时修改。',
+    className: 'first-run-modal',
+    body: '<div class="first-run-core"><span class="tag tag-blue">始终启用</span><b>游戏安装与启动</b><small>版本、账户、资源、皮肤和更新</small></div>' +
+      '<div class="first-run-options">' + cards + '</div>' +
+      '<label class="first-run-option"><input type="checkbox" id="frAutoJava">' +
+      '<span class="first-run-check"></span><span><b>自动安装 Java 17</b><small>首次启动缺少 Java 时自动下载；也可以以后手动安装</small></span></label>' +
+      '<label class="first-run-option"><input type="checkbox" id="frShortcut" checked>' +
+      '<span class="first-run-check"></span><span><b>创建桌面快捷方式</b><small>以后可以从桌面直接打开 EMCL</small></span></label>',
+    actions: [{ label: '完成设置', kind: 'primary', action: 'first-run-finish' }]
+  });
+}
+
+async function finishFirstRunSetup() {
+  const get = (id) => {
+    const el = document.getElementById(id);
+    return !!(el && el.checked);
+  };
+  const makeShortcut = get('frShortcut');
+  const autoJava = get('frAutoJava');
+  const patch = {
+    firstRun: false,
+    featureNbt: get('frNbt'),
+    featureServers: get('frServers'),
+    autoInstallJava: autoJava
+  };
+  if (isDeveloper()) patch.featureDevTools = get('frDevTools');
+  try {
+    const res = await api.patchConfig(patch);
+    state.config = res.config;
+    state.firstRun = false;
+  } catch (e) {
+    toast(e.message || '保存功能选择失败', 'error');
+    return;
+  }
+  closeModal();
+  render();
+  if (makeShortcut && api.createDesktopShortcut) {
+    api.createDesktopShortcut().then((r) => {
+      if (r && r.ok) toast('已创建桌面快捷方式', 'success');
+      else if (r && r.error) toast(r.error, 'error');
+    }).catch(() => {});
+  }
+  if (autoJava && (!state.java || !state.java.ok || state.java.tooOld)) {
+    setTimeout(() => downloadJava(17).catch(() => {}), 400);
+  }
+}
+
 function redactSensitive(text) {
   return String(text || '')
     .replace(/eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g, '<redacted-jwt>')
@@ -4473,8 +4548,11 @@ function bind() {
           ? el.value : 'zh-CN';
         await api.patchConfig({ language: lang });
         location.reload();
-      } else if (key === 'isolation' || key === 'closeAfterLaunch') {
+      } else if (['isolation', 'closeAfterLaunch', 'featureNbt', 'featureServers', 'featureDevTools', 'autoInstallJava'].includes(key)) {
         await patchSetting(key, el.checked);
+        if (state.page === 'nbt' && key === 'featureNbt' && !el.checked) state.page = 'home';
+        if (state.page === 'servers' && key === 'featureServers' && !el.checked) state.page = 'home';
+        render();
       } else if (key === 'downloadSource' || key === 'gc' || key === 'jvmArgs') {
         await patchSetting(key, el.value);
       }
@@ -4615,6 +4693,7 @@ async function patchSetting(key, value) {
     if (!openGLSupport && !state.config.softwareRenderer) setTimeout(showOpenGLWarning, 900);
     if (window.EMCL_I18N) window.EMCL_I18N.setLanguage(state.config.language || 'zh-CN');
     render();
+    if (state.firstRun) setTimeout(showFirstRunSetup, 300);
     loadLatestLog();
     loadLocalAnnouncements();
     loadAnnouncerStatus();

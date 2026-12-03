@@ -57,6 +57,7 @@ contextBridge.exposeInMainWorld('emcl', {
   nbtSave: (filePath, root, type, compressed) => ipcRenderer.invoke('nbt:save', filePath, root, type, compressed),
   nbtRestore: (filePath) => ipcRenderer.invoke('nbt:restore', filePath),
   nbtPresets: () => ipcRenderer.invoke('nbt:presets'),
+  createDesktopShortcut: () => ipcRenderer.invoke('app:createShortcut'),
 
   searchContent: (kind, query, gameVersion, loader, source) =>
     ipcRenderer.invoke('content:search', kind, query, gameVersion, loader, source),

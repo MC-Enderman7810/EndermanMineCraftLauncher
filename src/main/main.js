@@ -375,6 +375,23 @@ function registerIpc() {
     }
   });
 
+  ipcMain.handle('app:createShortcut', async () => {
+    if (process.platform !== 'win32') return { ok: false, error: '仅 Windows 支持创建桌面快捷方式' };
+    try {
+      const link = path.join(app.getPath('desktop'), 'EMCL.lnk');
+      shell.writeShortcutLink(link, 'create', {
+        target: process.execPath,
+        cwd: path.dirname(process.execPath),
+        description: 'EMCL - Enderman MineCraft Launcher',
+        icon: process.execPath,
+        iconIndex: 0
+      });
+      return { ok: true, path: link };
+    } catch (e) {
+      return { ok: false, error: e.message || '创建快捷方式失败' };
+    }
+  });
+
   ipcMain.handle('nbt:presets', async () => {
     const gameDir = store.getConfig().gameDir;
     const files = [];
