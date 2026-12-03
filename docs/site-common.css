@@ -142,3 +142,27 @@ html[data-theme="dark"] .site-prefs {
 .brand-icon { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 9px; object-fit: cover; box-shadow: 0 6px 16px rgba(31,80,130,.22); }
 .brand-icon:hover { filter: brightness(1.05); }
 img.platform-icon { object-fit: cover; background: transparent !important; padding: 0; }
+
+.site-i18n-notice {
+  position: fixed;
+  left: 14px;
+  bottom: 18px;
+  z-index: 9998;
+  max-width: min(420px, calc(100vw - 28px));
+  padding: 8px 11px;
+  border: 1px solid #F0D3A4;
+  border-radius: 9px;
+  background: #FFF7EA;
+  color: #8A5700;
+  font-size: 11px;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(80, 55, 10, .12);
+}
+html[data-theme="dark"] .site-i18n-notice {
+  border-color: #6B542B;
+  background: #2B2415;
+  color: #F0D3A4;
+}
+@media (max-width: 640px) {
+  .site-i18n-notice { left: 8px; bottom: 52px; }
+}

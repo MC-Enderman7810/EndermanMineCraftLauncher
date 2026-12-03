@@ -12,6 +12,11 @@
     '功能': 'Features', '说明': 'Guides', '下载': 'Download', '公告': 'News',
     '反馈': 'Feedback', '商弦': 'Sianh', '主页': 'Home', '首页': 'Home',
     '开发者模式': 'Developer mode', 'EMCL 开发者模式': 'EMCL Developer Mode',
+    'Android 版': 'Android', '鸿蒙版': 'HarmonyOS', '小游戏': 'Mini games',
+    '从商店下载': 'Get it from Microsoft Store',
+    'Windows 10 / 11 · 正式版 1.26.26.42': 'Windows 10 / 11 · Stable 1.26.26.42',
+    '微软 / 离线 / 第三方登录': 'Microsoft / Offline / Third-party',
+    'OpenGL 自动检测 · 软件渲染兼容': 'Auto OpenGL detection · Software rendering',
     '此页面仅向内部开发人员开放。请输入访问密码。': 'This page is restricted to internal developers. Enter the access password.',
     '访问密码': 'Access password', '进入开发者模式': 'Enter developer mode',
     '隐私政策': 'Privacy', '服务条款': 'Terms',
@@ -26,7 +31,15 @@
     '简体中文': 'Simplified Chinese', '繁體中文': 'Traditional Chinese',
     '日本語': 'Japanese', '한국어': 'Korean', 'Français': 'French', 'Русский': 'Russian'
   };
-  var en = Object.assign({}, common);
+  var siteDicts = (typeof window !== 'undefined' && window.EMCL_SITE_DICTS) ? window.EMCL_SITE_DICTS : {};
+  var dictionaries = {
+    'en-US': Object.assign({}, common, siteDicts['en-US'] || {}),
+    'ja-JP': Object.assign({}, siteDicts['ja-JP'] || {}),
+    'ko-KR': Object.assign({}, siteDicts['ko-KR'] || {}),
+    'fr-FR': Object.assign({}, siteDicts['fr-FR'] || {}),
+    'ru-RU': Object.assign({}, siteDicts['ru-RU'] || {})
+  };
+  var en = dictionaries['en-US'];
 
   function read(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
@@ -53,6 +66,15 @@
   var textNodes = [];
   var attrOriginals = new WeakMap();
   var attrNodes = [];
+  var zhTwConverter = null;
+  var zhTwLoading = false;
+  var NOTICE_TEXTS = {
+    'en-US': 'English translation is partial; some content remains in Chinese.',
+    'ja-JP': '日本語訳は未完成です。一部の内容は中国語のまま表示されます。',
+    'ko-KR': '한국어 번역이 완성되지 않아 일부 내용이 중국어로 표시됩니다.',
+    'fr-FR': 'La traduction française est incomplète ; certains contenus restent en chinois.',
+    'ru-RU': 'Русский перевод не завершён; часть содержимого остаётся на китайском.'
+  };
 
   function collectText() {
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -79,6 +101,47 @@
     });
   }
 
+  function loadZhTwConverter() {
+    if (zhTwConverter || zhTwLoading) return;
+    zhTwLoading = true;
+    var script = document.currentScript;
+    var src = script && script.src ? script.src.replace(/site-common\.js.*$/, '') : (location.origin + '/');
+    var tag = document.createElement('script');
+    tag.src = src + 'assets/opencc-cn2t.js';
+    tag.onload = function () {
+      zhTwLoading = false;
+      try {
+        var api = window.OpenCC || (window.OpenCC = {});
+        zhTwConverter = api.Converter({ from: 'cn', to: 'tw' });
+        if (document.documentElement.lang === 'zh-TW') applyLanguage('zh-TW');
+      } catch (e) {
+        console.warn('[EMCL] OpenCC init failed:', e);
+      }
+    };
+    tag.onerror = function () {
+      zhTwLoading = false;
+      console.warn('[EMCL] OpenCC asset failed to load');
+    };
+    document.head.appendChild(tag);
+  }
+
+  function showTranslationNotice(lang) {
+    var id = 'emcl-i18n-notice';
+    var note = document.getElementById(id);
+    if (lang === 'zh-CN' || lang === 'zh-TW' || !NOTICE_TEXTS[lang]) {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement('div');
+      note.id = id;
+      note.className = 'site-i18n-notice';
+      note.setAttribute('role', 'status');
+      document.body.appendChild(note);
+    }
+    note.textContent = NOTICE_TEXTS[lang];
+  }
+
   function applyLanguage(lang) {
     if (LANGS.indexOf(lang) < 0) lang = 'zh-CN';
     document.documentElement.lang = lang;
@@ -86,24 +149,42 @@
     write('emcl-lang', lang);
     document.dispatchEvent(new CustomEvent('emcl:language-changed', { detail: { lang: lang } }));
     if (!textNodes.length) collectText();
-    var dict = lang === 'zh-CN' ? null : en;
-    textNodes.forEach(function (node) {
-      var raw = originals.get(node);
-      if (raw == null) return;
-      if (!dict) { node.nodeValue = raw; return; }
-      var key = raw.trim();
-      var value = dict[key];
-      node.nodeValue = value ? raw.replace(key, value) : raw;
-    });
-    attrNodes.forEach(function (item) {
-      var rawMap = attrOriginals.get(item.el);
-      var raw = rawMap && rawMap[item.attr];
-      if (raw == null) return;
-      if (!dict) { item.el.setAttribute(item.attr, raw); return; }
-      var key = raw.trim();
-      var value = dict[key];
-      item.el.setAttribute(item.attr, value ? raw.replace(key, value) : raw);
-    });
+    showTranslationNotice(lang);
+
+    if (lang === 'zh-TW') {
+      if (!zhTwConverter) loadZhTwConverter();
+      var convert = zhTwConverter || function (value) { return value; };
+      textNodes.forEach(function (node) {
+        var raw = originals.get(node);
+        if (raw != null) node.nodeValue = convert(raw);
+      });
+      attrNodes.forEach(function (item) {
+        var rawMap = attrOriginals.get(item.el);
+        var raw = rawMap && rawMap[item.attr];
+        if (raw != null) item.el.setAttribute(item.attr, convert(raw));
+      });
+    } else {
+      var dict = lang === 'zh-CN' ? null : (dictionaries[lang] || en);
+      textNodes.forEach(function (node) {
+        var raw = originals.get(node);
+        if (raw == null) return;
+        if (!dict) { node.nodeValue = raw; return; }
+        var key = raw.trim();
+        var value = dict[key];
+        if (value == null && en !== dict) value = en[key];
+        node.nodeValue = value ? raw.replace(key, value) : raw;
+      });
+      attrNodes.forEach(function (item) {
+        var rawMap = attrOriginals.get(item.el);
+        var raw = rawMap && rawMap[item.attr];
+        if (raw == null) return;
+        if (!dict) { item.el.setAttribute(item.attr, raw); return; }
+        var key = raw.trim();
+        var value = dict[key];
+        if (value == null && en !== dict) value = en[key];
+        item.el.setAttribute(item.attr, value ? raw.replace(key, value) : raw);
+      });
+    }
     var sel = document.getElementById('siteLangSelect');
     if (sel && sel.value !== lang) sel.value = lang;
   }
@@ -120,8 +201,16 @@
     var existingTheme = document.getElementById('themeToggle');
     var existingLang = document.getElementById('langSelect');
     if (existingTheme && existingLang) {
-      // Homepage has its own controls.
+      // Homepage has its own controls; attach the shared behaviour.
       existingLang.value = document.documentElement.lang;
+      existingLang.addEventListener('change', function () { applyLanguage(existingLang.value); });
+      syncThemeButton(existingTheme);
+      existingTheme.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        write('emcl-theme', next);
+        syncThemeButton(existingTheme);
+      });
       return;
     }
     if (document.querySelector('.site-prefs')) return;
