@@ -68,6 +68,30 @@
   var attrNodes = [];
   var zhTwConverter = null;
   var zhTwLoading = false;
+  var ORIGINAL_TITLE = document.title;
+  var TITLE_EN = {
+    'EMCL Android 内测版下载': 'EMCL Android Beta Download',
+    '公告 · EMCL': 'Announcements · EMCL',
+    '定制版本 · EMCL': 'Custom Builds · EMCL',
+    '下载 EMCL - Enderman MineCraft Launcher': 'Download EMCL - Enderman MineCraft Launcher',
+    '鸿蒙版 · EMCL': 'HarmonyOS Edition · EMCL',
+    '历史版本 · EMCL': 'Version History · EMCL',
+    '隐私政策 · EMCL Studio': 'Privacy Policy · EMCL Studio',
+    'EMCL 远程控制': 'EMCL Remote Control',
+    '商弦特供版 · EMCL': 'Sianh Edition · EMCL',
+    '服务条款 · EMCL Studio': 'Terms of Service · EMCL Studio',
+    'EMCL 开发者模式': 'EMCL Developer Mode',
+    '反馈 · EMCL': 'Feedback · EMCL',
+    '账户与登录 - EMCL 使用说明': 'Accounts & Sign-in - EMCL Guides',
+    '功能说明总览 - EMCL': 'Guides Overview - EMCL',
+    '游戏安装与启动 - EMCL 使用说明': 'Install & Launch - EMCL Guides',
+    '整合包 - EMCL 使用说明': 'Modpacks - EMCL Guides',
+    '资源下载 - EMCL 使用说明': 'Resource Downloads - EMCL Guides',
+    '本地服务器 - EMCL 使用说明': 'Local Servers - EMCL Guides',
+    '日志与设置 - EMCL 使用说明': 'Logs & Settings - EMCL Guides',
+    '皮肤与披风 - EMCL 使用说明': 'Skins & Capes - EMCL Guides',
+    '公告、更新与反馈 - EMCL 使用说明': 'News, Updates & Feedback - EMCL Guides'
+  };
   var NOTICE_TEXTS = {
     'en-US': 'English translation is partial; some content remains in Chinese.',
     'ja-JP': '日本語訳は未完成です。一部は英語または中国語で表示されます。',
@@ -185,6 +209,10 @@
         item.el.setAttribute(item.attr, value ? raw.replace(key, value) : raw);
       });
     }
+    var translatedTitle = ORIGINAL_TITLE;
+    if (lang === 'zh-TW') translatedTitle = zhTwConverter ? zhTwConverter(ORIGINAL_TITLE) : ORIGINAL_TITLE;
+    else if (lang !== 'zh-CN') translatedTitle = TITLE_EN[ORIGINAL_TITLE] || ORIGINAL_TITLE;
+    document.title = translatedTitle;
     var sel = document.getElementById('siteLangSelect');
     if (sel && sel.value !== lang) sel.value = lang;
   }
