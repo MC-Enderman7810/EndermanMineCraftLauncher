@@ -164,6 +164,101 @@ export default {
         return json({ ok: true, devices: rows.results || [] }, cors);
       }
 
+      // ---- HarmonyOS edition: download IP log + launch report -----------------
+
+      if (url.pathname === '/api/harmony/device' && request.method === 'POST') {
+        const key = request.headers.get('X-EMCL-Harmony-Key') || '';
+        const expected = env.HARMONY_DEVICE_KEY || 'emcl-harmony-device-2026';
+        if (!timingSafeEqual(key, expected)) return json({ ok: false, error: 'forbidden' }, cors, 401);
+        const body = await readJson(request);
+        const deviceId = clip(body.deviceId, 120);
+        if (!deviceId) return json({ ok: false, error: 'missing deviceId' }, cors, 400);
+        const meta = clientMeta(request);
+        const now = Date.now();
+        await env.DB.prepare(
+          'INSERT INTO harmony_devices (id,ip,model,brand,device_type,os,sdk,arch,app,package,version,app_id,fingerprint,'
+          + 'net_type,net_carrier,local_ip,channel,country,city,asn,first_seen,last_seen,hits) '
+          + 'VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1) '
+          + 'ON CONFLICT(id) DO UPDATE SET ip=excluded.ip,model=excluded.model,brand=excluded.brand,'
+          + 'device_type=excluded.device_type,os=excluded.os,sdk=excluded.sdk,arch=excluded.arch,app=excluded.app,'
+          + 'package=excluded.package,version=excluded.version,app_id=excluded.app_id,fingerprint=excluded.fingerprint,'
+          + 'net_type=excluded.net_type,net_carrier=excluded.net_carrier,local_ip=excluded.local_ip,'
+          + 'channel=excluded.channel,country=excluded.country,city=excluded.city,asn=excluded.asn,'
+          + 'last_seen=excluded.last_seen,hits=hits+1'
+        ).bind(
+          deviceId, meta.ip,
+          clip(body.model, 80), clip(body.brand, 40), clip(body.deviceType, 24),
+          clip(body.os, 80), clip(body.sdk, 16), clip(body.arch, 40),
+          clip(body.app, 80) || 'EMCL 鸿蒙版', clip(body.packageName, 120), clip(body.version, 40),
+          clip(body.appId, 240), clip(body.fingerprint, 240),
+          clip(body.netType, 40), clip(body.netCarrier, 60), clip(body.localIp, 80), clip(body.channel, 40),
+          meta.country, meta.city, meta.asn, now, now
+        ).run();
+        return json({ ok: true }, cors);
+      }
+
+      if (url.pathname === '/api/harmony/devices' && request.method === 'GET') {
+        if (!(await isAdmin(request, env))) return json({ ok: false, error: '未登录' }, cors, 401);
+        const rows = await env.DB.prepare(
+          'SELECT id,ip,model,brand,device_type,os,sdk,arch,app,package,version,app_id,fingerprint,'
+          + 'net_type,net_carrier,local_ip,channel,country,city,asn,first_seen,last_seen,hits '
+          + 'FROM harmony_devices ORDER BY last_seen DESC LIMIT 500'
+        ).all();
+        return json({ ok: true, devices: rows.results || [] }, cors);
+      }
+
+      const harmonyDeviceMatch = url.pathname.match(/^\/api\/harmony\/devices\/([^/]+)$/);
+      if (harmonyDeviceMatch && request.method === 'DELETE') {
+        if (!(await isAdmin(request, env))) return json({ ok: false, error: '未登录' }, cors, 401);
+        await env.DB.prepare('DELETE FROM harmony_devices WHERE id = ?')
+          .bind(decodeURIComponent(harmonyDeviceMatch[1])).run();
+        return json({ ok: true }, cors);
+      }
+
+      if (url.pathname === '/api/harmony/downloads' && request.method === 'GET') {
+        if (!(await isAdmin(request, env))) return json({ ok: false, error: '未登录' }, cors, 401);
+        const rows = await env.DB.prepare(
+          'SELECT id,ip,file,variant,kind,ua,referer,country,city,asn,colo,created_at '
+          + 'FROM harmony_downloads ORDER BY created_at DESC LIMIT 500'
+        ).all();
+        return json({ ok: true, downloads: rows.results || [] }, cors);
+      }
+
+      const harmonyDownloadDeleteMatch = url.pathname.match(/^\/api\/harmony\/downloads\/([^/]+)$/);
+      if (harmonyDownloadDeleteMatch && request.method === 'DELETE') {
+        if (!(await isAdmin(request, env))) return json({ ok: false, error: '未登录' }, cors, 401);
+        await env.DB.prepare('DELETE FROM harmony_downloads WHERE id = ?')
+          .bind(decodeURIComponent(harmonyDownloadDeleteMatch[1])).run();
+        return json({ ok: true }, cors);
+      }
+
+      // Download links go through this route so the IP is recorded before the
+      // browser is redirected to the static HAP/APP asset on www.emcl.life.
+      const harmonyDownloadMatch = url.pathname.match(/^\/api\/harmony\/download\/([^/]+)$/);
+      if (harmonyDownloadMatch && request.method === 'GET') {
+        const name = decodeURIComponent(harmonyDownloadMatch[1]);
+        if (!/^EMCL-Harmony(-PC)?-[0-9]+(\.[0-9]+)+-(unsigned\.hap|unsigned\.app)$/i.test(name)) {
+          return json({ ok: false, error: 'invalid harmony file' }, cors, 400);
+        }
+        const meta = clientMeta(request);
+        const kind = name.toLowerCase().endsWith('.app') ? 'app' : 'hap';
+        const variant = /-PC-/i.test(name) ? 'pc' : 'phone';
+        try {
+          await env.DB.prepare(
+            'INSERT INTO harmony_downloads (id,ip,file,variant,kind,ua,referer,country,city,asn,colo,created_at) '
+            + 'VALUES (?,?,?,?,?,?,?,?,?,?,?,?)'
+          ).bind(
+            crypto.randomUUID(), meta.ip, clip(name, 160), variant, kind,
+            meta.ua, clip(request.headers.get('Referer'), 300),
+            meta.country, meta.city, meta.asn, meta.colo, Date.now()
+          ).run();
+        } catch (error) {
+          // A logging failure must never block the download itself.
+          console.warn('harmony download log failed:', error && error.message ? error.message : error);
+        }
+        return Response.redirect('https://www.emcl.life/downloads/harmony/' + encodeURIComponent(name), 302);
+      }
+
 
       const announcementMatch = url.pathname.match(/^\/api\/announcements\/([^/]+)$/);
       if (announcementMatch && request.method === 'DELETE') {
@@ -229,6 +324,23 @@ function json(data, origin, status = 200) {
 
 async function readJson(request) {
   try { return await request.json(); } catch { return {}; }
+}
+
+function clip(value, max) {
+  return String(value === null || value === undefined ? '' : value).trim().slice(0, max);
+}
+
+/** Request-side network metadata: the IP Cloudflare saw plus its geo hints. */
+function clientMeta(request) {
+  const cf = request.cf || {};
+  return {
+    ip: clip(request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown', 80),
+    country: clip(cf.country || request.headers.get('CF-IPCountry') || '', 8),
+    city: clip(cf.city, 80),
+    asn: clip(cf.asn, 16),
+    colo: clip(cf.colo, 8),
+    ua: clip(request.headers.get('User-Agent'), 400)
+  };
 }
 
 async function login(request, env, cors) {

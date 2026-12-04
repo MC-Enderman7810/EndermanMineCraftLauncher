@@ -35,34 +35,43 @@
       <li><strong>网络请求</strong>：读取 Mojang/BMCLAPI 版本清单、Modrinth 项目与更新公告时，会向相应服务发送必要的 HTTP 请求，包括 IP 地址和 User-Agent。</li>
     </ul>
 
-    <h2>2. 账户令牌</h2>
+    <h2>2. 鸿蒙版下载与启动上报</h2>
+<p>为了防止改包重发、识别非官方构建并排查安装问题，鸿蒙版（HAP / APP）会额外记录以下信息：</p>
+<ul>
+<li><strong>下载记录</strong>：从 emcl.life 下载鸿蒙版时，服务器会记录你的 IP、地区、User-Agent、下载文件名和时间。</li>
+<li><strong>启动上报</strong>：鸿蒙版启动时会上报安装标识（本机随机生成）、设备型号与品牌、系统版本、CPU 架构、应用版本、签名指纹（appId / fingerprint）、网络类型、本机内网地址和运营商名称。</li>
+<li><strong>用途</strong>：仅用于识别非官方改包、统计安装量和排查兼容问题，不用于广告画像，也不会出售或公开。</li>
+</ul>
+<p>如果你不希望被记录，请不要下载或运行鸿蒙版。Windows、Linux、macOS 和 Android 版本不包含这套上报。</p>
+
+<h2>3. 账户令牌</h2>
     <p>微软/Xbox 的 access token 和 refresh token 只保存在本机，使用 Windows DPAPI 加密（或仅限当前用户可读的本地存储）。我们不会把令牌上传到 EMCL 服务器。</p>
 
-    <h2>3. 我们不做什么</h2>
+    <h2>4. 我们不做什么</h2>
     <ul>
       <li>不出售、出租或交换你的个人数据。</li>
       <li>不收集与功能无关的键盘输入、屏幕内容或通讯录。</li>
       <li>不把账户令牌发送给第三方广告或分析服务。</li>
     </ul>
 
-    <h2>4. 第三方服务</h2>
+    <h2>5. 第三方服务</h2>
     <p>本应用可能访问 Microsoft 登录、Xbox Live、Minecraft Services、Mojang/BMCLAPI、Modrinth 和 GitHub。它们各自有自己的隐私政策。你使用这些服务时，同时受其条款约束。</p>
 
-    <h2>5. 数据保留与删除</h2>
+    <h2>6. 数据保留与删除</h2>
     <p>本地数据由你控制。你可以在应用内删除账户、日志、服务器配置和备份，也可以直接删除应用数据目录：</p>
     <p><code>%APPDATA%\emcl-launcher</code>（发布版）<br><code>%APPDATA%\emcl-launcher-dev</code>（开发者版）</p>
     <p>如需协助删除数据，请联系支持邮箱。</p>
 
-    <h2>6. 儿童</h2>
+    <h2>7. 儿童</h2>
     <p>本应用不面向 13 岁以下儿童。若你是未成年人，请在监护人同意下使用，并遵守 Minecraft 与 Microsoft 的账户年龄要求。</p>
 
-    <h2>7. 安全</h2>
+    <h2>8. 安全</h2>
     <p>我们采用最小权限、日志脱敏和本地加密等措施，但任何软件都无法保证绝对安全。请保护你的 Microsoft 账户，开启两步验证，不要分享密码或令牌。</p>
 
-    <h2>8. 政策更新</h2>
+    <h2>9. 政策更新</h2>
     <p>我们可能更新本政策。更新后会修改生效日期，并在本页面发布。继续使用即表示接受更新后的政策。</p>
 
-    <h2>9. 联系方式</h2>
+    <h2>10. 联系方式</h2>
     <p>支持邮箱：EMCLsupport2026@163.com</p>
     <p>项目地址：<a href="https://github.com/MC-Enderman7810/EndermanMineCraftLauncher">GitHub</a></p>
   </div>

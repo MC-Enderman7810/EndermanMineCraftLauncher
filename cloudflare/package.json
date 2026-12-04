@@ -1,0 +1,5 @@
+{
+  "name": "emcl-api",
+  "private": true,
+  "type": "module"
+}

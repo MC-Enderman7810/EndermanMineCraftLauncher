@@ -152,6 +152,21 @@
       <div id="deviceList" style="margin-top:12px;overflow:auto"></div>
     </section>
 
+    <section class="card" id="harmonyPanel" style="margin-top:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div><h2 style="margin:0">鸿蒙版下载记录</h2><p class="note" style="margin:4px 0 0">点击鸿蒙版 HAP / APP 下载按钮时记录的 IP、地区和文件。</p></div>
+        <div class="actions" style="margin:0">
+          <button class="btn ghost" id="refreshHarmonyDownloads" type="button">刷新下载</button>
+          <button class="btn ghost" id="refreshHarmonyDevices" type="button">刷新鸿蒙设备</button>
+        </div>
+      </div>
+      <div id="harmonyDownloadList" style="margin-top:12px;overflow:auto"></div>
+
+      <h3 style="margin:20px 0 4px;font-size:13px">鸿蒙设备上报</h3>
+      <p class="note" style="margin:0 0 8px">鸿蒙版启动时上报的设备型号、网络环境、版本和签名标识；正式包与改包重签的签名指纹不同。</p>
+      <div id="harmonyDeviceList" style="overflow:auto"></div>
+    </section>
+
     <section class="card" style="margin-top:14px">
       <h2>发布公告</h2>
       <p class="note">发布后，启动器和 emcl.life/announcements.html 会从同一份公告数据读取。</p>
@@ -264,6 +279,8 @@
     var adminStatus = document.getElementById('adminStatus');
     var feedbackList = document.getElementById('feedbackList');
     var deviceList = document.getElementById('deviceList');
+    var harmonyDownloadList = document.getElementById('harmonyDownloadList');
+    var harmonyDeviceList = document.getElementById('harmonyDeviceList');
     var feedbackItems = [];
     var announcementsList = document.getElementById('announcementsList');
 
@@ -293,6 +310,7 @@
         setAdminStatus('已登录，可以管理反馈和公告。');
         await loadFeedback();
         await loadDevices();
+        await Promise.all([loadHarmonyDownloads(), loadHarmonyDevices()]);
         await loadAnnouncements();
       } catch (e) {
         setAdminStatus(e.message || '开发者接口登录失败', true);
@@ -304,6 +322,7 @@
         setAdminStatus('正在加载反馈…');
         await loadFeedback();
         await loadDevices();
+        await Promise.all([loadHarmonyDownloads(), loadHarmonyDevices()]);
         await loadAnnouncements();
       } else if (input && input.value) {
         await adminLogin(input.value);
@@ -463,12 +482,134 @@
         try {
           await apiFetch('/api/dev/devices/' + encodeURIComponent(id), { method: 'DELETE' });
           await loadDevices();
+        await Promise.all([loadHarmonyDownloads(), loadHarmonyDevices()]);
         } catch (err) {
           button.disabled = false;
           alert(err.message || '删除失败');
         }
       });
     }
+
+    async function loadHarmonyDownloads() {
+      if (!harmonyDownloadList) return;
+      try {
+        var data = await apiFetch('/api/harmony/downloads');
+        var rows = (data.downloads || []).map(function (d) {
+          var when = d.created_at ? new Date(d.created_at).toLocaleString('zh-CN') : '';
+          var place = [d.country, d.city].filter(Boolean).join(' · ');
+          var ua = String(d.ua || '');
+          var uaShort = ua.length > 60 ? ua.slice(0, 60) + '…' : ua;
+          var variant = d.variant === 'pc' ? '鸿蒙电脑' : '手机 / 平板';
+          return '<tr>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;white-space:nowrap">' + esc(when) + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;white-space:nowrap"><b>' + esc(d.ip || '') + '</b></td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7">' + esc(d.file || '') + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;white-space:nowrap">' + esc(variant) + ' · ' + esc(d.kind || '') + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;white-space:nowrap">' + esc(place) + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;max-width:360px"><span title="' + esc(ua) + '">' + esc(uaShort) + '</span></td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;text-align:right"><button type="button" data-harmony-download-delete="' + esc(d.id) + '" title="删除这条下载记录" style="border:0;background:transparent;cursor:pointer;font-size:15px;line-height:1;padding:2px 4px">🗑</button></td>' +
+            '</tr>';
+        }).join('');
+        harmonyDownloadList.innerHTML = rows
+          ? '<table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">时间</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">IP</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">文件</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">类型</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">地区</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">User-Agent</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA"></th>' +
+            '</tr></thead><tbody>' + rows + '</tbody></table>'
+          : '<p class="note">还没有鸿蒙版下载记录。</p>';
+      } catch (e) {
+        harmonyDownloadList.innerHTML = '<p class="note" style="color:#B33A3A">读取下载记录失败：' + esc(e.message) + '</p>';
+      }
+    }
+
+    async function loadHarmonyDevices() {
+      if (!harmonyDeviceList) return;
+      try {
+        var data = await apiFetch('/api/harmony/devices');
+        var rows = (data.devices || []).map(function (d) {
+          var last = d.last_seen ? new Date(d.last_seen).toLocaleString('zh-CN') : '';
+          var device = [d.brand, d.model].filter(Boolean).join(' ');
+          var osText = [d.os, d.sdk ? 'API ' + d.sdk : '', d.arch].filter(Boolean).join(' · ');
+          var net = [d.net_type, d.local_ip].filter(Boolean).join(' · ');
+          var appId = String(d.app_id || '');
+          var appIdShort = appId.length > 28 ? appId.slice(0, 28) + '…' : appId;
+          var fp = String(d.fingerprint || '');
+          var fpShort = fp.length > 24 ? fp.slice(0, 24) + '…' : fp;
+          var signature = fp
+            ? '<span title="' + esc(fp) + '">' + esc(fpShort) + '</span>'
+            : '<span style="color:#B33A3A">未签名 / 无指纹</span>';
+          return '<tr>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;white-space:nowrap">' + esc(last) + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;white-space:nowrap"><b>' + esc(d.ip || '') + '</b></td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7">' + esc(device) + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;white-space:nowrap">' + esc(osText) + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;white-space:nowrap">' + esc(d.version || '') + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;white-space:nowrap">' + esc(net) + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;max-width:320px">' + signature + '<div style="color:#8A9AAE;font-size:10px" title="' + esc(appId) + '">' + esc(appIdShort) + '</div></td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;text-align:right">' + esc(String(d.hits || 0)) + '</td>' +
+            '<td style="padding:7px 8px;border-bottom:1px solid #E6EEF7;text-align:right"><button type="button" data-harmony-device-delete="' + esc(d.id) + '" title="删除这条设备记录" style="border:0;background:transparent;cursor:pointer;font-size:15px;line-height:1;padding:2px 4px">🗑</button></td>' +
+            '</tr>';
+        }).join('');
+        harmonyDeviceList.innerHTML = rows
+          ? '<table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">最近</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">IP</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">设备</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">系统</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">版本</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">网络</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">签名指纹 / 应用标识</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA">次数</th>' +
+            '<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #C9D9EA"></th>' +
+            '</tr></thead><tbody>' + rows + '</tbody></table>'
+          : '<p class="note">还没有鸿蒙设备上报。</p>';
+      } catch (e) {
+        harmonyDeviceList.innerHTML = '<p class="note" style="color:#B33A3A">读取鸿蒙设备失败：' + esc(e.message) + '</p>';
+      }
+    }
+
+    if (harmonyDownloadList) {
+      harmonyDownloadList.addEventListener('click', async function (e) {
+        var button = e.target.closest ? e.target.closest('[data-harmony-download-delete]') : null;
+        if (!button) return;
+        var id = button.getAttribute('data-harmony-download-delete');
+        if (!id || !confirm('删除这条下载记录？')) return;
+        button.disabled = true;
+        try {
+          await apiFetch('/api/harmony/downloads/' + encodeURIComponent(id), { method: 'DELETE' });
+          await loadHarmonyDownloads();
+        } catch (err) {
+          button.disabled = false;
+          alert(err.message || '删除失败');
+        }
+      });
+    }
+
+    if (harmonyDeviceList) {
+      harmonyDeviceList.addEventListener('click', async function (e) {
+        var button = e.target.closest ? e.target.closest('[data-harmony-device-delete]') : null;
+        if (!button) return;
+        var id = button.getAttribute('data-harmony-device-delete');
+        if (!id || !confirm('删除这条鸿蒙设备记录？')) return;
+        button.disabled = true;
+        try {
+          await apiFetch('/api/harmony/devices/' + encodeURIComponent(id), { method: 'DELETE' });
+          await loadHarmonyDevices();
+        } catch (err) {
+          button.disabled = false;
+          alert(err.message || '删除失败');
+        }
+      });
+    }
+
+    var refreshHarmonyDownloads = document.getElementById('refreshHarmonyDownloads');
+    if (refreshHarmonyDownloads) refreshHarmonyDownloads.addEventListener('click', loadHarmonyDownloads);
+    var refreshHarmonyDevices = document.getElementById('refreshHarmonyDevices');
+    if (refreshHarmonyDevices) refreshHarmonyDevices.addEventListener('click', loadHarmonyDevices);
 
     if (feedbackList) {
       feedbackList.addEventListener('click', async function (e) {

@@ -61,22 +61,24 @@
       如果手机是 HarmonyOS 4 或更低版本（兼容 Android），请直接安装 <a href="./android.html">EMCL Android APK</a>，不要使用 HAP。
     </div>
 
+    <p class="lead" style="font-size:12px">下载与启动会记录 IP、设备型号、网络类型和签名标识，用于防止改包重发、统计安装量和排查安装问题，详见 <a href="./privacy.html">隐私政策</a>。</p>
+
     <section class="grid">
       <article class="card">
         <h2>鸿蒙手机 / 平板</h2>
         <p>支持 phone、tablet、2in1 设备。包含 EMCL 宽屏侧栏、资源推荐、版本管理、设置、日志和关于页。</p>
-        <div class="meta"><span class="chip">HAP</span><span class="chip">1.0.0</span><span class="chip">未签名</span></div>
-        <a class="btn" href="./downloads/harmony/EMCL-Harmony-1.0.0-unsigned.hap">下载 HAP</a>
-        <a class="btn ghost" href="./downloads/harmony/EMCL-Harmony-1.0.0-unsigned.app">下载 APP 包</a>
-        <div class="hash">SHA256：69FCB4BC6504BAD05F2DDB31947655AD9914790684F9C767DCB92082A7513FBE</div>
+        <div class="meta"><span class="chip">HAP</span><span class="chip">1.0.1</span><span class="chip">未签名</span></div>
+        <a class="btn" href="https://api.emcl.life/api/harmony/download/EMCL-Harmony-1.0.1-unsigned.hap">下载 HAP 1.0.1</a>
+        <a class="btn ghost" href="https://api.emcl.life/api/harmony/download/EMCL-Harmony-1.0.1-unsigned.app">下载 APP 包</a>
+        <div class="hash">SHA256：B8F4C77E671475F7407657E22850120BFA20755D0090DE35348CAE932A7D1343</div>
       </article>
 
       <article class="card">
         <h2>鸿蒙电脑版</h2>
         <p>仅面向 2in1 设备，宽屏侧栏 180vp，首页四列快捷入口，资源推荐双列卡片。</p>
-        <div class="meta"><span class="chip">HAP</span><span class="chip">1.0.0</span><span class="chip">2in1</span></div>
-        <a class="btn" href="./downloads/harmony/EMCL-Harmony-PC-1.0.0-unsigned.hap">下载电脑版 HAP</a>
-        <div class="hash">SHA256：47D34BF9E58190829813B812CD4FC6C4B52F47F2254293A45A9F8943E711CF47</div>
+        <div class="meta"><span class="chip">HAP</span><span class="chip">1.0.1</span><span class="chip">2in1</span></div>
+        <a class="btn" href="https://api.emcl.life/api/harmony/download/EMCL-Harmony-PC-1.0.1-unsigned.hap">下载电脑版 HAP 1.0.1</a>
+        <div class="hash">SHA256：0AA78B3459CCD5BA973669A00BAF56A1419B8C3A4A27DF984AABC95587FCAC39</div>
       </article>
 
       <article class="card">
@@ -98,7 +100,7 @@
         <li>连接设备后点击运行，或使用 DevEco 模拟器安装。</li>
       </ol>
       <p>命令行安装已签名 HAP：</p>
-      <pre style="font-size:11px;background:#0B2B52;color:#EAF3FF;padding:12px;border-radius:8px;overflow:auto"><code>hdc install EMCL-Harmony-1.0.0-signed.hap</code></pre>
+      <pre style="font-size:11px;background:#0B2B52;color:#EAF3FF;padding:12px;border-radius:8px;overflow:auto"><code>hdc install EMCL-Harmony-1.0.1-signed.hap</code></pre>
       <p>常见错误：<code>9568289 signature verification failed</code> 表示 HAP 未签名或证书不被设备信任；<code>install failed due to grant request permissions failed</code> 通常是签名 Profile 与设备不匹配。这两种情况都需要重新生成华为签名，不能通过修改文件解决。</p>
       <p>没有 DevEco Studio 或无法完成华为开发者认证的用户，请使用 Android APK 或等待华为应用市场正式版。上架需要开发者实名认证和发布签名。</p>
       <a class="btn ghost" href="./guides/index.html">查看使用说明</a>
