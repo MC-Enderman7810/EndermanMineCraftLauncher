@@ -38,6 +38,7 @@ class Store {
     const defaults = this.defaultConfig();
     const loaded = await readJson(this.configFile, {});
     this.config = this.mergeConfig(defaults, loaded || {});
+    await this.applyInstallerFeatures();
     // 首次启动时优先复用官方 / PCL2 常用的 %APPDATA%\.minecraft，避免用户还要手动导入
     if (!loaded || !loaded.gameDir) {
       const official = path.join(app.getPath('appData'), '.minecraft');
@@ -52,6 +53,24 @@ class Store {
     if (!Array.isArray(this.accounts)) this.accounts = [];
     await this.saveConfig();
     return this.config;
+  }
+
+  async applyInstallerFeatures() {
+    const marker = path.join(process.resourcesPath || '', 'emcl-features.json');
+    if (!marker || !fs.existsSync(marker)) return;
+    try {
+      const data = JSON.parse(await fsp.readFile(marker, 'utf8'));
+      const flag = (value, fallback = true) => value == null ? fallback : !!Number(value);
+      this.config.featureNbt = flag(data.nbt, true);
+      this.config.featureServers = flag(data.servers, true);
+      this.config.featureDevTools = flag(data.devTools, isDev);
+      this.config.autoInstallJava = flag(data.autoInstallJava, false);
+      // 安装器已经让用户选过功能，不再显示首次启动向导。
+      this.config.firstRun = false;
+      await fsp.unlink(marker).catch(() => {});
+    } catch (e) {
+      console.warn('[EMCL] invalid installer feature file:', e.message);
+    }
   }
 
   defaultConfig() {

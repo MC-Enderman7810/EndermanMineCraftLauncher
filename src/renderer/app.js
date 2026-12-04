@@ -4694,6 +4694,9 @@ async function patchSetting(key, value) {
     if (window.EMCL_I18N) window.EMCL_I18N.setLanguage(state.config.language || 'zh-CN');
     render();
     if (state.firstRun) setTimeout(showFirstRunSetup, 300);
+    if (!state.firstRun && state.config.autoInstallJava && (!state.java || !state.java.ok || state.java.tooOld)) {
+      setTimeout(() => downloadJava(17).catch(() => {}), 1200);
+    }
     loadLatestLog();
     loadLocalAnnouncements();
     loadAnnouncerStatus();
