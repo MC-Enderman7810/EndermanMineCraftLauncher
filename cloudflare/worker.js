@@ -234,6 +234,11 @@ export default {
 
       // Download links go through this route so the IP is recorded before the
       // browser is redirected to the static HAP/APP asset on www.emcl.life.
+      // 鸿蒙版暂停下载：保留历史文件，但不再对外发放新的 HAP/APP。
+      if (url.pathname.startsWith('/api/harmony/download/') && request.method === 'GET') {
+        return json({ ok: false, error: 'EMCL 鸿蒙版下载已暂停，等待签名和安装验证完成' }, cors, 503);
+      }
+
       const harmonyDownloadMatch = url.pathname.match(/^\/api\/harmony\/download\/([^/]+)$/);
       if (harmonyDownloadMatch && request.method === 'GET') {
         const name = decodeURIComponent(harmonyDownloadMatch[1]);
