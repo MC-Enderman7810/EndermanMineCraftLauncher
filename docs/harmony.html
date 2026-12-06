@@ -54,6 +54,11 @@
     <h1>EMCL 鸿蒙版</h1>
     <p class="lead">面向 HarmonyOS 手机、平板和鸿蒙电脑的 Minecraft Java 版启动器。基于 ArkTS 原生界面，保留 Java 运行时、版本安装、模组、整合包、账户、皮肤、服务器和日志能力。</p>
 
+    <div class="notice" style="border-color:#E6B86A;background:#FFF7E8;color:#8A5700 !important">
+      <b>鸿蒙版下载已暂停。</b><br>
+      当前按钮不可用，待签名和安装验证完成后再恢复；安卓用户请使用 <a href="./android.html">Android APK</a>。
+    </div>
+
     <div class="notice">
       <b>当前为未签名测试构建，不能直接点按安装。</b><br>
       HAP 不是 APK：手机文件管理器双击 HAP 不会安装。未签名 HAP 只适用于 DevEco 模拟器；真机必须使用华为开发者证书和 Profile 签名后，通过 DevEco Studio 或 <code>hdc install</code> 安装。正式上架包会在华为 AppGallery Connect 完成发布签名后提供。
@@ -68,8 +73,8 @@
         <h2>鸿蒙手机 / 平板</h2>
         <p>支持 phone、tablet、2in1 设备。包含 EMCL 宽屏侧栏、资源推荐、版本管理、设置、日志和关于页。</p>
         <div class="meta"><span class="chip">HAP</span><span class="chip">1.0.1</span><span class="chip">未签名</span></div>
-        <a class="btn" href="https://api.emcl.life/api/harmony/download/EMCL-Harmony-1.0.1-unsigned.hap">下载 HAP 1.0.1</a>
-        <a class="btn ghost" href="https://api.emcl.life/api/harmony/download/EMCL-Harmony-1.0.1-unsigned.app">下载 APP 包</a>
+        <span class="btn disabled" aria-disabled="true" title="鸿蒙版下载暂停">HAP 1.0.1（暂停下载）</span>
+        <span class="btn ghost disabled" aria-disabled="true" title="鸿蒙版下载暂停">APP 包（暂停下载）</span>
         <div class="hash">SHA256：B8F4C77E671475F7407657E22850120BFA20755D0090DE35348CAE932A7D1343</div>
       </article>
 
@@ -77,7 +82,7 @@
         <h2>鸿蒙电脑版</h2>
         <p>仅面向 2in1 设备，宽屏侧栏 180vp，首页四列快捷入口，资源推荐双列卡片。</p>
         <div class="meta"><span class="chip">HAP</span><span class="chip">1.0.1</span><span class="chip">2in1</span></div>
-        <a class="btn" href="https://api.emcl.life/api/harmony/download/EMCL-Harmony-PC-1.0.1-unsigned.hap">下载电脑版 HAP 1.0.1</a>
+        <span class="btn disabled" aria-disabled="true" title="鸿蒙版下载暂停">电脑版 HAP 1.0.1（暂停下载）</span>
         <div class="hash">SHA256：0AA78B3459CCD5BA973669A00BAF56A1419B8C3A4A27DF984AABC95587FCAC39</div>
       </article>
 

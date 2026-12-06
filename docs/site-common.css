@@ -143,6 +143,23 @@ html[data-theme="dark"] .site-prefs {
 .brand-icon:hover { filter: brightness(1.05); }
 img.platform-icon { object-fit: cover; background: transparent !important; padding: 0; }
 
+.btn.disabled,
+.btn[aria-disabled="true"] {
+  background: #DCE6F0 !important;
+  border-color: #CBD8E5 !important;
+  color: #8A9BAC !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .btn.disabled,
+html[data-theme="dark"] .btn[aria-disabled="true"] {
+  background: #24384a !important;
+  border-color: #344c62 !important;
+  color: #7f94a8 !important;
+}
+
 .site-i18n-notice {
   position: fixed;
   left: 14px;
