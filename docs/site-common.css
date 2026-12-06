@@ -183,3 +183,5 @@ html[data-theme="dark"] .site-i18n-notice {
 @media (max-width: 640px) {
   .site-i18n-notice { left: 8px; bottom: 52px; }
 }
+
+/* deploy retry: Harmony downloads paused */
