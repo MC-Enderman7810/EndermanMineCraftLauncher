@@ -42,6 +42,10 @@ const state = {
   categoryRecommendHits: [],
   categoryRecommendLoading: false,
   categoryRecommendError: '',
+  contentUpdates: [],
+  contentUpdatesLoading: false,
+  contentUpdatesError: '',
+  contentUpdatesKey: '',
   servers: [],
   serverId: '',
   serverLogs: [],
@@ -859,19 +863,43 @@ function pageResources() {
       (state.resourceKind === 'datapack' ? '<select class="select" data-change="resource-world" aria-label="目标存档">' +
         (state.worlds.length ? state.worlds.map((w) => '<option value="' + esc(w.name) + '"' + (w.name === state.resourceWorld ? ' selected' : '') + '>' + esc(w.name) + '</option>').join('')
           : '<option value="">没有存档</option>') + '</select>' : '') +
-      '<div class="spacer"></div><button class="btn btn-ghost btn-sm" data-action="refresh-content">刷新本地</button>' +
+      '<div class="spacer"></div><button class="btn btn-ghost btn-sm" data-action="check-content-updates"' + (state.contentUpdatesLoading ? ' disabled' : '') + '>' + (state.contentUpdatesLoading ? '检查中…' : '检查更新') + '</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="refresh-content">刷新本地</button>' +
       (isDeveloper() ? rowMenu('更多', '<button data-action="cf-key-manager">CurseForge 密钥管理</button>') : '') + '</div></div>' +
     categoryRecommendBlock(state.resourceKind, vid, gv, ld) +
     '<div class="resource-source-links">其他来源：' +
       '<a href="https://www.curseforge.com/minecraft/search?search=' + encodeURIComponent(state.resourceQuery || '') + '" data-action="open-url" data-url="https://www.curseforge.com/minecraft/search?search=' + encodeURIComponent(state.resourceQuery || '') + '">CurseForge</a>' +
       ' · <a href="https://www.planetminecraft.com/projects/?keywords=' + encodeURIComponent(state.resourceQuery || '') + '" data-action="open-url" data-url="https://www.planetminecraft.com/projects/?keywords=' + encodeURIComponent(state.resourceQuery || '') + '">Planet Minecraft</a>' +
       ' · <a href="https://www.mcmod.cn/" data-action="open-url" data-url="https://www.mcmod.cn/">MC百科</a></div>' +
+    contentUpdatesBlock() +
     (state.resourceError ? '<p class="inline-error" role="alert">' + esc(state.resourceError) + '</p>' : '') +
     (state.resourceFallback ? '<p class="inline-note">没有完全匹配的结果，安装前请确认版本兼容性。</p>' : '') +
     (state.resourceHits.length ? '<section class="resource-results">' + sectionHeading('搜索结果', state.resourceHits.length + ' 项') +
       '<div class="resource-grid">' + state.resourceHits.map(resourceCard).join('') + '</div></section>' : '') + resourceInstalled(kind);
 }
 
+
+function contentUpdatesBlock() {
+  if (!state.contentUpdatesLoading && !state.contentUpdates.length && !state.contentUpdatesError && !state.contentUpdatesKey) return '';
+  let html = '<section class="content-updates"><div class="content-updates-head"><div><div class="card-title">内容更新</div>' +
+    '<div class="card-subtitle">按文件哈希匹配 Modrinth 项目，更新前会保留旧文件备份。</div></div></div>';
+  if (state.contentUpdatesLoading) {
+    html += '<div class="inline-note">正在检查本地模组、资源包和光影…</div>';
+  } else if (state.contentUpdatesError) {
+    html += '<div class="inline-error" role="alert">' + esc(state.contentUpdatesError) + '</div>';
+  } else if (!state.contentUpdates.length) {
+    html += '<div class="inline-note">已检查，没有发现可更新的 Modrinth 内容。</div>';
+  } else {
+    html += '<div class="content-update-list">' + state.contentUpdates.map((item) =>
+      '<article class="content-update-row"><div class="content-update-main"><b>' + esc(item.file.name) + '</b>' +
+      '<small>' + esc(item.project.title) + ' · ' + esc(item.kind === 'mod' ? '模组' : item.kind === 'shader' ? '光影' : '资源包') + '</small>' +
+      '<span>' + esc(item.current.version) + ' → ' + esc(item.latest.version) + '</span></div>' +
+      '<button class="btn btn-soft btn-sm" data-action="update-content" data-kind="' + esc(item.kind) + '"' +
+      ' data-project="' + esc(item.project.project_id) + '" data-target="' + esc(item.latest.id) + '"' +
+      ' data-file="' + esc(item.file.path) + '" data-version="' + esc(state.resourceVersionId || currentVersionId()) + '">更新</button></article>').join('') + '</div>';
+  }
+  return html + '</section>';
+}
 
 function categoryRecommendBlock(kind, vid, gv, ld) {
   if (!vid) return '';
@@ -939,6 +967,59 @@ async function loadCategoryRecommendations(force = false) {
 async function installCategoryRecommendation(projectId, kind) {
   if (!projectId) return;
   await installResource(projectId, { project_id: projectId, title: projectId }, kind);
+}
+
+async function checkContentUpdates() {
+  if (state.contentUpdatesLoading) return;
+  const vid = state.resourceVersionId || currentVersionId();
+  if (!vid) { toast('请先选择一个版本', 'error'); return; }
+  state.contentUpdatesLoading = true;
+  state.contentUpdatesError = '';
+  state.contentUpdates = [];
+  state.contentUpdatesKey = '';
+  render();
+  try {
+    const res = await api.checkContentUpdates(vid);
+    if (!res.ok) throw new Error(res.error || '检查更新失败');
+    state.contentUpdates = res.items || [];
+    state.contentUpdatesKey = vid;
+    if (res.errors) toast('有 ' + res.errors + ' 个文件检查失败，其余已完成', 'info');
+  } catch (e) {
+    state.contentUpdatesError = e.message || '检查更新失败';
+  } finally {
+    state.contentUpdatesLoading = false;
+    if (state.page === 'resources') render();
+  }
+}
+
+async function runContentUpdate(dataset) {
+  if (!dataset.file) return;
+  if (!confirm('更新这个内容？旧文件会先备份，再下载新版本。')) return;
+  const vid = dataset.version || state.resourceVersionId || currentVersionId();
+  state.contentUpdatesLoading = true;
+  state.contentUpdatesError = '';
+  render();
+  try {
+    const res = await api.updateContent({
+      kind: dataset.kind,
+      projectId: dataset.project,
+      targetVersionId: dataset.target,
+      filePath: dataset.file,
+      versionId: vid,
+      gameVersion: gameVersionOf(vid),
+      loader: loaderOf(vid)
+    });
+    if (!res.ok) throw new Error(res.error || '更新失败');
+    state.contentUpdates = state.contentUpdates.filter((item) => item.file.path !== dataset.file);
+    toast('内容已更新', 'success');
+    await loadContent();
+  } catch (e) {
+    state.contentUpdatesError = e.message || '更新失败';
+    toast(state.contentUpdatesError, 'error');
+  } finally {
+    state.contentUpdatesLoading = false;
+    render();
+  }
 }
 
 function resourceCard(hit) {
@@ -2753,6 +2834,8 @@ async function handleAction(action, el) {
     case 'toggle-content': await toggleContent(dataset.kind, dataset.path, dataset.enabled === '1'); break;
     case 'remove-content': await removeContent(dataset.kind, dataset.path, dataset.name); break;
     case 'refresh-content': await loadContent(); render(); break;
+    case 'check-content-updates': await checkContentUpdates(); break;
+    case 'update-content': await runContentUpdate(dataset); break;
     case 'account-mode': accountMode = dataset.value || 'microsoft'; state.accountAdding = true; accountError = ''; render(); break;
     case 'login-offline': await loginOffline(); break;
     case 'login-ms': await loginMicrosoft(); break;

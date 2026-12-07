@@ -66,6 +66,8 @@ contextBridge.exposeInMainWorld('emcl', {
     ipcRenderer.invoke('content:search', kind, query, gameVersion, loader, source),
   installContent: (kind, project, options) => ipcRenderer.invoke('content:install', kind, project, options),
   listContent: (kind, versionId) => ipcRenderer.invoke('content:list', kind, versionId),
+  checkContentUpdates: (versionId) => ipcRenderer.invoke('content:checkUpdates', versionId),
+  updateContent: (payload) => ipcRenderer.invoke('content:update', payload),
   listWorlds: (versionId) => ipcRenderer.invoke('content:worlds', versionId),
   toggleContent: (kind, filePath, enabled) => ipcRenderer.invoke('content:toggle', kind, filePath, enabled),
   removeContent: (kind, filePath) => ipcRenderer.invoke('content:remove', kind, filePath),

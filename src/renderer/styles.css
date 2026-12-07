@@ -881,6 +881,17 @@ html[data-theme="dark"] .nbt-value-input:focus { background: #102536; }
   .nbt-hero-mark { width: 64px; height: 64px; border-radius: 19px; }
   .nbt-key { min-width: 70px; }
 }
+/* Content update check */
+.content-updates { margin: 12px 0; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); }
+.content-updates-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.content-update-list { display: flex; flex-direction: column; gap: 7px; }
+.content-update-row { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); }
+.content-update-main { flex: 1; min-width: 0; }
+.content-update-main b { display: block; font-size: 11.5px; overflow-wrap: anywhere; }
+.content-update-main small { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+.content-update-main span { display: block; color: var(--blue); font-size: 10px; margin-top: 2px; }
+.content-update-row .btn { flex: 0 0 auto; }
+
 /* dark notice final */
 html[data-theme="dark"] .notice-modal, html[data-theme="dark"] .modal.notice-modal { background: var(--card, #101b27) !important; color: var(--text, #e8f1fb) !important; border-color: var(--line, #26384a) !important; }
 html[data-theme="dark"] .notice-modal .modal-desc, html[data-theme="dark"] .notice-modal .card-subtitle { color: var(--text-2, #aab9c9) !important; }

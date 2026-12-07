@@ -5,6 +5,7 @@ const path = require('path');
 const { pathToFileURL } = require('url');
 const fs = require('fs');
 const fsp = fs.promises;
+const crypto = require('crypto');
 
 // Electron 22 (legacy Windows build) ships Node 16 without global fetch.
 if (typeof globalThis.fetch === 'undefined') {
@@ -142,6 +143,21 @@ function createWindow() {
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
+}
+
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (true) {
+      const index = next;
+      next += 1;
+      if (index >= items.length) return;
+      out[index] = await fn(items[index], index);
+    }
+  });
+  await Promise.all(workers);
+  return out;
 }
 
 async function applyProxy(value) {
@@ -1058,6 +1074,97 @@ function registerIpc() {
       return { ok: true, data: await content.list(kind, store.getConfig(), versionId) };
     } catch (e) {
       return { ok: false, error: e.message };
+    }
+  });
+
+  ipcMain.handle('content:checkUpdates', async (event, versionId) => {
+    try {
+      const config = store.getConfig();
+      const vid = versionId || config.lastVersionId;
+      if (!vid) return { ok: false, error: '请先选择一个版本' };
+      const installed = await scanInstalled(config.gameDir);
+      const ver = installed.find((v) => v.id === vid);
+      const gameVersion = ver ? (ver.mcVersion || vid) : vid;
+      const loader = ver ? String(ver.loader || '').toLowerCase() : '';
+      const candidates = [];
+      let scanned = 0;
+      let errors = 0;
+      for (const kind of ['mod', 'shader', 'resourcepack']) {
+        const data = await content.list(kind, config, vid);
+        for (const file of (data.files || [])) {
+          if (file.isDir || scanned >= 60) continue;
+          scanned += 1;
+          try {
+            const buffer = await fsp.readFile(file.path);
+            candidates.push({ kind, file, hash: crypto.createHash('sha512').update(buffer).digest('hex') });
+          } catch { errors += 1; }
+        }
+      }
+      let hashMap = {};
+      try {
+        hashMap = await modrinth.versionsFromHashes(candidates.map((item) => item.hash));
+      } catch (error) {
+        errors += 1;
+      }
+      const projectCache = new Map();
+      const results = await mapLimit(candidates, 6, async (candidate) => {
+        const current = hashMap[candidate.hash];
+        if (!current || !current.project_id) return null;
+        try {
+          const projectId = current.project_id;
+          let project = projectCache.get(projectId);
+          if (!project) { project = await modrinth.getProject(projectId); projectCache.set(projectId, project); }
+          let latestList = await modrinth.versions(projectId, gameVersion, candidate.kind === 'mod' ? loader : '');
+          if (!latestList.length) latestList = await modrinth.versions(projectId, '', '');
+          const latest = latestList[0];
+          if (!latest || latest.id === current.id) return null;
+          const latestFile = modrinth.pickFile(latest);
+          return {
+            kind: candidate.kind,
+            file: { name: candidate.file.name, filename: candidate.file.filename, path: candidate.file.path, enabled: candidate.file.enabled },
+            project: { project_id: project.project_id || project.id, slug: project.slug, title: project.title, icon_url: project.icon_url || '' },
+            current: { id: current.id, version: current.version_number || current.name || '', date: current.date_published || '' },
+            latest: { id: latest.id, version: latest.version_number || latest.name || '', date: latest.date_published || '', filename: latestFile ? latestFile.filename : '', gameVersions: latest.game_versions || [], loaders: latest.loaders || [] }
+          };
+        } catch (error) {
+          if (!/404|not found/i.test(error.message || '')) errors += 1;
+          return null;
+        }
+      });
+      const items = results.filter(Boolean);
+      return { ok: true, items, scanned, errors };
+    } catch (e) {
+      return { ok: false, error: e.message || '检查内容更新失败' };
+    }
+  });
+
+  ipcMain.handle('content:update', async (event, payload) => {
+    const data = payload || {};
+    const kind = data.kind;
+    const vid = data.versionId || store.getConfig().lastVersionId;
+    const instance = instanceDir(store.getConfig(), vid);
+    const oldPath = data.filePath;
+    const backup = oldPath + '.emcl-before-update';
+    try {
+      if (!oldPath || !await exists(oldPath)) throw new Error('原文件不存在');
+      const project = await modrinth.getProject(data.projectId);
+      await fsp.rename(oldPath, backup);
+      let result;
+      try {
+        result = await modrinth.install(kind, project, {
+          gameVersion: data.gameVersion || '',
+          loader: data.loader || '',
+          instanceDir: instance,
+          versionId: data.targetVersionId
+        });
+      } catch (error) {
+        await fsp.rename(backup, oldPath).catch(() => {});
+        throw error;
+      }
+      await fsp.unlink(backup).catch(() => {});
+      return { ok: true, result };
+    } catch (e) {
+      return { ok: false, error: e.message || '更新失败' };
     }
   });
 

@@ -32,7 +32,14 @@ function projectType(kind) {
 }
 
 async function api(pathname) {
-  const res = await fetch(BASE + pathname, { headers: headers() });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  let res;
+  try {
+    res = await fetch(BASE + pathname, { headers: headers(), signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
   const text = await res.text();
   let json = null;
   try { json = JSON.parse(text); } catch { /* ignore */ }
@@ -93,6 +100,35 @@ async function versions(projectId, gameVersion, loader) {
   const suffix = params.toString() ? '?' + params.toString() : '';
   const list = await api('/project/' + encodeURIComponent(projectId) + '/version' + suffix);
   return Array.isArray(list) ? list : [];
+}
+
+async function versionFromHash(hash, algorithm = 'sha512') {
+  return api('/version_file/' + encodeURIComponent(hash) + '?algorithm=' + encodeURIComponent(algorithm));
+}
+
+async function versionsFromHashes(hashes, algorithm = 'sha512') {
+  if (!Array.isArray(hashes) || !hashes.length) return {};
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  let res;
+  try {
+    res = await fetch(BASE + '/version_files', {
+      method: 'POST',
+      headers: {
+        ...headers(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ hashes: hashes.slice(0, 1000), algorithm }),
+      signal: controller.signal
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+  const text = await res.text();
+  let json = null;
+  try { json = JSON.parse(text); } catch { /* ignore */ }
+  if (!res.ok) throw new Error('Modrinth 哈希查询失败：HTTP ' + res.status);
+  return json || {};
 }
 
 function pickFile(version) {
@@ -167,6 +203,8 @@ module.exports = {
   top,
   topMods,
   getProject,
+  versionFromHash,
+  versionsFromHashes,
   versions,
   pickFile,
   install,

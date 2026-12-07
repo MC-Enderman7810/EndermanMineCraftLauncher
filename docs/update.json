@@ -1,17 +1,16 @@
 {
-  "version": "1.26.26.45",
+  "version": "1.26.26.46",
   "releaseDate": "2026-12-07",
   "notes": [
-    "首次启动询问玩家类型，并按类型推荐功能",
-    "新增首页自定义背景图片",
-    "新增网络代理设置（HTTP / HTTPS / SOCKS5）",
-    "设置 → 功能可重新查看推荐并随时调整",
-    "安装器功能选择与首次启动推荐并存，更新安装保留已有配置",
+    "新增已安装模组、资源包、光影的更新检查",
+    "按文件 SHA512 批量匹配 Modrinth 项目，显示当前版本和最新版本",
+    "更新前自动保留旧文件，下载失败会恢复",
+    "玩家类型推荐、首页背景和代理设置继续保留",
     "更新检查与下载继续仅使用 api.emcl.life"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.45.exe",
-  "sha256": "857A5EED695110140552C882B9872F8264AA64AAF6597F0585DA6A83769F07CE",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.45.asar",
-  "asarSha256": "B93C3AC73D7B33FA2B19F3F2990CD4C3DF4B0DDA7ADADC781C5D88F0C9115553"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.46.exe",
+  "sha256": "4F68197FA66A28B51E2A41C08B70144C57C15A2FEA7125E31517E20676CB87F5",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.46.asar",
+  "asarSha256": "8C6358881166F8BE5A4EA953F7A48661F3EBB107ADE91B4FA41032FF63323A46"
 }
