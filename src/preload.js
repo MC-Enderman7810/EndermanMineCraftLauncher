@@ -58,6 +58,9 @@ contextBridge.exposeInMainWorld('emcl', {
   nbtRestore: (filePath) => ipcRenderer.invoke('nbt:restore', filePath),
   nbtPresets: () => ipcRenderer.invoke('nbt:presets'),
   createDesktopShortcut: () => ipcRenderer.invoke('app:createShortcut'),
+  chooseBackground: () => ipcRenderer.invoke('appearance:chooseBackground'),
+  clearBackground: () => ipcRenderer.invoke('appearance:clearBackground'),
+  setProxy: (proxyUrl) => ipcRenderer.invoke('app:setProxy', proxyUrl),
 
   searchContent: (kind, query, gameVersion, loader, source) =>
     ipcRenderer.invoke('content:search', kind, query, gameVersion, loader, source),

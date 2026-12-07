@@ -1,16 +1,17 @@
 {
-  "version": "1.26.26.44",
-  "releaseDate": "2026-12-04",
+  "version": "1.26.26.45",
+  "releaseDate": "2026-12-07",
   "notes": [
-    "安装器新增功能选择页：NBT 编辑器、服务器工具、开发者工具、自动安装 Java 17",
-    "安装选择会写入配置文件，首次打开不再重复询问；更新安装保留已有选择",
-    "设置 → 功能 可随时重新开启或关闭入口，隐藏入口不删除数据",
-    "安装器可选择安装目录，保留桌面和开始菜单快捷方式",
+    "首次启动询问玩家类型，并按类型推荐功能",
+    "新增首页自定义背景图片",
+    "新增网络代理设置（HTTP / HTTPS / SOCKS5）",
+    "设置 → 功能可重新查看推荐并随时调整",
+    "安装器功能选择与首次启动推荐并存，更新安装保留已有配置",
     "更新检查与下载继续仅使用 api.emcl.life"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.44.exe",
-  "sha256": "ECF463B1E0212F03B2B0D85772AA8A907D257EB531A9577E81FA27AF6062D11A",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.44.asar",
-  "asarSha256": "92B73F0EDDC11F1C7AF81E4C01C710B3E5415F24FC592A8ED435FBC8B1DB0567"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.45.exe",
+  "sha256": "857A5EED695110140552C882B9872F8264AA64AAF6597F0585DA6A83769F07CE",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.45.asar",
+  "asarSha256": "B93C3AC73D7B33FA2B19F3F2990CD4C3DF4B0DDA7ADADC781C5D88F0C9115553"
 }

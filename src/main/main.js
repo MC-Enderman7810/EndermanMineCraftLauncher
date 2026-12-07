@@ -1,7 +1,8 @@
 'use strict';
 
-const { app, BrowserWindow, ipcMain, dialog, shell, screen, clipboard } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, screen, clipboard, session } = require('electron');
 const path = require('path');
+const { pathToFileURL } = require('url');
 const fs = require('fs');
 const fsp = fs.promises;
 
@@ -141,6 +142,16 @@ function createWindow() {
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
+}
+
+async function applyProxy(value) {
+  const proxy = String(value || '').trim();
+  if (!proxy) {
+    await session.defaultSession.setProxy({ mode: 'direct' });
+    return;
+  }
+  if (!/^(https?|socks[45]?):\/\//i.test(proxy)) throw new Error('代理地址格式不正确');
+  await session.defaultSession.setProxy({ proxyRules: proxy, proxyBypassRules: '<local>' });
 }
 
 async function refreshInstalled() {
@@ -327,6 +338,52 @@ function registerIpc() {
 
   ipcMain.handle('shell:showItem', async (event, target) => {
     if (target && typeof target === 'string') shell.showItemInFolder(target);
+  });
+
+  ipcMain.handle('appearance:chooseBackground', async () => {
+    const result = await dialog.showOpenDialog(mainWindow, {
+      title: '选择首页背景图片',
+      filters: [{ name: '图片', extensions: ['png', 'jpg', 'jpeg', 'webp'] }],
+      properties: ['openFile']
+    });
+    if (result.canceled || !result.filePaths || !result.filePaths.length) return { ok: false, canceled: true };
+    try {
+      const src = result.filePaths[0];
+      const stat = await fsp.stat(src);
+      if (stat.size > 12 * 1024 * 1024) throw new Error('图片不能超过 12 MB');
+      const ext = path.extname(src).toLowerCase() || '.png';
+      const target = path.join(store.root, 'background' + ext);
+      await fsp.copyFile(src, target);
+      return { ok: true, path: target, url: pathToFileURL(target).toString() };
+    } catch (e) {
+      return { ok: false, error: e.message || '设置背景失败' };
+    }
+  });
+
+  ipcMain.handle('appearance:clearBackground', async () => {
+    try {
+      const cfg = store.getConfig();
+      if (cfg.backgroundImage && fs.existsSync(cfg.backgroundImage)) {
+        await fsp.unlink(cfg.backgroundImage).catch(() => {});
+      }
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: e.message || '清除背景失败' };
+    }
+  });
+
+  ipcMain.handle('app:setProxy', async (event, proxyUrl) => {
+    const value = String(proxyUrl || '').trim();
+    if (value && !/^(https?|socks[45]?):\/\//i.test(value)) {
+      return { ok: false, error: '代理地址需要以 http://、https:// 或 socks5:// 开头' };
+    }
+    try {
+      await applyProxy(value);
+      await store.patchConfig({ proxyUrl: value });
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: e.message || '代理设置失败' };
+    }
   });
 
   ipcMain.handle('nbt:pick', async () => {
@@ -1295,6 +1352,7 @@ app.whenReady().then(async () => {
   app.setAppUserModelId(isDev ? 'com.emcl.launcher.dev' : 'com.emcl.launcher');
   store = new Store();
   await store.init();
+  await applyProxy(store.getConfig().proxyUrl).catch(() => {});
   serverManager = new ServerManager(send);
   registerIpc();
   createWindow();

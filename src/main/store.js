@@ -38,6 +38,9 @@ class Store {
     const defaults = this.defaultConfig();
     const loaded = await readJson(this.configFile, {});
     this.config = this.mergeConfig(defaults, loaded || {});
+    if (loaded && Object.keys(loaded).length && loaded.playerTypeAsked === undefined) {
+      this.config.playerTypeAsked = true;
+    }
     await this.applyInstallerFeatures();
     // 首次启动时优先复用官方 / PCL2 常用的 %APPDATA%\.minecraft，避免用户还要手动导入
     if (!loaded || !loaded.gameDir) {
@@ -94,6 +97,10 @@ class Store {
       localAdmin: isDev,
       developerEdition: isDev,
       announcerToken: '',
+      backgroundImage: '',
+      playerType: '',
+      playerTypeAsked: false,
+      proxyUrl: '',
       featureNbt: true,
       featureServers: true,
       featureDevTools: isDev,

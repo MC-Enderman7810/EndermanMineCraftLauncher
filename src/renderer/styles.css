@@ -902,3 +902,14 @@ html[data-theme="dark"] .notice-modal .modal-desc, html[data-theme="dark"] .noti
 html[data-theme="dark"] .first-run-core { background: #12314c; border-color: #294b66; }
 html[data-theme="dark"] .first-run-option:hover { background: #142f45; border-color: #3b617f; }
 html[data-theme="dark"] .first-run-check { background: #102536; border-color: #4b6c86; }
+
+.player-type-modal { max-width: 600px; }
+.player-type-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 4px; }
+.player-type-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); text-align: left; cursor: pointer; }
+.player-type-card:hover { border-color: #8FC6F0; background: #F5FAFF; transform: translateY(-1px); }
+.player-type-card b { font-size: 13px; }
+.player-type-card small { color: var(--muted); font-size: 10.5px; line-height: 1.5; }
+.player-type-card span { color: var(--blue); font-size: 10px; font-weight: 800; margin-top: 3px; }
+html[data-theme="dark"] .player-type-card:hover { background: #142f45; border-color: #3b617f; }
+@media (max-width: 600px) { .player-type-grid { grid-template-columns: 1fr; } }

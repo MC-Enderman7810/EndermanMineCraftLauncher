@@ -180,6 +180,13 @@ function uiIcon(name) {
     (files[name] || files.bell) + '.svg)"></span>';
 }
 
+function localFileUrl(value) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  if (/^(file|data|https?):/i.test(text)) return text;
+  return 'file:///' + encodeURI(text.replace(/\\/g, '/'));
+}
+
 function esc(value) {
   return String(value === undefined || value === null ? '' : value)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -660,8 +667,9 @@ function pageSzyHome() {
   const launchAction = state.gameRunning ? 'stop' : (!version ? 'goto-versions' : (!account ? 'goto-accounts' : 'launch'));
   const launchLabel = state.gameRunning ? '停止游戏' : (busy ? '正在启动…'
     : (!version ? '安装游戏' : (!account ? '登录账户' : '启动游戏')));
+  const customBg = state.config.backgroundImage ? localFileUrl(state.config.backgroundImage) : '';
   return '<div class="home-screen">' +
-    '<div class="home-scene">' +
+    '<div class="home-scene"' + (customBg ? ' style="background-image:linear-gradient(180deg,rgba(8,24,40,.18),rgba(8,24,40,.58)),url(&quot;' + esc(customBg) + '&quot;);background-size:cover;background-position:center"' : '') + '>' +
       '<div class="home-utilities">' +
         '<button class="scene-notices" data-action="launcher-center" title="通知与帮助" aria-label="通知与帮助">' +
           uiIcon('bell') + (unread || hasUpdate ? '<span class="notice-indicator"></span>' : '') + '</button>' +
@@ -1733,6 +1741,7 @@ function pageAccounts() {
 
 let accountMode = 'microsoft';
 let accountError = '';
+let onboardingPlayerType = '';
 
 function developerAccountCard() {
   if (!SHOW_DEVELOPER_ACCOUNT) return '';
@@ -2116,6 +2125,7 @@ function pageSettings() {
     settingOption('下载源', '版本清单与游戏文件的下载来源。', '<select class="select" data-change="downloadSource" aria-label="下载源">' +
       '<option value="bmclapi"' + (c.downloadSource === 'bmclapi' ? ' selected' : '') + '>BMCLAPI 镜像</option>' +
       '<option value="mojang"' + (c.downloadSource === 'mojang' ? ' selected' : '') + '>Mojang 官方</option></select>') +
+    settingOption('网络代理', '可选。支持 http://、https://、socks5://；留空为直连。', '<div class="inline-actions"><input class="input" id="proxyInput" value="' + esc(c.proxyUrl || '') + '" placeholder="socks5://127.0.0.1:1080" style="min-width:220px"><button class="btn btn-soft" data-action="save-proxy">保存</button></div>') +
     (isDeveloper() ? settingOption('CurseForge', '管理资源下载所使用的密钥。', '<button class="btn btn-ghost" data-action="cf-key-manager">密钥管理</button>') : '');
   if (section === 'appearance') content = '<h2 class="detail-title">外观</h2>' +
     settingOption('外观模式', '深色模式会同步切换窗口、卡片和输入框。', '<select class="select" data-change="colorMode" aria-label="外观模式">' +
@@ -2125,7 +2135,10 @@ function pageSettings() {
         '<option value="' + id + '"' + ((c.language || 'zh-CN') === id ? ' selected' : '') + '>' + label + '</option>').join('') + '</select>') +
     settingOption('强调色', '', '<div class="swatches">' + ['#2F7FD1','#1F9D62','#8A5CD1','#D9891B','#D4517E'].map((color) =>
       '<button class="swatch ' + (c.accent.toLowerCase() === color.toLowerCase() ? 'active' : '') + '" style="background:' + color + '" data-action="set-theme" data-color="' + color +
-      '" title="' + color + '" aria-label="' + color + '"></button>').join('') + '</div>');
+      '" title="' + color + '" aria-label="' + color + '"></button>').join('') + '</div>') +
+    settingOption('首页背景', '选择一张本地图片作为首页背景；不会上传到网络。', '<div class="inline-actions">' +
+      '<button class="btn btn-soft" data-action="choose-background">选择图片</button>' +
+      (c.backgroundImage ? '<button class="btn btn-ghost" data-action="clear-background">恢复默认</button>' : '') + '</div>');
   if (section === 'render') content = '<h2 class="detail-title">渲染辅助</h2>' +
     settingOption('当前图形', (state.glInfo && state.glInfo.renderer) || '未检测到 OpenGL', '<span class="small">' + esc((state.glInfo && state.glInfo.version) || '') + '</span>') +
     settingOption('OpenGL 兼容包', '适用于缺少 OpenGL 驱动的 Windows 设备，通过 DirectX 提供 OpenGL。', '<button class="btn btn-soft" data-action="render-helper-store">安装</button>') +
@@ -2135,6 +2148,10 @@ function pageSettings() {
     settingOption('Mesa3D 下载', '打开 Mesa3D Windows 构建发布页。', '<button class="btn btn-ghost" data-action="render-helper-mesa">打开</button>');
 
   if (section === 'features') content = '<h2 class="detail-title">功能管理</h2>' +
+    settingOption('玩家类型', '用于推荐功能，不会限制你实际能玩的内容。', '<select class="select" data-change="playerType" aria-label="玩家类型">' +
+      '<option value="">未设置</option>' +
+      Object.entries(PLAYER_TYPES).map(([id, p]) => '<option value="' + id + '"' + (c.playerType === id ? ' selected' : '') + '>' + p.label + '</option>').join('') + '</select>') +
+    settingOption('重新查看推荐', '按当前玩家类型重新勾选推荐功能。', '<button class="btn btn-soft" data-action="apply-player-recommend">查看推荐</button>') +
     settingOption('NBT 编辑器', '在侧栏显示 NBT 编辑器，用于查看和修改 level.dat / playerdata。关闭后入口隐藏，数据不会删除。', toggle('featureNbt', 'NBT 编辑器')) +
     settingOption('服务器工具', '显示本地服务器、RCON 和内网穿透入口。关闭后入口隐藏，已创建的服务器配置保留。', toggle('featureServers', '服务器工具')) +
     (isDeveloper() ? settingOption('开发者工具', '显示开发者设置和公告管理入口。', toggle('featureDevTools', '开发者工具')) : '') +
@@ -2557,7 +2574,41 @@ async function handleAction(action, el) {
       if (res && res.ok === false) toast(res.error || '无法打开链接', 'error');
       break;
     }
+    case 'choose-player-type':
+      onboardingPlayerType = dataset.type || 'vanilla';
+      showRecommendedFeatures(onboardingPlayerType);
+      break;
+    case 'apply-player-recommend':
+      if (!state.config.playerType) showPlayerTypeSetup();
+      else { onboardingPlayerType = state.config.playerType; showRecommendedFeatures(onboardingPlayerType); }
+      break;
+    case 'player-type-finish': await finishPlayerTypeSetup(); break;
     case 'first-run-finish': await finishFirstRunSetup(); break;
+    case 'choose-background': {
+      const res = await api.chooseBackground();
+      if (!res || !res.ok) { toast((res && res.error) || '选择背景失败', 'error'); break; }
+      const saved = await api.patchConfig({ backgroundImage: res.path });
+      state.config = saved.config;
+      render();
+      toast('首页背景已更新', 'success');
+      break;
+    }
+    case 'clear-background': {
+      await api.clearBackground();
+      const saved = await api.patchConfig({ backgroundImage: '' });
+      state.config = saved.config;
+      render();
+      toast('已恢复默认背景', 'success');
+      break;
+    }
+    case 'save-proxy': {
+      const input = document.getElementById('proxyInput');
+      const res = await api.setProxy(input ? input.value.trim() : '');
+      if (!res || !res.ok) { toast((res && res.error) || '代理设置失败', 'error'); break; }
+      state.config.proxyUrl = input ? input.value.trim() : '';
+      toast('代理设置已保存', 'success');
+      break;
+    }
     case 'nbt-open': await openNbtFile(); break;
     case 'nbt-open-path': await openNbtFile(dataset.path); break;
     case 'nbt-save': await saveNbtFile(); break;
@@ -4191,6 +4242,97 @@ function closeModal() {
   state.modalReturnFocus = null;
 }
 
+const PLAYER_TYPES = {
+  vanilla: { label: '休闲原版', hint: '玩原版生存、创造，偶尔加资源包', nbt: false, servers: false, dev: false, java: true, isolation: false },
+  modded: { label: '模组 / 整合包', hint: '经常安装模组、光影和整合包', nbt: false, servers: false, dev: false, java: true, isolation: true },
+  server: { label: '服务器服主', hint: '开服、管理玩家和调试存档', nbt: true, servers: true, dev: false, java: true, isolation: false },
+  creator: { label: '资源 / 光影创作者', hint: '制作资源包、光影、皮肤或地图', nbt: true, servers: false, dev: false, java: true, isolation: true },
+  developer: { label: '开发者 / 技术玩家', hint: '调试启动器、公告和内部功能', nbt: true, servers: true, dev: true, java: true, isolation: true }
+};
+
+function showPlayerTypeSetup() {
+  const cards = Object.entries(PLAYER_TYPES).map(([id, p]) =>
+    '<button class="player-type-card" data-action="choose-player-type" data-type="' + id + '">' +
+    '<b>' + p.label + '</b><small>' + p.hint + '</small><span>选择 →</span></button>').join('');
+  openModal({
+    title: '你是哪种类型的玩家？',
+    desc: 'EMCL 会根据你的玩法推荐功能，之后可以在“设置 → 功能”中随时修改。',
+    className: 'player-type-modal',
+    body: '<div class="player-type-grid">' + cards + '</div>',
+    actions: []
+  });
+}
+
+function showRecommendedFeatures(type) {
+  const preset = PLAYER_TYPES[type] || PLAYER_TYPES.vanilla;
+  const current = state.config || {};
+  const selected = {
+    nbt: preset.nbt,
+    servers: preset.servers,
+    dev: preset.dev,
+    java: preset.java,
+    isolation: preset.isolation
+  };
+  const items = [
+    { id: 'frNbt', title: 'NBT 编辑器', hint: 'level.dat、playerdata 和 .nbt 文件', checked: selected.nbt },
+    { id: 'frServers', title: '服务器工具', hint: '本地服务端、RCON 和内网穿透', checked: selected.servers },
+    ...(isDeveloper() ? [{ id: 'frDevTools', title: '开发者工具', hint: '开发者设置和公告管理', checked: selected.dev }] : [])
+  ];
+  const cards = items.map((f) => '<label class="first-run-option"><input type="checkbox" id="' + f.id + '"' + (f.checked ? ' checked' : '') + '>' +
+    '<span class="first-run-check"></span><span><b>' + f.title + '</b><small>' + f.hint + '</small></span></label>').join('');
+  openModal({
+    title: '为「' + preset.label + '」推荐这些功能',
+    desc: '推荐项已经勾选，你可以取消不需要的；应用后仍可在设置中修改。',
+    className: 'first-run-modal',
+    body: '<div class="first-run-options">' + cards + '</div>' +
+      '<label class="first-run-option"><input type="checkbox" id="frAutoJava"' + (selected.java ? ' checked' : '') + '>' +
+      '<span class="first-run-check"></span><span><b>自动安装 Java 17</b><small>缺少 Java 时自动下载，适合第一次使用</small></span></label>' +
+      '<label class="first-run-option"><input type="checkbox" id="frIsolation"' + (selected.isolation ? ' checked' : '') + '>' +
+      '<span class="first-run-check"></span><span><b>版本隔离</b><small>每个版本独立保存模组和配置，模组玩家推荐</small></span></label>' +
+      '<label class="first-run-option"><input type="checkbox" id="frShortcut" checked>' +
+      '<span class="first-run-check"></span><span><b>创建桌面快捷方式</b><small>以后可以从桌面直接打开 EMCL</small></span></label>',
+    actions: [{ label: '应用推荐', kind: 'primary', action: 'player-type-finish' }]
+  });
+}
+
+async function finishPlayerTypeSetup() {
+  const get = (id) => {
+    const el = document.getElementById(id);
+    return !!(el && el.checked);
+  };
+  const makeShortcut = get('frShortcut');
+  const autoJava = get('frAutoJava');
+  const type = onboardingPlayerType || 'vanilla';
+  const patch = {
+    playerType: type,
+    playerTypeAsked: true,
+    firstRun: false,
+    featureNbt: get('frNbt'),
+    featureServers: get('frServers'),
+    autoInstallJava: autoJava,
+    isolation: get('frIsolation')
+  };
+  if (isDeveloper()) patch.featureDevTools = get('frDevTools');
+  try {
+    const res = await api.patchConfig(patch);
+    state.config = res.config;
+    state.firstRun = false;
+  } catch (e) {
+    toast(e.message || '保存推荐功能失败', 'error');
+    return;
+  }
+  closeModal();
+  render();
+  if (makeShortcut && api.createDesktopShortcut) {
+    api.createDesktopShortcut().then((r) => {
+      if (r && r.ok) toast('已创建桌面快捷方式', 'success');
+    }).catch(() => {});
+  }
+  if (autoJava && (!state.java || !state.java.ok || state.java.tooOld)) {
+    setTimeout(() => downloadJava(17).catch(() => {}), 500);
+  }
+}
+
 function showFirstRunSetup() {
   const c = state.config || {};
   const features = [
@@ -4548,6 +4690,10 @@ function bind() {
           ? el.value : 'zh-CN';
         await api.patchConfig({ language: lang });
         location.reload();
+      } else if (key === 'playerType') {
+        await patchSetting('playerType', el.value);
+        state.config.playerType = el.value;
+        render();
       } else if (['isolation', 'closeAfterLaunch', 'featureNbt', 'featureServers', 'featureDevTools', 'autoInstallJava'].includes(key)) {
         await patchSetting(key, el.checked);
         if (state.page === 'nbt' && key === 'featureNbt' && !el.checked) state.page = 'home';
@@ -4693,7 +4839,8 @@ async function patchSetting(key, value) {
     if (!openGLSupport && !state.config.softwareRenderer) setTimeout(showOpenGLWarning, 900);
     if (window.EMCL_I18N) window.EMCL_I18N.setLanguage(state.config.language || 'zh-CN');
     render();
-    if (state.firstRun) setTimeout(showFirstRunSetup, 300);
+    if (!state.config.playerTypeAsked) setTimeout(showPlayerTypeSetup, 300);
+    else if (state.firstRun) setTimeout(showFirstRunSetup, 300);
     if (!state.firstRun && state.config.autoInstallJava && (!state.java || !state.java.ok || state.java.tooOld)) {
       setTimeout(() => downloadJava(17).catch(() => {}), 1200);
     }
