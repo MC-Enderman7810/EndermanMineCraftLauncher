@@ -33,14 +33,16 @@
   };
   var siteDicts = (typeof window !== 'undefined' && window.EMCL_SITE_DICTS) ? window.EMCL_SITE_DICTS : {};
   var extraEn = (typeof window !== 'undefined' && window.EMCL_EN_EXTRA) ? window.EMCL_EN_EXTRA : {};
+  var autoDicts = (typeof window !== 'undefined' && window.EMCL_AUTO_DICTS) ? window.EMCL_AUTO_DICTS : {};
   var dictionaries = {
-    'en-US': Object.assign({}, common, siteDicts['en-US'] || {}, extraEn),
-    'ja-JP': Object.assign({}, siteDicts['ja-JP'] || {}),
-    'ko-KR': Object.assign({}, siteDicts['ko-KR'] || {}),
-    'fr-FR': Object.assign({}, siteDicts['fr-FR'] || {}),
-    'ru-RU': Object.assign({}, siteDicts['ru-RU'] || {})
+    'en-US': Object.assign({}, common, autoDicts.en || {}, siteDicts['en-US'] || {}, extraEn),
+    'ja-JP': Object.assign({}, siteDicts['ja-JP'] || {}, autoDicts.ja || {}),
+    'ko-KR': Object.assign({}, siteDicts['ko-KR'] || {}, autoDicts.ko || {}),
+    'fr-FR': Object.assign({}, siteDicts['fr-FR'] || {}, autoDicts.fr || {}),
+    'ru-RU': Object.assign({}, siteDicts['ru-RU'] || {}, autoDicts.ru || {})
   };
   var en = dictionaries['en-US'];
+  var currentLang = 'zh-CN';
 
   function read(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
@@ -94,11 +96,11 @@
     '公告、更新与反馈 - EMCL 使用说明': 'News, Updates & Feedback - EMCL Guides'
   };
   var NOTICE_TEXTS = {
-    'en-US': 'English translation is partial; some content remains in Chinese.',
-    'ja-JP': '日本語訳は未完成です。一部は英語または中国語で表示されます。',
-    'ko-KR': '한국어 번역이 완성되지 않아 일부 내용이 영어 또는 중국어로 표시됩니다.',
-    'fr-FR': 'La traduction française est incomplète ; certains contenus restent en anglais ou en chinois.',
-    'ru-RU': 'Русский перевод не завершён; часть содержимого отображается на английском или китайском.'
+    'en-US': 'Automatic translation; some names and technical terms may differ from the original.',
+    'ja-JP': '自動翻訳です。一部の名称や技術用語は原文と異なる場合があります。',
+    'ko-KR': '자동 번역입니다. 일부 이름과 기술 용어는 원문과 다를 수 있습니다.',
+    'fr-FR': 'Traduction automatique ; certains noms et termes techniques peuvent différer de l’original.',
+    'ru-RU': 'Автоматический перевод; некоторые названия и технические термины могут отличаться от оригинала.'
   };
 
   function collectText() {
@@ -169,6 +171,7 @@
 
   function applyLanguage(lang) {
     if (LANGS.indexOf(lang) < 0) lang = 'zh-CN';
+    currentLang = lang;
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;
     write('emcl-lang', lang);
@@ -195,9 +198,11 @@
         if (raw == null) return;
         if (!dict) { node.nodeValue = raw; return; }
         var key = raw.trim();
+        var normalized = key.replace(/\s+/g, ' ');
         var value = dict[key];
-        if (value == null && en !== dict) value = en[key];
-        node.nodeValue = value ? raw.replace(key, value) : raw;
+        if (value == null) value = dict[normalized];
+        if (value == null && en !== dict) value = en[key] || en[normalized];
+        node.nodeValue = value ? value : raw;
       });
       attrNodes.forEach(function (item) {
         var rawMap = attrOriginals.get(item.el);
@@ -205,14 +210,30 @@
         if (raw == null) return;
         if (!dict) { item.el.setAttribute(item.attr, raw); return; }
         var key = raw.trim();
+        var normalized = key.replace(/\s+/g, ' ');
         var value = dict[key];
-        if (value == null && en !== dict) value = en[key];
-        item.el.setAttribute(item.attr, value ? raw.replace(key, value) : raw);
+        if (value == null) value = dict[normalized];
+        if (value == null && en !== dict) value = en[key] || en[normalized];
+        item.el.setAttribute(item.attr, value ? value : raw);
       });
     }
+    document.querySelectorAll('select option').forEach(function (option) {
+      if (option.closest('#siteLangSelect') || option.closest('#langSelect')) return;
+      if (!option.dataset.emclOriginal) option.dataset.emclOriginal = option.textContent;
+      var raw = option.dataset.emclOriginal;
+      if (lang === 'zh-CN') option.textContent = raw;
+      else if (lang === 'zh-TW') option.textContent = zhTwConverter ? zhTwConverter(raw) : raw;
+      else option.textContent = translateValue(raw);
+    });
+
     var translatedTitle = ORIGINAL_TITLE;
     if (lang === 'zh-TW') translatedTitle = zhTwConverter ? zhTwConverter(ORIGINAL_TITLE) : ORIGINAL_TITLE;
-    else if (lang !== 'zh-CN') translatedTitle = TITLE_EN[ORIGINAL_TITLE] || ORIGINAL_TITLE;
+    else if (lang !== 'zh-CN') {
+      var titleDict = dictionaries[lang] || en;
+      translatedTitle = lang === 'en-US'
+        ? (TITLE_EN[ORIGINAL_TITLE] || titleDict[ORIGINAL_TITLE] || ORIGINAL_TITLE)
+        : (titleDict[ORIGINAL_TITLE] || TITLE_EN[ORIGINAL_TITLE] || ORIGINAL_TITLE);
+    }
     document.title = translatedTitle;
     var sel = document.getElementById('siteLangSelect');
     if (sel && sel.value !== lang) sel.value = lang;
@@ -267,15 +288,72 @@
     select.addEventListener('change', function () { applyLanguage(select.value); });
   }
 
+  function translateValue(raw) {
+    if (currentLang === 'zh-CN') return raw;
+    var dict = dictionaries[currentLang] || en;
+    if (!dict) return raw;
+    var key = String(raw || '').trim();
+    var normalized = key.replace(/\s+/g, ' ');
+    var value = dict[key];
+    if (value == null) value = dict[normalized];
+    if (value == null && dict !== en) value = en[key] || en[normalized];
+    return value ? value : raw;
+  }
+
+  function translateNewNode(node) {
+    if (!node || currentLang === 'zh-CN') return;
+    if (node.nodeType === 3) {
+      var parent = node.parentElement;
+      if (parent && /^(SCRIPT|STYLE|OPTION|TEXTAREA)$/.test(parent.tagName)) return;
+      if (parent && parent.closest && parent.closest('.site-i18n-notice')) return;
+      var next = translateValue(node.nodeValue);
+      if (next !== node.nodeValue) node.nodeValue = next;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    if (node.closest && node.closest('.site-i18n-notice')) return;
+    var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null);
+    var textNode;
+    while ((textNode = walker.nextNode())) translateNewNode(textNode);
+    if (node.querySelectorAll) {
+      node.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+        ['placeholder', 'aria-label', 'title', 'alt'].forEach(function (attr) {
+          if (!el.hasAttribute(attr)) return;
+          var raw = el.getAttribute(attr);
+          var value = translateValue(raw);
+          if (value !== raw) el.setAttribute(attr, value);
+        });
+      });
+    }
+  }
+
+  function watchDynamicContent() {
+    if (typeof MutationObserver === 'undefined') return;
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        if (mutation.type === 'characterData') {
+          translateNewNode(mutation.target);
+          return;
+        }
+        mutation.addedNodes.forEach(function (node) { translateNewNode(node); });
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  window.emclTranslateDom = translateNewNode;
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       collectText();
       applyLanguage(savedLang);
       mountControls();
+      watchDynamicContent();
     });
   } else {
     collectText();
     applyLanguage(savedLang);
     mountControls();
+    watchDynamicContent();
   }
 })();
