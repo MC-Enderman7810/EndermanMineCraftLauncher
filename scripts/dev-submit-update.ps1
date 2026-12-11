@@ -4,7 +4,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$publicRepo = 'C:\emcl-release'
+$publicRepo = 'D:\EMCL'
 $devRepo = 'C:\Users\MC_Enderman7810 com\Documents\EMCL'
 $worktree = 'C:\emcl-update-publish'
 $version = $Version.Trim()
