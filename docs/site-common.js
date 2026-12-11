@@ -32,8 +32,9 @@
     '日本語': 'Japanese', '한국어': 'Korean', 'Français': 'French', 'Русский': 'Russian'
   };
   var siteDicts = (typeof window !== 'undefined' && window.EMCL_SITE_DICTS) ? window.EMCL_SITE_DICTS : {};
+  var extraEn = (typeof window !== 'undefined' && window.EMCL_EN_EXTRA) ? window.EMCL_EN_EXTRA : {};
   var dictionaries = {
-    'en-US': Object.assign({}, common, siteDicts['en-US'] || {}),
+    'en-US': Object.assign({}, common, siteDicts['en-US'] || {}, extraEn),
     'ja-JP': Object.assign({}, siteDicts['ja-JP'] || {}),
     'ko-KR': Object.assign({}, siteDicts['ko-KR'] || {}),
     'fr-FR': Object.assign({}, siteDicts['fr-FR'] || {}),
