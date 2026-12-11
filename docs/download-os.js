@@ -39,8 +39,12 @@
       }
       return;
     }
-    if (kicker) kicker.textContent = '检测到你的系统';
-    if (note) note.textContent = '已把适合你的下载放在第一位';
+    var extra = window.EMCL_EN_EXTRA || {};
+    var tr = function (text) {
+      return document.documentElement.lang === 'zh-CN' ? text : (extra[text] || text);
+    };
+    if (kicker) kicker.textContent = tr('检测到你的系统');
+    if (note) note.textContent = tr('已把适合你的下载放在第一位');
     if (banner) banner.classList.remove('os-unknown');
     var grid = document.getElementById('allPlatforms');
     if (grid) { var oldNotice = grid.querySelector('.platform-unknown'); if (oldNotice) oldNotice.remove(); }

@@ -15,6 +15,8 @@ window.EMCL_EN_EXTRA = {
   "正在检测你的系统": "Detecting your system",
   "正在检测…": "Detecting…",
   "正在识别系统版本": "Identifying Windows version",
+  "检测到你的系统": "Detected your system",
+  "已把适合你的下载放在第一位": "The best download for your system is listed first",
   "查看全部平台 ↓": "View all platforms ↓",
   "Windows 版": "Windows",
   "提供安装版、便携版和 Microsoft Store。安装版带开始菜单和卸载程序，便携版解压即用。": "Installer, portable build and Microsoft Store. The installer adds Start menu entries and an uninstaller; the portable build runs after extraction.",
