@@ -160,6 +160,70 @@ html[data-theme="dark"] .btn[aria-disabled="true"] {
   color: #7f94a8 !important;
 }
 
+/* Keep links on light warning notices readable in both themes. */
+.notice a {
+  color: #175EA8 !important;
+  font-weight: 700;
+}
+
+/* Dark-mode corrections for the hand-written and older subpages. */
+html[data-theme="dark"] body {
+  background: #0B1926 !important;
+  color: #E8F2FF !important;
+}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] b,
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] .ink {
+  color: #EAF3FF !important;
+}
+html[data-theme="dark"] p,
+html[data-theme="dark"] li,
+html[data-theme="dark"] .lead,
+html[data-theme="dark"] .date,
+html[data-theme="dark"] .body,
+html[data-theme="dark"] .section-meta,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .form-footnote,
+html[data-theme="dark"] .crumb,
+html[data-theme="dark"] footer {
+  color: #AFC4D8 !important;
+}
+html[data-theme="dark"] a:not(.btn):not(.store-badge) {
+  color: #7FC4FF !important;
+}
+html[data-theme="dark"] .box,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .item,
+html[data-theme="dark"] .faq,
+html[data-theme="dark"] .where,
+html[data-theme="dark"] aside .box,
+html[data-theme="dark"] .empty {
+  background: #152B3E !important;
+  border-color: #2A455C !important;
+}
+html[data-theme="dark"] .note {
+  background: #162A3A !important;
+  border-left-color: #4C7FA8 !important;
+  color: #AFC4D8 !important;
+}
+html[data-theme="dark"] code {
+  background: #12314C !important;
+  color: #CFE6FF !important;
+}
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] .notice p,
+html[data-theme="dark"] .notice li,
+html[data-theme="dark"] .notice b {
+  color: #4C657B !important;
+}
+html[data-theme="dark"] .notice a {
+  color: #1D5FA8 !important;
+}
+
 .site-i18n-notice {
   position: fixed;
   left: 14px;
