@@ -4822,7 +4822,8 @@ function buildFeedbackReport() {
 
 function openFeedbackModal() {
   const version = (state.appVersion || (typeof displayVersion === 'function' ? displayVersion() : '')).replace(/^v/, '');
-  const url = 'https://www.emcl.life/feedback/?app=' + encodeURIComponent('开发者版') +
+  const feedbackApp = isDeveloper() ? '开发者版' : (document.title.includes('Sianh') ? '商弦特供版' : 'EMCL 发布版');
+  const url = 'https://www.emcl.life/feedback/?app=' + encodeURIComponent(feedbackApp) +
     '&version=' + encodeURIComponent(version);
   api.openExternal(url).then((res) => {
     if (res && res.ok === false) toast(res.error || '打开反馈页面失败', 'error');
