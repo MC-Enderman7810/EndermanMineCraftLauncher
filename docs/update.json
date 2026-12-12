@@ -1,16 +1,14 @@
 {
-  "version": "1.26.26.54",
+  "version": "1.26.26.55",
   "releaseDate": "2026-12-12",
   "notes": [
-    "模组管理页面新增一键启用、一键禁用和搜索",
-    "支持把 .jar / .zip / .mrpack 直接拖入启动器导入",
-    "新增 PCL2 风格模组管理：启用、禁用、删除、导入、打开目录",
-    "修复 Forge 版本接口字段变化导致的“没有找到可用加载器版本”",
-    "NeoForge 版本源增加 BMCLAPI 备用镜像"
+    "补齐繁體中文、日本語、한국어、Français、Русский 的界面翻译",
+    "修复设置页等页面缺失翻译导致的英文/中文混排",
+    "同步模组管理、一键启用/禁用、搜索和拖拽导入"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.54.exe",
-  "sha256": "B0745DE24DBEEBC60C1DC8CBCF5B587340533121CC309C1978F294882A139886",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.54.asar",
-  "asarSha256": "FC0F3407C59C63819EC5AA0EE259C326D742FA3F204C99958AA786A265549548"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.55.exe",
+  "sha256": "3B89C21689BE04E8DB56F76B8D0544FDAAEC2C292A858E007BAE1DF6ACBE50A8",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.55.asar",
+  "asarSha256": "94870D0277847D95C3B1F069979E47FBFFC5650201D5453B92D0E305290031BE"
 }

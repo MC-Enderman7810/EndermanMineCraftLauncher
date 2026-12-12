@@ -1,14 +1,13 @@
 {
-  "version": "1.26.26.54",
+  "version": "1.26.26.55",
   "releaseDate": "2026-12-12",
   "notes": [
-    "同步发布版 1.26.26.54：模组管理、一键启用/禁用、搜索、拖拽导入",
-    "开发者诊断、网络自检、安全重启等开发工具保留",
-    "修复 Forge 加载器版本列表"
+    "补齐全部界面语言翻译并修复设置页混排",
+    "同步发布版 1.26.26.55 的模组管理、拖拽导入和加载器修复"
   ],
   "url": "https://www.emcl.life/dev/",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.26.54/EMCL-Dev-Setup-1.26.26.54.exe",
-  "sha256": "A0F139287324E333C82F9D5A0A9DFAF0B21E39531A67F7210BB08AF6699C9EFC",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-dev-1.26.26.54.asar",
-  "asarSha256": "61344D7AAA4B845F55FDCB324EB4FD58F31C660E160800D016CD23968BDE7C1D"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.26.55/EMCL-Dev-Setup-1.26.26.55.exe",
+  "sha256": "E8C6B75D82143FCBD98AC2DD6A4333C55568F69035C5AF873681D34F820A9146",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-dev-1.26.26.55.asar",
+  "asarSha256": "CD5A1D2CBB2A6BAB9280A4F56B0B42AF662B0A858E3ACD3BE453CB9F6FFADAF0"
 }

@@ -1,15 +1,14 @@
 {
-  "version": "1.26.26.54",
+  "version": "1.26.26.55",
   "releaseDate": "2026-12-12",
   "notes": [
-    "同步发布版 1.26.26.54：模组管理页面、一键启用/禁用、搜索",
-    "支持 .jar / .zip / .mrpack 拖入导入",
-    "同步离线皮肤、开发者诊断、加载器修复等发布版功能",
-    "保留商弦特供版独立数据目录与品牌"
+    "补齐全部界面语言翻译并修复混排",
+    "同步发布版 1.26.26.55 的模组管理与拖拽导入",
+    "商弦品牌统一为 SianhGheln"
   ],
   "url": "https://www.emcl.life/sianhgheln/",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/sianh-v1.26.26.54/EMCL-SianhGheln-Setup-1.26.26.54.exe",
-  "sha256": "0844919304105636C20803D56F9B62E1915FAE3A06670F50D54C76F77A77DF59",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-sianh-1.26.26.54.asar",
-  "asarSha256": "5AB558DBEA6FE3BFEFD371438A1F8AB680C3DBAEE111151945CE5BDE8FD35D64"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/sianh-v1.26.26.55/EMCL-SianhGheln-Setup-1.26.26.55.exe",
+  "sha256": "0628EFA7C1CD0D494F970949633833AF66F6EE6E36C213859899D6E51FF02A1B",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-sianh-1.26.26.55.asar",
+  "asarSha256": "29EE25A70B3C86F87DEFD3F54191E8C810AB6B513730E0A37601A7F95B638E72"
 }
