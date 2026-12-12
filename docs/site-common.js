@@ -169,8 +169,22 @@
     note.textContent = NOTICE_TEXTS[lang];
   }
 
+  function brandFix(value) {
+    if (!value) return value;
+    return String(value)
+      .replace(/Shangxian|Shang Xian|Shangxian City|Sianh Gheln|Sianh Special Edition|SianhSpecial Edition|Sianh Edition|상\\s*코드|샹\\s*코드|シャンシアン|ビジネスストリング|corde commerciale|chaîne commerciale|Шансянь|Шан Сянь|бизнес-строка/gi, 'SianhGheln')
+      .replace(/\bSianh(?!Gheln)\b/gi, 'SianhGheln')
+      .replace(/business string server|비즈니스\\s*(?:문자열|스트링)\\s*서버/gi, 'SianhGheln server')
+      .replace(/business string entrance/gi, 'SianhGheln links')
+      .replace(/Shige/gi, 'city song');
+  }
+
   function applyLanguage(lang) {
     if (LANGS.indexOf(lang) < 0) lang = 'zh-CN';
+    if (lang === 'en-US' && /\/sianhgheln\/?(index\.html)?$/.test(location.pathname)) {
+      location.href = 'en.html';
+      return;
+    }
     currentLang = lang;
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;
@@ -202,7 +216,7 @@
         var value = dict[key];
         if (value == null) value = dict[normalized];
         if (value == null && en !== dict) value = en[key] || en[normalized];
-        node.nodeValue = value ? value : raw;
+        node.nodeValue = value ? brandFix(value) : raw;
       });
       attrNodes.forEach(function (item) {
         var rawMap = attrOriginals.get(item.el);
@@ -214,7 +228,7 @@
         var value = dict[key];
         if (value == null) value = dict[normalized];
         if (value == null && en !== dict) value = en[key] || en[normalized];
-        item.el.setAttribute(item.attr, value ? value : raw);
+        item.el.setAttribute(item.attr, value ? brandFix(value) : raw);
       });
     }
     document.querySelectorAll('select option').forEach(function (option) {
@@ -297,7 +311,7 @@
     var value = dict[key];
     if (value == null) value = dict[normalized];
     if (value == null && dict !== en) value = en[key] || en[normalized];
-    return value ? value : raw;
+    return value ? brandFix(value) : raw;
   }
 
   function translateNewNode(node) {

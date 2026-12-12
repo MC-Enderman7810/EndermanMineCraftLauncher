@@ -249,3 +249,16 @@ html[data-theme="dark"] .site-i18n-notice {
 }
 
 /* deploy retry 2: Harmony downloads paused */
+
+/* Localized Microsoft Store badge */
+.store-badge.ms-store-badge{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 13px;background:#202020;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:5px;text-decoration:none;line-height:1;box-sizing:border-box}
+.store-badge.ms-store-badge:hover{background:#2b2b2b;filter:none;text-decoration:none}
+.ms-store-badge .ms-mark{display:grid;grid-template-columns:9px 9px;grid-template-rows:9px 9px;gap:2px;flex:0 0 20px}
+.ms-store-badge .ms-mark i{display:block;width:9px;height:9px;background:#f25022}
+.ms-store-badge .ms-mark i:nth-child(2){background:#7fba00}
+.ms-store-badge .ms-mark i:nth-child(3){background:#00a4ef}
+.ms-store-badge .ms-mark i:nth-child(4){background:#ffb900}
+.ms-store-badge .ms-badge-copy{display:flex;flex-direction:column;gap:2px;text-align:left}
+.ms-store-badge .ms-badge-copy small{font-size:9px;line-height:1;color:#d6d6d6;font-weight:400;letter-spacing:.2px}
+.ms-store-badge .ms-badge-copy b{font-size:15px;line-height:1;color:#fff;font-weight:600;letter-spacing:.1px}
+

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SianhGheln Edition · EMCL</title>
+  <meta name="description" content="EMCL SianhGheln Edition, styled after the red, deep blue and light blue of the SianhGheln city flag, with the SianhGheln website and city song built in.">
+  <style>
+    :root {
+      --red: #EE1111;
+      --blue: #003399;
+      --light-blue: #3399CC;
+      --ink: #14243A;
+      --muted: #60758C;
+      --line: #D8E4F2;
+      --paper: #F4F8FD;
+      --white: #fff;
+      --shadow: 0 18px 50px rgba(0, 31, 77, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 20px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); }
+    .flag {
+      width: 34px; height: 22px; border-radius: 3px;
+      background: url("../assets/sianh-flag.png") center/cover no-repeat;
+      box-shadow: 0 0 0 1px rgba(0, 51, 153, .15), 0 4px 10px rgba(0, 31, 77, .18);
+      flex: none;
+    }
+    .brand small { display: block; font-size: 10px; letter-spacing: 1.5px; color: var(--muted); font-weight: 600; }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 600; }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--blue); }
+    .hero {
+      position: relative; overflow: hidden;
+      margin-top: 12px; border-radius: 22px;
+      padding: 44px 40px 38px;
+      color: #fff;
+      background:
+        linear-gradient(100deg, rgba(0, 31, 77, .96) 0%, rgba(0, 51, 153, .88) 48%, rgba(238, 17, 17, .60) 100%),
+        url("../assets/sianh-hero.png") center/cover no-repeat;
+      box-shadow: 0 22px 55px rgba(0, 31, 77, .25);
+      border: 1px solid rgba(255, 255, 255, .18);
+    }
+    .hero::after {
+      content: "";
+      position: absolute; right: -60px; top: -80px; width: 300px; height: 300px;
+      border-radius: 70px; transform: rotate(18deg);
+      background: linear-gradient(145deg, rgba(51, 153, 204, .28), rgba(238, 17, 17, .10));
+      border: 1px solid rgba(255, 255, 255, .18);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .30);
+      background: rgba(255, 255, 255, .10);
+      font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(238, 17, 17, .22); }
+    h1 { position: relative; z-index: 1; margin: 18px 0 10px; font-size: clamp(38px, 6vw, 62px); line-height: 1.02; letter-spacing: -2px; }
+    h1 span { color: #8ED2F5; }
+    .lead { position: relative; z-index: 1; max-width: 660px; margin: 0; font-size: 16px; line-height: 1.8; color: rgba(255, 255, 255, .82); }
+    .hero-meta { position: relative; z-index: 1; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+    .pill { padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .18); font-size: 12px; font-weight: 700; }
+    .download {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      margin-top: 30px; padding: 18px 20px;
+      border: 1px solid rgba(255, 255, 255, .22); border-radius: 14px;
+      background: rgba(0, 24, 58, .38);
+      backdrop-filter: blur(8px);
+    }
+    .download b { display: block; font-size: 15px; }
+    .download small { display: block; margin-top: 4px; font-size: 11px; color: rgba(255, 255, 255, .65); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 18px; border-radius: 10px;
+      background: #fff; color: var(--blue); font-size: 14px; font-weight: 800;
+      border: 0; white-space: nowrap;
+    }
+    .btn:hover { background: #EAF4FF; text-decoration: none; }
+    .btn.red { background: var(--red); color: #fff; }
+    .btn.red:hover { background: #C90D0D; }
+    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-top: 20px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 17px; letter-spacing: -.2px; }
+    .card p { color: var(--muted); line-height: 1.8; font-size: 13px; }
+    .list { margin: 0; padding: 0; list-style: none; }
+    .list li { display: flex; gap: 9px; padding: 8px 0; border-bottom: 1px dashed #E3ECF6; font-size: 13px; color: var(--muted); }
+    .list li:last-child { border-bottom: 0; }
+    .list b { color: var(--ink); }
+    .check { color: var(--blue); font-weight: 900; }
+    .server { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .server div { background: #F5F9FE; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--muted); }
+    .server b { display: block; color: var(--ink); font-size: 13px; margin-top: 2px; }
+    .song {
+      background:
+        linear-gradient(110deg, rgba(0, 31, 77, .94), rgba(0, 51, 153, .82), rgba(238, 17, 17, .55)),
+        url("../assets/sianh-hero.png") center 55% / cover no-repeat;
+      color: #fff; border: 0;
+    }
+    .song h2 { color: #fff; }
+    .song p { color: rgba(255, 255, 255, .78); }
+    .song .btn { margin-top: 8px; }
+    .notice { margin-top: 18px; color: #75899E; font-size: 12px; line-height: 1.8; }
+    .notice strong { color: #A34A00; }
+    footer {
+      display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      margin: 30px 0 34px; color: #8A9BAC; font-size: 12px;
+    }
+    footer a { color: #72879C; }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 30px 22px 26px; }
+      .server { grid-template-columns: 1fr; }
+      nav a:not(:first-child) { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="../site-common.css?v=7">
+
+  <style id="sianh-dark-palette">
+    /* Keep the Sianh red / deep blue / light blue identity in dark mode. */
+    html[data-theme="dark"] {
+      --red: #FF4D5F;
+      --blue: #3D7FD6;
+      --light-blue: #8ED2F5;
+      --ink: #E8F2FF;
+      --muted: #9DB2C8;
+      --line: #29445F;
+      --paper: #081522;
+      --white: #0F2234;
+      --shadow: 0 18px 50px rgba(0,0,0,.3);
+    }
+    html[data-theme="dark"] .server div { background:#0F2234; border-color:#29445F; color:#9DB2C8; }
+    html[data-theme="dark"] .card { background:#0F2234; border-color:#29445F; }
+    html[data-theme="dark"] .btn { background: var(--blue); }
+    html[data-theme="dark"] .btn.red { background: var(--red); }
+    html[data-theme="dark"] .btn.red:hover { background:#E43D4F; }
+  </style>
+  <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
+<link rel="icon" type="image/png" href="../assets/emcl-icon.png">
+<link rel="apple-touch-icon" href="../assets/emcl-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../index.html">
+      <span class="flag" aria-hidden="true"></span>
+      <span>SianhGheln<small>EMCL SianhGheln Edition</small></span>
+    </a>
+    <nav>
+      <a href="index.html">中文</a>
+      <a href="../index.html">EMCL website</a>
+      <a href="https://guc1010.top" target="_blank" rel="noopener">SianhGheln website</a>
+      <a href="https://www.bilibili.com/video/BV1RQ16YbEBz/" target="_blank" rel="noopener">City song</a>
+      <a href="../download.html">Download standard edition</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge"><span class="dot"></span> SIANGHELN · COMMUNITY EDITION</div>
+      <h1><span>SianhGheln Edition</span></h1>
+      <p class="lead">EMCL customized for the SianhGheln community, using the red, deep blue and light blue of the SianhGheln city flag. It includes the SianhGheln website, server address and city-song links, with data fully separate from the standard edition.</p>
+      <div class="hero-meta">
+        <span class="pill">Windows 10 / 11 x64</span>
+        <span class="pill">Version 1.26.26.54</span>
+        <span class="pill">Installer</span>
+        <span class="pill">Separate data directory</span>
+      </div>
+      <div class="download">
+        <div>
+          <b>EMCL SianhGheln Edition</b>
+          <small>EMCL-SianhGheln-Setup-1.26.26.54.exe · about 100 MB</small>
+        </div>
+        <a class="btn red" href="https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/sianh-v1.26.26.54/EMCL-SianhGheln-Setup-1.26.26.54.exe">Download SianhGheln Edition ↓</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>What makes this edition different</h2>
+        <ul class="list">
+          <li><span class="check">✓</span><span><b>City flag colors</b>: Red #EE1111, deep blue #003399, light blue #3399CC.</span></li>
+          <li><span class="check">✓</span><span><b>SianhGheln branding</b>: The top bar, sidebar and home page use the SianhGheln city flag and title.</span></li>
+          <li><span class="check">✓</span><span><b>SianhGheln links</b>: The top bar opens the SianhGheln website and city song directly.</span></li>
+          <li><span class="check">✓</span><span><b>Separate data</b>: Uses <code>%APPDATA%\emcl-launcher-sianh</code>, and does not overwrite the standard edition.</span></li>
+          <li><span class="check">✓</span><span><b>Standard features</b>: Versions, mods, modpacks, servers, MCSManager and custom appID sign-in.</span></li>
+          <li><span class="check">✓</span><span><b>Skin library</b>: Front preview, SkinMC community recommendations, local skin upload and cape switching.</span></li>
+          <li><span class="check">✓</span><span><b>Model and layers</b>: Steve / Alex selection, plus toggles for hat, jacket, sleeves and trousers.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>SianhGheln server</h2>
+        <div class="server">
+          <div>Java Edition IP<b>mc.guc1010.top</b></div>
+          <div>Website<b><a href="https://guc1010.top" target="_blank" rel="noopener">guc1010.top</a></b></div>
+          <div>Version<b>1.21.4 - 26.1.2</b></div>
+          <div>QQ group<b><a href="https://jq.qq.com/?_wv=1027&k=ZnrIquUd" target="_blank" rel="noopener">Click to join</a></b></div>
+        </div>
+        <p class="notice">SianhGheln: Build a dream city together</p>
+      </div>
+    </section>
+
+    <section class="card song" style="margin-top:16px">
+      <h2>SianhGheln city song · Source of strength</h2>
+      <p>Lyrics and music: Qian Paishi · Designated the official anthem of SianhGheln on 2024-04-26. The “City song” button opens the official vocal version.</p>
+      <a class="btn" href="https://www.bilibili.com/video/BV1RQ16YbEBz/" target="_blank" rel="noopener">Play city song (Bilibili)</a>
+      <a class="btn" href="https://guc1010.top/wiki/doku.php/%E5%95%86%E5%BC%A6:%E5%95%86%E5%BC%A6%E5%B8%82%E6%AD%8C" target="_blank" rel="noopener" style="margin-left:8px">View lyrics and official page</a>
+    </section>
+
+    <section class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card">
+        <h2>Installation</h2>
+        <p>Run it directly after downloading; no installation is required. The first launch creates a separate data directory and does not affect an installed standard EMCL.</p>
+        <p>The unsigned EXE may trigger Windows SmartScreen: click “More info → Run anyway”.</p>
+        <p><b>Automatic updates</b>: The launcher checks <code>https://www.emcl.life/sianhgheln/update.json</code> for SianhGheln Edition updates and does not read the standard edition manifest.</p>
+        <p class="notice">A Microsoft account with Minecraft: Java Edition is required for online play. EMCL does not include the game itself.</p>
+      </div>
+      <div class="card">
+        <h2>Verification and sources</h2>
+        <p><b>SHA256</b><br><code style="word-break:break-all;font-size:11px">F82DF7E2D578B2DDA1F03025DAB9756A3C39BE9D1628F6D0E7CB00AACBC0F812</code></p>
+        <p><b>Download source</b><br><a href="https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/sianh-v1.26.26.54/EMCL-SianhGheln-Setup-1.26.26.54.exe">emcl.life direct link</a></p>
+        <p><b>Download mirror</b><br><a href="https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/sianh-v1.26.26.54/EMCL-SianhGheln-Setup-1.26.26.54.exe">Mirror ①</a> · <a href="https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/sianh-v1.26.26.54/EMCL-SianhGheln-Setup-1.26.26.54.exe">Mirror ②</a></p>
+        <p class="notice">The SianhGheln city flag, city song and screenshots are copyright the SianhGheln team; lyrics and music by Qian Paishi; related content is licensed under CC BY-SA 4.0.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 EMCL · SianhGheln Edition</span>
+    <span>Not affiliated with Mojang Studios or Microsoft · <a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</div>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("emcl-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+</body>
+</html>
