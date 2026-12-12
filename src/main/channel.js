@@ -7,11 +7,17 @@ function readChannel() {
   if (process.env.EMCL_CHANNEL === 'dev' || process.env.EMCL_CHANNEL === 'release') {
     return process.env.EMCL_CHANNEL;
   }
-  try {
-    const file = path.join(__dirname, '../../channel.json');
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (parsed && parsed.channel === 'dev') return 'dev';
-  } catch { /* default release */ }
+  const candidates = [
+    path.join(process.resourcesPath || '', 'channel.json'),
+    path.join(__dirname, '../../channel.json')
+  ];
+  for (const file of candidates) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (parsed && parsed.channel === 'dev') return 'dev';
+      if (parsed && parsed.channel === 'release') return 'release';
+    } catch { /* try next candidate */ }
+  }
   return 'release';
 }
 

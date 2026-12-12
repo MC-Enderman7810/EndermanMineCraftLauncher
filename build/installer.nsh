@@ -8,7 +8,6 @@
 
 Var EmclNbtCheck
 Var EmclServerCheck
-Var EmclDevCheck
 Var EmclJavaCheck
 
 Page custom EmclFeaturesPageCreate EmclFeaturesPageLeave
@@ -39,13 +38,10 @@ Function EmclFeaturesPageCreate
   Pop $EmclServerCheck
   ${NSD_Check} $EmclServerCheck
 
-  ${NSD_CreateCheckBox} 0 74u 100% 14u "开发者工具（内部设置 / 公告管理）"
-  Pop $EmclDevCheck
-
-  ${NSD_CreateCheckBox} 0 94u 100% 14u "首次启动缺少 Java 时自动安装 Java 17"
+  ${NSD_CreateCheckBox} 0 74u 100% 14u "首次启动缺少 Java 时自动安装 Java 17"
   Pop $EmclJavaCheck
 
-  ${NSD_CreateLabel} 0 120u 100% 28u "安装完成后仍可在 EMCL 设置中重新开启或关闭这些功能。"
+  ${NSD_CreateLabel} 0 100u 100% 28u "安装完成后仍可在 EMCL 设置中重新开启或关闭这些功能。"
   Pop $0
 
   nsDialogs::Show
@@ -54,7 +50,6 @@ FunctionEnd
 Function EmclFeaturesPageLeave
   ${NSD_GetState} $EmclNbtCheck $EmclNbtCheck
   ${NSD_GetState} $EmclServerCheck $EmclServerCheck
-  ${NSD_GetState} $EmclDevCheck $EmclDevCheck
   ${NSD_GetState} $EmclJavaCheck $EmclJavaCheck
 FunctionEnd
 
@@ -65,8 +60,6 @@ FunctionEnd
     FileWrite $0 "$EmclNbtCheck"
     FileWrite $0 ',"servers":'
     FileWrite $0 "$EmclServerCheck"
-    FileWrite $0 ',"devTools":'
-    FileWrite $0 "$EmclDevCheck"
     FileWrite $0 ',"autoInstallJava":'
     FileWrite $0 "$EmclJavaCheck"
     FileWrite $0 '}'

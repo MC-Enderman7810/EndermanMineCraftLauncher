@@ -1,16 +1,16 @@
 {
-  "version": "1.26.26.46",
-  "releaseDate": "2026-12-07",
+  "version": "1.26.26.47",
+  "releaseDate": "2026-12-12",
   "notes": [
-    "新增已安装模组、资源包、光影的更新检查",
-    "按文件 SHA512 批量匹配 Modrinth 项目，显示当前版本和最新版本",
-    "更新前自动保留旧文件，下载失败会恢复",
-    "玩家类型推荐、首页背景和代理设置继续保留",
-    "更新检查与下载继续仅使用 api.emcl.life"
+    "发布版安装器移除“开发者工具”勾选项，避免发布版被误装成开发者版",
+    "开发者版通过资源内 channel.json 固定识别，不再依赖启动环境变量",
+    "开发者官网 Logo 刷新缓存参数",
+    "无 OpenGL 设备沿用安全模式/软件渲染启动路径",
+    "保留已安装内容更新检查、玩家类型推荐、首页背景和代理设置"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.46.exe",
-  "sha256": "4F68197FA66A28B51E2A41C08B70144C57C15A2FEA7125E31517E20676CB87F5",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.46.asar",
-  "asarSha256": "8C6358881166F8BE5A4EA953F7A48661F3EBB107ADE91B4FA41032FF63323A46"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.47.exe",
+  "sha256": "BD11F18EADF1C4C632A49427A793DB544A15D206B7C77CDFF8FBE551195EC144",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.47.asar",
+  "asarSha256": "70495518EFDABD2BA1186D06EB5BF980786C169C68E90BD90A9784021B5D3764"
 }
