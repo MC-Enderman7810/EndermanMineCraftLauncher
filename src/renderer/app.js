@@ -2073,9 +2073,11 @@ function pageSkins() {
   const account = currentAccount();
   const data = state.skinData && state.skinData.accountId === (account ? account.id : '') ? state.skinData : null;
   const online = account && account.kind !== 0;
-  const canUpload = account && account.kind === 1;
-  const status = state.skinLoading ? '正在同步账户皮肤…' : state.skinError ? '' : !account ? '登录正版账户后显示当前皮肤。' :
-    account.kind === 0 ? '离线账户使用默认 Steve 预览。' : data ?
+  const canUpload = account && (account.kind === 1 || account.kind === 0);
+  const status = state.skinLoading ? '正在同步账户皮肤…' : state.skinError ? '' : !account ? '登录账户后显示当前皮肤。' :
+    account.kind === 0 ? (data && data.source === 'offline-local'
+      ? '离线本地皮肤已启用；仅安装了 CustomSkinLoader 的客户端可见。'
+      : '离线账户可上传本地皮肤；仅本机可见。') : data ?
       (data.isDefault ? '当前账户未设置自定义皮肤，显示默认 Steve。' : '已同步当前账户皮肤。') : '等待同步账户皮肤。';
   const capes = data && Array.isArray(data.capes) ? data.capes : [];
   return '<div class="skin-workspace"><section class="skin-inspector">' +

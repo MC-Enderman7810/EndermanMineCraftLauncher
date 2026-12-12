@@ -1,6 +1,16 @@
 {
   "announcements": [
     {
+      "id": "2026-12-12-emcl-1.26.26.49-offline-skin",
+      "title": "EMCL 1.26.26.49 已发布：离线账户本地皮肤",
+      "body": "离线账户现在可以直接上传并保存本地皮肤，支持 Steve / Classic 和 Alex / Slim 模型。\n\n皮肤会保存到 EMCL 数据目录，并自动写入 CustomSkinLoader 的 LocalSkin。安装了 CustomSkinLoader 的客户端可以看到；离线皮肤仅本机可见。\n\n开发者版诊断、网络重试和发布版功能清理继续保留。",
+      "date": "2026-12-12",
+      "tag": "更新",
+      "kind": "update",
+      "pinned": true,
+      "url": "https://www.emcl.life/download.html"
+    },
+    {
       "id": "2026-12-12-emcl-1.26.26.48-dev-diagnostics",
       "title": "EMCL 1.26.26.48 已发布：开发者诊断与网络重试",
       "body": "开发者版新增开发者诊断面板：可查看版本、数据目录、配置路径和运行环境，执行网络自检、安全模式重启和重置首次引导。\n\n网络请求增加自动重试与更明确的错误信息，减少偶发 fetch failed。\n\n发布版继续隐藏开发者设置和开发者工具；网站安装包已更新到 48。",

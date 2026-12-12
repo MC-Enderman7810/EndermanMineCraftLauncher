@@ -1,15 +1,16 @@
 {
-  "version": "1.26.26.48",
+  "version": "1.26.26.49",
   "releaseDate": "2026-12-12",
   "notes": [
-    "开发者版新增开发者诊断：版本/目录/配置查看、网络自检、安全模式重启、重置首次引导",
-    "网络请求增加自动重试和更明确的错误信息，减少偶发 fetch failed",
-    "发布版继续隐藏开发者工具与开发者设置",
-    "发布会话保持 1.26.26.47 的安装器修复，网站安装包更新到 48"
+    "离线账户现在可以上传并保存本地皮肤，支持 Classic / Slim 模型",
+    "自动写入 CustomSkinLoader LocalSkin，离线皮肤仅本机可见",
+    "开发者版新增开发者诊断、网络自检、安全模式重启和重置首次引导",
+    "网络请求增加自动重试与更明确的错误信息",
+    "发布版继续隐藏开发者工具与开发者设置"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.48.exe",
-  "sha256": "184111617D90FC45839C7A430F6F95AB5FB005756B8472BB4C755043533C9092",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.48.asar",
-  "asarSha256": "1A1304C2A709A3F6D0F96FA7769C6BCAA8C06DACA32424322FFCB85170F3D09D"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.49.exe",
+  "sha256": "3C672A09068B0D91E280EFC4C3293D7DECD56AE15D7BD54DB561BC600C2B9AEE",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.49.asar",
+  "asarSha256": "20724FB9C6451FAEA03D02C7EAF376ABCF815C8574A02C402C35EDB59F6F5A40"
 }

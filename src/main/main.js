@@ -723,6 +723,10 @@ function registerIpc() {
         account = await auth.refreshAccount(store, account);
         await store.updateAccount(account);
       }
+      if (account.kind === 0) {
+        try { await skin.ensureLocalSkin(store, account, versionId); }
+        catch (error) { send('launch:log', { level: 'warn', text: '离线皮肤写入失败：' + (error.message || error) }); }
+      }
       send('launch:progress', { percent: 12, text: '检查游戏账户' });
       try {
         send('launch:progress', { percent: 15, text: '自动检查版本文件' });

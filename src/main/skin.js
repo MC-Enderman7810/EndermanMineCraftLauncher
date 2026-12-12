@@ -1,8 +1,10 @@
 'use strict';
 
 const fs = require('fs');
+const fsp = fs.promises;
 const path = require('path');
-const { fetchJson } = require('./util');
+const { fetchJson, ensureDir } = require('./util');
+const { instanceDir } = require('./minecraft');
 const auth = require('./auth');
 
 const MC_PROFILE = 'https://api.minecraftservices.com/minecraft/profile';
@@ -21,6 +23,99 @@ function defaultSkin() {
   } catch {
     return '';
   }
+}
+
+function offlineSkinFile(store, account) {
+  return path.join(store.root, 'skins', String(account.id || 'offline') + '.png');
+}
+
+function validSkinSize(buffer) {
+  if (!buffer || buffer.length < 24) return false;
+  if (!buffer.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) return false;
+  const width = buffer.readUInt32BE(16);
+  const height = buffer.readUInt32BE(20);
+  return width === 64 && (height === 64 || height === 32);
+}
+
+function safeName(value) {
+  return String(value || 'player').replace(/[\\/:*?"<>|]/g, '_').trim() || 'player';
+}
+
+function hasCustomSkinLoader(gameDir) {
+  if (!gameDir) return false;
+  if (fs.existsSync(path.join(gameDir, 'CustomSkinLoader'))) return true;
+  const mods = path.join(gameDir, 'mods');
+  try {
+    return fs.readdirSync(mods).some((name) => /customskinloader/i.test(name) && /\.jar$/i.test(name));
+  } catch {
+    return false;
+  }
+}
+
+function localSkinEntry() {
+  return {
+    name: 'LocalSkin',
+    type: 'Legacy',
+    checkPNG: false,
+    skin: 'LocalSkin/skins/{USERNAME}.png',
+    model: 'auto',
+    cape: 'LocalSkin/capes/{USERNAME}.png'
+  };
+}
+
+async function writeCustomSkinLoader(gameDir, username, buffer) {
+  if (!gameDir || !hasCustomSkinLoader(gameDir)) return false;
+  const root = path.join(gameDir, 'CustomSkinLoader');
+  const skins = path.join(root, 'LocalSkin', 'skins');
+  await ensureDir(skins);
+  await fsp.writeFile(path.join(skins, safeName(username) + '.png'), buffer);
+  const configFile = path.join(root, 'CustomSkinLoader.json');
+  let config = {};
+  try {
+    config = JSON.parse((await fsp.readFile(configFile, 'utf8')).replace(/^\uFEFF/, ''));
+  } catch {
+    config = {};
+  }
+  const list = Array.isArray(config.loadlist) ? config.loadlist : [];
+  const entry = localSkinEntry();
+  const withoutLocal = list.filter((item) => !item || String(item.name || '').toLowerCase() !== 'localskin');
+  config.loadlist = [entry].concat(withoutLocal);
+  if (config.enableCape == null) config.enableCape = true;
+  await fsp.writeFile(configFile, JSON.stringify(config, null, 2) + '\n', 'utf8');
+  return true;
+}
+
+async function ensureLocalSkin(store, account, versionId) {
+  if (!account || account.kind !== 0) return;
+  const file = offlineSkinFile(store, account);
+  let buffer;
+  try {
+    buffer = await fsp.readFile(file);
+  } catch {
+    return;
+  }
+  if (!validSkinSize(buffer)) return;
+  const config = store.getConfig();
+  const dirs = new Set([config.gameDir, instanceDir(config, versionId)].filter(Boolean));
+  for (const dir of dirs) {
+    await writeCustomSkinLoader(dir, account.name, buffer).catch(() => false);
+  }
+}
+
+async function offlineSkin(store, account) {
+  let dataUrl = '';
+  try {
+    const buffer = await fsp.readFile(offlineSkinFile(store, account));
+    if (validSkinSize(buffer)) dataUrl = 'data:image/png;base64,' + b64(buffer);
+  } catch { /* no local skin */ }
+  return {
+    name: account.name,
+    uuid: account.uuid || '',
+    model: account.skinModel === 'slim' ? 'slim' : 'steve',
+    url: '',
+    capes: [],
+    dataUrl
+  };
 }
 
 async function fetchImage(url, isSkin = false) {
@@ -151,19 +246,25 @@ async function getSkin(store, force = false) {
       info = await microsoftSkin(store, account);
       account = info.account;
     } else if (account.kind === 2) info = await thirdPartySkin(account);
+    else if (account.kind === 0) info = await offlineSkin(store, account);
   } catch (error) {
     if (error.name === 'TimeoutError' || error.name === 'AbortError') throw new Error('读取皮肤超时，请检查网络后刷新');
     if (error.message === 'fetch failed') throw new Error('无法连接皮肤服务，请检查网络后刷新');
     throw error;
   }
 
-  let dataUrl = '';
-  if (info.url) {
+  let dataUrl = info.dataUrl || '';
+  if (!dataUrl && info.url) {
     try {
       dataUrl = await fetchImage(info.url, true);
     } catch {
       throw new Error('已获取账户皮肤信息，但皮肤图片下载失败，请检查网络后刷新');
     }
+  }
+  if (account.kind === 0) {
+    info.name = info.name || account.name;
+    info.uuid = info.uuid || account.uuid;
+    info.model = info.model || account.skinModel || 'steve';
   }
   const capes = Array.isArray(info.capes) ? info.capes : [];
   if (!capes.length && info.capeUrl) {
@@ -176,7 +277,7 @@ async function getSkin(store, force = false) {
   }
   const result = {
     ok: true,
-    source,
+    source: account.kind === 0 && dataUrl ? 'offline-local' : source,
     accountId: account.id,
     name: info.name || account.name,
     uuid: info.uuid || account.uuid,
@@ -227,12 +328,25 @@ async function changeCape(store, capeId, hide = false) {
 async function uploadSkin(store, dataUrl, variant = 'steve') {
   let account = store.activeAccount();
   if (!account) throw new Error('请先登录账户');
-  if (account.kind !== 1 || !account.accessToken) throw new Error('只有微软账户支持上传皮肤');
+  if (account.kind !== 1 && account.kind !== 0) throw new Error('该账户类型暂不支持更换皮肤');
+  if (account.kind === 1 && !account.accessToken) throw new Error('微软账户凭据已失效，请重新登录');
   const text = String(dataUrl || '');
   const match = /^data:image\/(?:png|jpeg);base64,(.+)$/i.exec(text);
   if (!match) throw new Error('皮肤数据格式不正确');
   const buffer = Buffer.from(match[1], 'base64');
   if (!buffer.length || buffer.length > 2 * 1024 * 1024) throw new Error('皮肤图片大小不正确');
+  if (!validSkinSize(buffer)) throw new Error('皮肤必须是 64×64 或 64×32 的 PNG 图片');
+
+  if (account.kind === 0) {
+    const file = offlineSkinFile(store, account);
+    await ensureDir(path.dirname(file));
+    await fsp.writeFile(file, buffer);
+    account.skinModel = variant === 'slim' ? 'slim' : 'steve';
+    await store.updateAccount(account);
+    await ensureLocalSkin(store, account, store.getConfig().lastVersionId);
+    cache.clear();
+    return getSkin(store, true);
+  }
   const makeForm = () => {
     const form = new FormData();
     form.append('variant', variant === 'slim' ? 'slim' : 'classic');
@@ -263,4 +377,4 @@ async function uploadSkin(store, dataUrl, variant = 'steve') {
   return getSkin(store, true);
 }
 
-module.exports = { getSkin, changeCape, uploadSkin };
+module.exports = { getSkin, changeCape, uploadSkin, ensureLocalSkin };
