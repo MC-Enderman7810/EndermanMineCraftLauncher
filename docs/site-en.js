@@ -330,5 +330,13 @@ window.EMCL_EN_EXTRA = {
   "正式版 1.26.26.55": "Stable 1.26.26.55",
   "当前版本 1.26.26.55 · x64 · 安装版 / 便携版 / Store": "Current version 1.26.26.55 · x64 · installer / portable / Store",
   "正式版安装版 1.26.26.55": "Stable installer 1.26.26.55",
-  "EMCL Android 版": "EMCL for Android"
+  "EMCL Android 版": "EMCL for Android",
+  "EMCL官网": "EMCL website",
+  "公告原文为中文，是否使用自动翻译？": "Announcements are in Chinese. Use automatic translation?",
+  "自动翻译公告": "Translate announcements",
+  "查看原文": "View original",
+  "韩元 KRW": "South Korean Won (KRW)",
+  "欧元 EUR": "Euro (EUR)",
+  "瑞士法郎 CHF": "Swiss Franc (CHF)",
+  "卢布 RUB": "Russian Ruble (RUB)"
 };

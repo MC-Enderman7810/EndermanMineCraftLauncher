@@ -31,15 +31,28 @@
     '简体中文': 'Simplified Chinese', '繁體中文': 'Traditional Chinese',
     '日本語': 'Japanese', '한국어': 'Korean', 'Français': 'French', 'Русский': 'Russian'
   };
-  var siteDicts = (typeof window !== 'undefined' && window.EMCL_SITE_DICTS) ? window.EMCL_SITE_DICTS : {};
+  var COMMON_LOCAL = {
+    'ja-JP': {
+      '首页':'ホーム','主页':'ホーム','功能':'機能','说明':'ガイド','下载':'ダウンロード','安卓版':'Android','鸿蒙版':'HarmonyOS','公告':'ニュース','小游戏':'ミニゲーム','反馈':'フィードバック','历史版本':'バージョン履歴','商弦特供版':'SianhGheln エディション','商弦官网':'SianhGheln 公式サイト','市歌':'市歌','标准版下载':'標準版をダウンロード','版本':'バージョン','安装版':'インストーラー','独立データディレクトリ':'独立データディレクトリ'
+    },
+    'ko-KR': {
+      '首页':'홈','主页':'홈','功能':'기능','说明':'가이드','下载':'다운로드','安卓版':'Android','鸿蒙版':'HarmonyOS','公告':'소식','小游戏':'미니 게임','反馈':'피드백','历史版本':'버전 기록','商弦特供版':'SianhGheln 에디션','商弦官网':'SianhGheln 공식 사이트','市歌':'시가','标准版下载':'표준 버전 다운로드','版本':'버전','安装版':'설치 버전','独立数据目录':'독립 데이터 디렉터리'
+    },
+    'fr-FR': {
+      '首页':'Accueil','主页':'Accueil','功能':'Fonctionnalités','说明':'Guides','下载':'Télécharger','安卓版':'Android','鸿蒙版':'HarmonyOS','公告':'Actualités','小游戏':'Mini-jeux','反馈':'Commentaires','历史版本':'Historique des versions','商弦特供版':'Édition SianhGheln','商弦官网':'Site officiel SianhGheln','市歌':'Chanson de la ville','标准版下载':'Télécharger l’édition standard','版本':'Version','安装版':'Installateur','独立数据目录':'Répertoire de données séparé'
+    },
+    'ru-RU': {
+      '首页':'Главная','主页':'Главная','功能':'Возможности','说明':'Руководства','下载':'Загрузка','安卓版':'Android','鸿蒙版':'HarmonyOS','公告':'Новости','小游戏':'Мини-игры','反馈':'Обратная связь','历史版本':'История версий','商弦特供版':'Издание SianhGheln','商弦官网':'Официальный сайт SianhGheln','市歌':'Городская песня','标准版下载':'Скачать стандартную версию','版本':'Версия','安装版':'Установщик','独立数据目录':'Отдельный каталог данных'
+    }
+  };  var siteDicts = (typeof window !== 'undefined' && window.EMCL_SITE_DICTS) ? window.EMCL_SITE_DICTS : {};
   var extraEn = (typeof window !== 'undefined' && window.EMCL_EN_EXTRA) ? window.EMCL_EN_EXTRA : {};
   var autoDicts = (typeof window !== 'undefined' && window.EMCL_AUTO_DICTS) ? window.EMCL_AUTO_DICTS : {};
   var dictionaries = {
     'en-US': Object.assign({}, common, autoDicts.en || {}, siteDicts['en-US'] || {}, extraEn),
-    'ja-JP': Object.assign({}, siteDicts['ja-JP'] || {}, autoDicts.ja || {}),
-    'ko-KR': Object.assign({}, siteDicts['ko-KR'] || {}, autoDicts.ko || {}),
-    'fr-FR': Object.assign({}, siteDicts['fr-FR'] || {}, autoDicts.fr || {}),
-    'ru-RU': Object.assign({}, siteDicts['ru-RU'] || {}, autoDicts.ru || {})
+    'ja-JP': Object.assign({}, COMMON_LOCAL['ja-JP'], siteDicts['ja-JP'] || {}, autoDicts.ja || {}),
+    'ko-KR': Object.assign({}, COMMON_LOCAL['ko-KR'], siteDicts['ko-KR'] || {}, autoDicts.ko || {}),
+    'fr-FR': Object.assign({}, COMMON_LOCAL['fr-FR'], siteDicts['fr-FR'] || {}, autoDicts.fr || {}),
+    'ru-RU': Object.assign({}, COMMON_LOCAL['ru-RU'], siteDicts['ru-RU'] || {}, autoDicts.ru || {})
   };
   var en = dictionaries['en-US'];
   var currentLang = 'zh-CN';
@@ -313,6 +326,8 @@
 
   function translateNewNode(node) {
     if (!node || currentLang === 'zh-CN') return;
+    if (node.nodeType === 1 && node.closest && node.closest('[data-no-auto]')) return;
+    if (node.nodeType === 3 && node.parentElement && node.parentElement.closest('[data-no-auto]')) return;
     if (node.nodeType === 3) {
       var parent = node.parentElement;
       if (parent && /^(SCRIPT|STYLE|OPTION|TEXTAREA)$/.test(parent.tagName)) return;
