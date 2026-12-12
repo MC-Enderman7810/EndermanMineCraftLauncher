@@ -1,15 +1,14 @@
 {
-  "version": "1.26.25.34kfz",
-  "releaseDate": "2026-11-27",
+  "version": "1.26.26.54",
+  "releaseDate": "2026-12-12",
   "notes": [
-    "只提供安装包",
-    "启动器内下载 asar 更新",
-    "渲染辅助/OpenGL 检测"
+    "同步发布版 1.26.26.54：模组管理、一键启用/禁用、搜索、拖拽导入",
+    "开发者诊断、网络自检、安全重启等开发工具保留",
+    "修复 Forge 加载器版本列表"
   ],
-  "url": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/tag/dev-v1.26.25.34",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.25.34/EMCL-Dev-Setup-1.26.25.34.exe",
-  "mandatory": true,
-  "sha256": "A10CFF1DE0B41F6509B8057E810B58EC8121C7A15C6D0A17F35B3C2D428F0824",
-  "asarUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.25.34/dev-app-1.26.25.34.asar",
-  "asarSha256": "B253E6B6D4D64C4675D575FE5CB9688CD7C5484A022CF7111E93617B1DA097DA"
+  "url": "https://www.emcl.life/dev/",
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.26.54/EMCL-Dev-Setup-1.26.26.54.exe",
+  "sha256": "A0F139287324E333C82F9D5A0A9DFAF0B21E39531A67F7210BB08AF6699C9EFC",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-dev-1.26.26.54.asar",
+  "asarSha256": "61344D7AAA4B845F55FDCB324EB4FD58F31C660E160800D016CD23968BDE7C1D"
 }
