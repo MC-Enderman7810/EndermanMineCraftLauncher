@@ -1,6 +1,16 @@
 {
   "announcements": [
     {
+      "id": "2026-12-12-emcl-1.26.26.50-launch-fix",
+      "title": "EMCL 1.26.26.50 已发布：修复启动卡在模组依赖检查",
+      "body": "启动游戏时，模组依赖检查最多等待 6 秒；超时后自动跳过并继续启动，不再卡在 18%。\n\n已实测 Fabric 1.21.11 约 6 秒进入游戏进程。离线皮肤、开发者诊断和网络重试继续保留。",
+      "date": "2026-12-12",
+      "tag": "更新",
+      "kind": "update",
+      "pinned": true,
+      "url": "https://www.emcl.life/download.html"
+    },
+    {
       "id": "2026-12-12-emcl-1.26.26.49-offline-skin",
       "title": "EMCL 1.26.26.49 已发布：离线账户本地皮肤",
       "body": "离线账户现在可以直接上传并保存本地皮肤，支持 Steve / Classic 和 Alex / Slim 模型。\n\n皮肤会保存到 EMCL 数据目录，并自动写入 CustomSkinLoader 的 LocalSkin。安装了 CustomSkinLoader 的客户端可以看到；离线皮肤仅本机可见。\n\n开发者版诊断、网络重试和发布版功能清理继续保留。",

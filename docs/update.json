@@ -1,16 +1,14 @@
 {
-  "version": "1.26.26.49",
+  "version": "1.26.26.50",
   "releaseDate": "2026-12-12",
   "notes": [
-    "离线账户现在可以上传并保存本地皮肤，支持 Classic / Slim 模型",
-    "自动写入 CustomSkinLoader LocalSkin，离线皮肤仅本机可见",
-    "开发者版新增开发者诊断、网络自检、安全模式重启和重置首次引导",
-    "网络请求增加自动重试与更明确的错误信息",
-    "发布版继续隐藏开发者工具与开发者设置"
+    "启动游戏时模组依赖检查最多等待 6 秒，超时自动跳过，避免卡在 18%",
+    "离线账户本地皮肤、开发者诊断、网络重试继续保留",
+    "启动 Fabric 1.21.11 实测约 6 秒进入游戏进程"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.49.exe",
-  "sha256": "3C672A09068B0D91E280EFC4C3293D7DECD56AE15D7BD54DB561BC600C2B9AEE",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.49.asar",
-  "asarSha256": "20724FB9C6451FAEA03D02C7EAF376ABCF815C8574A02C402C35EDB59F6F5A40"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.50.exe",
+  "sha256": "D35B52F6BD6BEB470A659B5F862B941B254AB17952A97CFFF0F06899DC95A568",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.50.asar",
+  "asarSha256": "4DAF4DFC80B45F1115688AE05878AE57B765D937827255E808AECED78D306A36"
 }

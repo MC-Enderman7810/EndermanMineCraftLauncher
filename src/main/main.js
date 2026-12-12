@@ -746,13 +746,22 @@ function registerIpc() {
         const ver = installed.find((v) => v.id === versionId);
         const loaderMap = { Fabric: 'fabric', Quilt: 'quilt', Forge: 'forge', NeoForge: 'neoforge' };
         const modsDir = path.join(instanceDir(config, versionId), 'mods');
-        send('launch:progress', { percent: 18, text: '检查模组依赖' });
-        await modcheck.checkAndInstall({
+        send('launch:progress', { percent: 18, text: '检查模组依赖（最多 6 秒）' });
+        const checkTask = modcheck.checkAndInstall({
           modsDir,
           gameVersion: ver ? (ver.mcVersion || versionId) : versionId,
           loader: ver ? (loaderMap[ver.loader] || String(ver.loader || '').toLowerCase()) : '',
           log: (text) => send('launch:log', { level: 'info', text })
+        }).catch((error) => {
+          send('launch:log', { level: 'warn', text: '模组依赖检查失败：' + (error.message || error) });
         });
+        await Promise.race([
+          checkTask,
+          new Promise((resolve) => setTimeout(() => {
+            send('launch:log', { level: 'warn', text: '模组依赖检查超过 6 秒，已跳过并继续启动' });
+            resolve();
+          }, 6000))
+        ]);
       } catch (e) {
         send('launch:log', { level: 'warn', text: '模组依赖检查跳过：' + (e.message || e) });
       }
