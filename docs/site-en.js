@@ -338,5 +338,9 @@ window.EMCL_EN_EXTRA = {
   "韩元 KRW": "South Korean Won (KRW)",
   "欧元 EUR": "Euro (EUR)",
   "瑞士法郎 CHF": "Swiss Franc (CHF)",
-  "卢布 RUB": "Russian Ruble (RUB)"
+  "卢布 RUB": "Russian Ruble (RUB)",
+  "EMCL 版本更新、维护通知和开发者消息。此页面直接从 emcl.life 读取，国内网络无需访问 GitHub。": "EMCL version updates, maintenance notices and developer messages. This page reads directly from emcl.life; no GitHub access is required in mainland China.",
+  "更新": "Update",
+  "公告": "News",
+  "查看详情 ↗": "View details ↗"
 };
