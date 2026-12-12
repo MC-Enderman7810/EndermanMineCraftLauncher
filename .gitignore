@@ -16,3 +16,7 @@ reports/
 
 docs/com1/
 .announce-secret
+
+old-downloads/
+old-renderer-*
+release-assets/
