@@ -17,6 +17,11 @@ contextBridge.exposeInMainWorld('emcl', {
   chooseJava: () => ipcRenderer.invoke('dialog:java'),
   chooseModpack: () => ipcRenderer.invoke('dialog:modpack'),
   openPath: (target) => ipcRenderer.invoke('shell:openPath', target),
+  copyText: (text) => ipcRenderer.invoke('clipboard:write', text),
+  devDiagnostics: () => ipcRenderer.invoke('dev:diagnostics'),
+  devNetworkCheck: () => ipcRenderer.invoke('dev:networkCheck'),
+  devSafeRelaunch: () => ipcRenderer.invoke('dev:safeRelaunch'),
+  devResetOnboarding: () => ipcRenderer.invoke('dev:resetOnboarding'),
   openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),
   showItem: (target) => ipcRenderer.invoke('shell:showItem', target),
 

@@ -54,7 +54,7 @@ const modrinth = require('./modrinth');
 const content = require('./content');
 const nbtEditor = require('./nbt');
 const modpack = require('./modpack');
-const { exists, ensureDir, formatBytes } = require('./util');
+const { exists, ensureDir, formatBytes, fetchJson } = require('./util');
 const java = require('./java');
 const updater = require('./updater');
 const createAnnouncer = require('./announcer');
@@ -229,6 +229,63 @@ async function installShaderLoader(store, finalVersionId, mcVersion, loader, tas
 function registerIpc() {
   ipcMain.handle('app:relaunch', async () => {
     setImmediate(() => { app.relaunch({ args: process.argv.slice(1) }); app.exit(0); });
+    return { ok: true };
+  });
+
+  ipcMain.handle('dev:safeRelaunch', async () => {
+    setImmediate(() => {
+      app.relaunch({ args: process.argv.slice(1).concat('--safe-mode') });
+      app.exit(0);
+    });
+    return { ok: true };
+  });
+
+  ipcMain.handle('dev:diagnostics', async () => {
+    const config = Object.assign({}, store.getConfig());
+    for (const key of ['announcerToken', 'cfApiKey', 'cfProxyToken', 'proxyPassword']) delete config[key];
+    const dataDir = app.getPath('userData');
+    return {
+      ok: true,
+      version: app.getVersion(),
+      channel,
+      isDev,
+      dataDir,
+      configPath: path.join(dataDir, 'config.json'),
+      logsDir: path.join(dataDir, 'logs'),
+      gameDir: config.gameDir || '',
+      config,
+      featureDevTools: config.featureDevTools !== false,
+      processes: { electron: process.versions.electron, node: process.versions.node, chrome: process.versions.chrome }
+    };
+  });
+
+  ipcMain.handle('dev:networkCheck', async () => {
+    const targets = [
+      ['EMCL API', 'https://api.emcl.life/api/update'],
+      ['Modrinth', 'https://api.modrinth.com/v2/search?query=sodium&limit=1'],
+      ['Mojang', 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'],
+      ['BMCLAPI', 'https://bmclapi2.bangbang93.com/mc/game/version_manifest_v2.json']
+    ];
+    const results = [];
+    for (const [name, url] of targets) {
+      const started = Date.now();
+      try {
+        await fetchJson(url, { timeout: 12000, retries: 0 });
+        results.push({ name, url, ok: true, ms: Date.now() - started });
+      } catch (error) {
+        results.push({ name, url, ok: false, ms: Date.now() - started, error: error.message });
+      }
+    }
+    return { ok: true, results };
+  });
+
+  ipcMain.handle('dev:resetOnboarding', async () => {
+    const config = await store.patchConfig({ firstRun: true, playerTypeAsked: false });
+    return { ok: true, config };
+  });
+
+  ipcMain.handle('clipboard:write', async (event, text) => {
+    clipboard.writeText(String(text || ''));
     return { ok: true };
   });
 

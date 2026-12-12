@@ -13,6 +13,9 @@ const state = {
   activeAccountId: '',
   devUpdate: null,
   devUpdateBusy: false,
+  devDiagnostics: null,
+  devNetwork: null,
+  devBusy: false,
   installed: [],
   java: null,
   tasks: [],
@@ -1932,6 +1935,88 @@ function openDevSubmitUpdateModal() {
   });
 }
 
+function developerDiagnosticsCard() {
+  if (!isDeveloper()) return '';
+  const d = state.devDiagnostics;
+  const net = state.devNetwork;
+  return '<div class="card" style="margin-top:12px"><div class="card-head"><h3 class="card-title">开发者诊断</h3>' +
+    '<span class="small">' + tag(d ? '已加载' : '未加载', d ? 'green' : 'gray') + '</span></div>' +
+    '<div class="card-subtitle">查看运行环境、配置路径和网络端点。诊断信息不会上传。</div>' +
+    (d ? '<div class="kv"><span class="k">版本</span><span class="v">' + esc(d.version) + ' · ' + esc(d.channel) + '</span></div>' +
+      '<div class="kv"><span class="k">数据目录</span><span class="v" style="word-break:break-all">' + esc(d.dataDir) + '</span></div>' +
+      '<div class="kv"><span class="k">游戏目录</span><span class="v" style="word-break:break-all">' + esc(d.gameDir || '未设置') + '</span></div>' +
+      '<div class="kv"><span class="k">Electron / Node</span><span class="v">' + esc(d.processes.electron) + ' / ' + esc(d.processes.node) + '</span></div>' : '') +
+    '<div class="row" style="margin-top:10px;flex-wrap:wrap">' +
+      '<button class="btn btn-soft btn-sm" data-action="dev-load-diagnostics"' + (state.devBusy ? ' disabled' : '') + '>刷新诊断</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="dev-copy-diagnostics">复制诊断</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="dev-open-data">打开数据目录</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="dev-check-network"' + (state.devBusy ? ' disabled' : '') + '>网络自检</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="dev-safe-relaunch">安全模式重启</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="dev-reset-onboarding">重置首次引导</button>' +
+    '</div>' +
+    (net ? '<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:9px">' +
+      net.results.map((r) => '<div class="kv"><span class="k">' + esc(r.name) + '</span><span class="v">' +
+        (r.ok ? tag('正常 ' + r.ms + 'ms', 'green') : tag('失败 ' + r.ms + 'ms', 'red')) +
+        (!r.ok ? '<span class="small" style="display:block;word-break:break-all">' + esc(r.error || '') + '</span>' : '') +
+      '</span></div>').join('') + '</div>' : '') +
+    '</div>';
+}
+
+function diagnosticsText() {
+  const d = state.devDiagnostics;
+  if (!d) return 'EMCL 开发者诊断尚未加载';
+  return [
+    'EMCL 开发者诊断',
+    '版本: ' + d.version + ' (' + d.channel + ')',
+    '数据目录: ' + d.dataDir,
+    '配置: ' + d.configPath,
+    '日志: ' + d.logsDir,
+    '游戏目录: ' + (d.gameDir || '未设置'),
+    'Electron: ' + d.processes.electron,
+    'Node: ' + d.processes.node,
+    'Chrome: ' + d.processes.chrome,
+    '功能: ' + JSON.stringify(d.config && {
+      featureNbt: d.config.featureNbt,
+      featureServers: d.config.featureServers,
+      featureDevTools: d.config.featureDevTools,
+      playerType: d.config.playerType,
+      firstRun: d.config.firstRun
+    })
+  ].join('\n');
+}
+
+async function loadDeveloperDiagnostics() {
+  if (!isDeveloper()) return;
+  state.devBusy = true;
+  render();
+  try {
+    const result = await api.devDiagnostics();
+    state.devDiagnostics = result && result.ok ? result : null;
+  } catch (e) {
+    toast(e.message || '读取诊断信息失败', 'error');
+  } finally {
+    state.devBusy = false;
+    render();
+  }
+}
+
+async function runDeveloperNetworkCheck() {
+  if (!isDeveloper()) return;
+  state.devBusy = true;
+  render();
+  try {
+    const result = await api.devNetworkCheck();
+    state.devNetwork = result && result.ok ? result : null;
+    const failed = result && result.results ? result.results.filter((r) => !r.ok).length : 0;
+    toast(failed ? failed + ' 个端点失败' : '网络端点正常', failed ? 'error' : 'success');
+  } catch (e) {
+    toast(e.message || '网络自检失败', 'error');
+  } finally {
+    state.devBusy = false;
+    render();
+  }
+}
+
 async function checkDevUpdate(force) {
   if (!isDeveloper()) return;
   state.devUpdateBusy = true;
@@ -2173,7 +2258,7 @@ function settingOption(title, hint, controls) {
 function pageSettings() {
   const c = state.config, java = state.java;
   const groups = [['game','游戏'],['runtime','Java 与内存'],['downloads','下载'],['appearance','外观'],['render','渲染'],['features','功能'],
-    ...(c.localAdmin === true && c.featureDevTools !== false ? [['developer','开发者']] : []), ['about','关于']];
+    ...(isDeveloper() && c.featureDevTools !== false ? [['developer','开发者']] : []), ['about','关于']];
   const section = groups.some(([id]) => id === state.settingsSection) ? state.settingsSection : 'game';
   const toggle = (key, label) => '<label class="switch"><input type="checkbox" data-change="' + key + '" aria-label="' + label + '"' +
     (c[key] ? ' checked' : '') + '><span></span></label>';
@@ -2238,7 +2323,8 @@ function pageSettings() {
     (isDeveloper() ? settingOption('开发者工具', '显示开发者设置和公告管理入口。', toggle('featureDevTools', '开发者工具')) : '') +
     settingOption('自动安装 Java 17', '首次启动需要 Java 时，自动下载并安装 Java 17。也可以随时在“Java 与内存”中手动安装其他版本。', toggle('autoInstallJava', '自动安装 Java 17')) +
     '<p class="form-footnote">功能开关默认开启。关闭只隐藏入口，不会卸载或删除游戏数据。</p>';
-  if (section === 'developer') content = '<h2 class="detail-title">开发者</h2>' + announcerCard();
+  if (section === 'developer') content = '<h2 class="detail-title">开发者</h2>' +
+    developerDiagnosticsCard() + devUpdateCard() + announcerCard();
   if (section === 'about') content = '<h2 class="detail-title">EMCL</h2><p class="about-name">Enderman MineCraft Launcher</p>' +
     '<p class="section-meta">' + (isDeveloper() ? '开发者版本 · ' : '') + esc(displayVersion()) + '</p>' + updateSettingsCard() +
     '<div class="inline-actions"><button class="btn btn-ghost" data-action="open-url" data-url="' + OFFICIAL_URL + '">官网</button>' +
@@ -2980,6 +3066,25 @@ async function handleAction(action, el) {
     case 'dev-install-update': state.devUpdateBusy = true; render(); try { const r = await api.devUpdateInstall(state.devUpdate); if (!r.ok) throw new Error(r.error || '更新失败'); } catch (e) { toast(e.message, 'error'); state.devUpdateBusy = false; render(); } break;
     case 'dev-submit-update': openDevSubmitUpdateModal(); break;
     case 'dev-submit-update-confirm': await submitDevUpdate(); break;
+    case 'dev-load-diagnostics': await loadDeveloperDiagnostics(); break;
+    case 'dev-check-network': await runDeveloperNetworkCheck(); break;
+    case 'dev-copy-diagnostics':
+      try { await api.copyText(diagnosticsText()); toast('诊断信息已复制', 'success'); }
+      catch (e) { toast(e.message || '复制失败', 'error'); }
+      break;
+    case 'dev-open-data':
+      if (state.devDiagnostics && state.devDiagnostics.dataDir) await api.openPath(state.devDiagnostics.dataDir);
+      else { await loadDeveloperDiagnostics(); if (state.devDiagnostics) await api.openPath(state.devDiagnostics.dataDir); }
+      break;
+    case 'dev-safe-relaunch':
+      if (!confirm('以安全模式重新启动 EMCL？')) break;
+      await api.devSafeRelaunch();
+      break;
+    case 'dev-reset-onboarding':
+      if (!confirm('重置首次启动引导和玩家类型选择？')) break;
+      try { await api.devResetOnboarding(); toast('首次引导已重置，重启后生效', 'success'); }
+      catch (e) { toast(e.message || '重置失败', 'error'); }
+      break;
     case 'refresh-all':
       await refreshAll();
       if (document.querySelector('.launcher-center') && !state.noticeOpenId) showLauncherCenter();

@@ -218,47 +218,78 @@ async function downloadFile(url, dest, options = {}) {
   throw lastError || new Error('下载失败');
 }
 
+function networkError(url, error, attempt) {
+  const cause = error && error.cause ? (error.cause.code || error.cause.message || '') : '';
+  const detail = [error && error.message, cause].filter(Boolean).join(' / ');
+  return new Error('网络请求失败（' + (attempt + 1) + ' 次，' + url + '）：' + (detail || '连接被中断'));
+}
+
 async function fetchJson(url, options = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), options.timeout || 30000);
-  try {
-    const res = await fetch(url, {
-      headers: Object.assign({
-        'User-Agent': USER_AGENT,
-        'Accept': 'application/json'
-      }, options.headers || {}),
-      redirect: 'follow',
-      signal: controller.signal
-    });
-    const text = await res.text();
-    if (!res.ok) {
-      throw new Error('HTTP ' + res.status + '：' + text.slice(0, 180));
-    }
+  const retries = options.retries == null ? 2 : options.retries;
+  let lastError = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), options.timeout || 30000);
     try {
-      return JSON.parse(text);
-    } catch {
-      throw new Error('服务器返回的不是 JSON');
+      const res = await fetch(url, {
+        headers: Object.assign({
+          'User-Agent': USER_AGENT,
+          'Accept': 'application/json'
+        }, options.headers || {}),
+        redirect: 'follow',
+        signal: controller.signal
+      });
+      const text = await res.text();
+      if (!res.ok) {
+        const error = new Error('HTTP ' + res.status + '：' + text.slice(0, 180));
+        error.status = res.status;
+        throw error;
+      }
+      try {
+        return JSON.parse(text);
+      } catch {
+        throw new Error('服务器返回的不是 JSON');
+      }
+    } catch (e) {
+      lastError = e;
+      // 4xx 是请求本身的问题，重试没有意义。
+      if (e.status >= 400 && e.status < 500) throw e;
+      if (attempt < retries) await new Promise((resolve) => setTimeout(resolve, 900 * (attempt + 1)));
+    } finally {
+      clearTimeout(timer);
     }
-  } finally {
-    clearTimeout(timer);
   }
+  throw networkError(url, lastError, retries);
 }
 
 async function fetchText(url, options = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), options.timeout || 30000);
-  try {
-    const res = await fetch(url, {
-      headers: Object.assign({ 'User-Agent': USER_AGENT }, options.headers || {}),
-      redirect: 'follow',
-      signal: controller.signal
-    });
-    const text = await res.text();
-    if (!res.ok) throw new Error('HTTP ' + res.status + '：' + text.slice(0, 180));
-    return text;
-  } finally {
-    clearTimeout(timer);
+  const retries = options.retries == null ? 2 : options.retries;
+  let lastError = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), options.timeout || 30000);
+    try {
+      const res = await fetch(url, {
+        headers: Object.assign({ 'User-Agent': USER_AGENT }, options.headers || {}),
+        redirect: 'follow',
+        signal: controller.signal
+      });
+      const text = await res.text();
+      if (!res.ok) {
+        const error = new Error('HTTP ' + res.status + '：' + text.slice(0, 180));
+        error.status = res.status;
+        throw error;
+      }
+      return text;
+    } catch (e) {
+      lastError = e;
+      if (e.status >= 400 && e.status < 500) throw e;
+      if (attempt < retries) await new Promise((resolve) => setTimeout(resolve, 900 * (attempt + 1)));
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw networkError(url, lastError, retries);
 }
 
 async function extractZipSafe(zipFile, dest, options = {}) {
