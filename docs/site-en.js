@@ -325,5 +325,10 @@ window.EMCL_EN_EXTRA = {
   "修复 Forge 版本接口字段变化导致的“没有找到可用加载器版本”，NeoForge 增加 BMCLAPI 备用源。": "Fixes “no loader versions found” from the Forge API change and adds a BMCLAPI fallback for NeoForge.",
   "版本 1.26.26.55": "Version 1.26.26.55",
   "EMCL-SianhGheln-Setup-1.26.26.55.exe · 约 100 MB": "EMCL-SianhGheln-Setup-1.26.26.55.exe · about 100 MB",
-  "EMCL-SianhGheln-Setup-1.26.26.55.exe": "EMCL-SianhGheln-Setup-1.26.26.55.exe"
+  "EMCL-SianhGheln-Setup-1.26.26.55.exe": "EMCL-SianhGheln-Setup-1.26.26.55.exe",
+  "Windows 10 / 11 · 正式版 1.26.26.55": "Windows 10 / 11 · Stable 1.26.26.55",
+  "正式版 1.26.26.55": "Stable 1.26.26.55",
+  "当前版本 1.26.26.55 · x64 · 安装版 / 便携版 / Store": "Current version 1.26.26.55 · x64 · installer / portable / Store",
+  "正式版安装版 1.26.26.55": "Stable installer 1.26.26.55",
+  "EMCL Android 版": "EMCL for Android"
 };

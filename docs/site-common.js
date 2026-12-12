@@ -173,7 +173,7 @@
   function brandFix(value) {
     if (!value) return value;
     return String(value)
-      .replace(/Shangxian|Shang Xian|Shangxian City|Sianh Gheln|Sianh Special Edition|SianhSpecial Edition|Sianh Edition|상\\s*코드|샹\\s*코드|シャンシアン|ビジネスストリング|corde commerciale|chaîne commerciale|Шансянь|Шан Сянь|бизнес-строка/gi, 'SianhGheln')
+      .replace(/Shangxian|Shang Xian|Shangxian City|Sianh Gheln|Sianh Special Edition|SianhSpecial Edition|Sianh Edition|상 코드|샹 코드|상시안|샹시안|시안 겔른|비즈니스 문자열|비즈니스 스트링|上西|シャンシアン|ビジネスストリング|corde commerciale|chaîne commerciale|Шансянь|Шан Сянь|Шанся|бизнес-строка/gi, 'SianhGheln')
       .replace(/\bSianh(?!Gheln)\b/gi, 'SianhGheln')
       .replace(/business string server|비즈니스\\s*(?:문자열|스트링)\\s*서버/gi, 'SianhGheln server')
       .replace(/business string entrance/gi, 'SianhGheln links')
