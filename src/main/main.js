@@ -1238,6 +1238,103 @@ function registerIpc() {
     }
   });
 
+  ipcMain.handle('content:import', async (event, kind, versionId, world) => {
+    try {
+      const config = store.getConfig();
+      const vid = versionId || config.lastVersionId;
+      if (!vid) return { ok: false, error: '请先选择一个版本' };
+      if (!['mod', 'shader', 'resourcepack', 'datapack'].includes(kind)) {
+        return { ok: false, error: '不支持的内容类型' };
+      }
+      if (kind === 'datapack' && !world) return { ok: false, error: '请先选择目标存档' };
+      const filters = kind === 'mod'
+        ? [{ name: 'Minecraft Mod', extensions: ['jar'] }]
+        : [{ name: kind === 'datapack' ? 'Datapack' : kind === 'shader' ? 'Shader pack' : 'Resource pack', extensions: ['zip'] }];
+      const picked = await dialog.showOpenDialog(mainWindow, {
+        title: '选择要导入的' + (kind === 'mod' ? '模组' : kind === 'datapack' ? '数据包' : kind === 'shader' ? '光影' : '资源包'),
+        properties: ['openFile', 'multiSelections'],
+        filters
+      });
+      if (picked.canceled || !picked.filePaths.length) return { ok: true, canceled: true, files: [] };
+      const imported = [];
+      const skipped = [];
+      for (const source of picked.filePaths) {
+        const filename = path.basename(source);
+        if (!filters[0].extensions.some((ext) => filename.toLowerCase().endsWith('.' + ext))) {
+          skipped.push(filename);
+          continue;
+        }
+        let target = await content.prepareTarget(kind, config, vid, filename, world);
+        if (await exists(target)) {
+          const ext = path.extname(target);
+          const base = target.slice(0, -ext.length);
+          let n = 2;
+          while (await exists(target)) target = base + '-' + n++ + ext;
+        }
+        await fsp.copyFile(source, target);
+        imported.push(path.basename(target));
+      }
+      return { ok: true, files: imported, skipped };
+    } catch (e) {
+      return { ok: false, error: e.message || '导入失败' };
+    }
+  });
+
+  ipcMain.handle('content:importPaths', async (event, kind, versionId, world, paths) => {
+    try {
+      const config = store.getConfig();
+      const vid = versionId || config.lastVersionId;
+      if (!vid) return { ok: false, error: '请先选择一个版本' };
+      if (!['mod', 'shader', 'resourcepack', 'datapack'].includes(kind)) {
+        return { ok: false, error: '不支持的内容类型' };
+      }
+      if (kind === 'datapack' && !world) return { ok: false, error: '请先选择目标存档' };
+      const ext = kind === 'mod' ? '.jar' : '.zip';
+      const imported = [];
+      const skipped = [];
+      for (const source of (Array.isArray(paths) ? paths : []).slice(0, 200)) {
+        const filename = path.basename(String(source || ''));
+        if (!filename || !filename.toLowerCase().endsWith(ext) || !await exists(source)) {
+          skipped.push(filename || '未知文件');
+          continue;
+        }
+        let target = await content.prepareTarget(kind, config, vid, filename, world);
+        if (await exists(target)) {
+          const targetExt = path.extname(target);
+          const base = target.slice(0, -targetExt.length);
+          let n = 2;
+          while (await exists(target)) target = base + '-' + n++ + targetExt;
+        }
+        await fsp.copyFile(source, target);
+        imported.push(path.basename(target));
+      }
+      return { ok: true, files: imported, skipped };
+    } catch (e) {
+      return { ok: false, error: e.message || '导入失败' };
+    }
+  });
+
+  ipcMain.handle('content:setAll', async (event, kind, versionId, enabled) => {
+    try {
+      const config = store.getConfig();
+      const vid = versionId || config.lastVersionId;
+      if (!vid) return { ok: false, error: '请先选择一个版本' };
+      if (!['mod', 'shader', 'resourcepack', 'datapack'].includes(kind)) {
+        return { ok: false, error: '不支持的内容类型' };
+      }
+      const data = await content.list(kind, config, vid);
+      let changed = 0;
+      for (const file of data.files || []) {
+        if (!!file.enabled === !!enabled) continue;
+        await content.toggle(kind, file.path, file.enabled);
+        changed += 1;
+      }
+      return { ok: true, changed };
+    } catch (e) {
+      return { ok: false, error: e.message || '批量操作失败' };
+    }
+  });
+
   ipcMain.handle('content:worlds', async (event, versionId) => {
     try {
       return { ok: true, worlds: await content.worlds(store.getConfig(), versionId) };

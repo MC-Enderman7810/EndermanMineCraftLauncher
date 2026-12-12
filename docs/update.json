@@ -1,14 +1,16 @@
 {
-  "version": "1.26.26.50",
+  "version": "1.26.26.54",
   "releaseDate": "2026-12-12",
   "notes": [
-    "启动游戏时模组依赖检查最多等待 6 秒，超时自动跳过，避免卡在 18%",
-    "离线账户本地皮肤、开发者诊断、网络重试继续保留",
-    "启动 Fabric 1.21.11 实测约 6 秒进入游戏进程"
+    "模组管理页面新增一键启用、一键禁用和搜索",
+    "支持把 .jar / .zip / .mrpack 直接拖入启动器导入",
+    "新增 PCL2 风格模组管理：启用、禁用、删除、导入、打开目录",
+    "修复 Forge 版本接口字段变化导致的“没有找到可用加载器版本”",
+    "NeoForge 版本源增加 BMCLAPI 备用镜像"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.50.exe",
-  "sha256": "D35B52F6BD6BEB470A659B5F862B941B254AB17952A97CFFF0F06899DC95A568",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.50.asar",
-  "asarSha256": "4DAF4DFC80B45F1115688AE05878AE57B765D937827255E808AECED78D306A36"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.54.exe",
+  "sha256": "B0745DE24DBEEBC60C1DC8CBCF5B587340533121CC309C1978F294882A139886",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.54.asar",
+  "asarSha256": "FC0F3407C59C63819EC5AA0EE259C326D742FA3F204C99958AA786A265549548"
 }

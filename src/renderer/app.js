@@ -49,6 +49,11 @@ const state = {
   contentUpdatesLoading: false,
   contentUpdatesError: '',
   contentUpdatesKey: '',
+  modsData: null,
+  modsLoading: false,
+  modsError: '',
+  modsQuery: '',
+  modsVersionId: '',
   servers: [],
   serverId: '',
   serverLogs: [],
@@ -122,6 +127,7 @@ const PAGE_META = {
   versions: { title: '版本管理', subtitle: '下载、安装加载器、导入游戏' },
   versionPicker: { title: '选择版本', subtitle: '选择本次启动的游戏实例' },
   resources: { title: '下载', subtitle: '游戏版本 · 模组 · 光影 · 资源包 · 数据包' },
+  mods: { title: '模组管理', subtitle: '启用、禁用、删除和导入本地模组' },
   modpacks: { title: '整合包', subtitle: '导入 PCL2 / Modrinth / CurseForge 整合包' },
   accounts: { title: '账户', subtitle: '离线 · 微软 · 第三方验证' },
   skins: { title: '皮肤库', subtitle: '正面预览 · 推荐皮肤 · 披风' },
@@ -134,6 +140,7 @@ const PAGE_META = {
 const NAVS = [
   { id: 'home', label: '主页', icon: 'home' },
   { id: 'resources', label: '下载', icon: 'download' },
+  { id: 'mods', label: '模组管理', icon: 'box' },
   { id: 'modpacks', label: '整合包', icon: 'box' },
   { id: 'servers', label: '服务器', icon: 'server' },
   { id: 'accounts', label: '账户', icon: 'user' },
@@ -403,6 +410,7 @@ function render() {
     versions: pageVersions,
     versionPicker: pageVersionPicker,
     resources: pageResources,
+    mods: pageMods,
     modpacks: pageModpacks,
     accounts: pageAccounts,
     skins: pageSkins,
@@ -866,7 +874,8 @@ function pageResources() {
       (state.resourceKind === 'datapack' ? '<select class="select" data-change="resource-world" aria-label="目标存档">' +
         (state.worlds.length ? state.worlds.map((w) => '<option value="' + esc(w.name) + '"' + (w.name === state.resourceWorld ? ' selected' : '') + '>' + esc(w.name) + '</option>').join('')
           : '<option value="">没有存档</option>') + '</select>' : '') +
-      '<div class="spacer"></div><button class="btn btn-ghost btn-sm" data-action="check-content-updates"' + (state.contentUpdatesLoading ? ' disabled' : '') + '>' + (state.contentUpdatesLoading ? '检查中…' : '检查更新') + '</button>' +
+      '<div class="spacer"></div><button class="btn btn-ghost btn-sm" data-action="import-local-content">导入本地</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="check-content-updates"' + (state.contentUpdatesLoading ? ' disabled' : '') + '>' + (state.contentUpdatesLoading ? '检查中…' : '检查更新') + '</button>' +
       '<button class="btn btn-ghost btn-sm" data-action="refresh-content">刷新本地</button>' +
       (isDeveloper() ? rowMenu('更多', '<button data-action="cf-key-manager">CurseForge 密钥管理</button>') : '') + '</div></div>' +
     categoryRecommendBlock(state.resourceKind, vid, gv, ld) +
@@ -992,6 +1001,96 @@ async function checkContentUpdates() {
   } finally {
     state.contentUpdatesLoading = false;
     if (state.page === 'resources') render();
+  }
+}
+
+function droppedKindFor(fileName) {
+  const lower = String(fileName || '').toLowerCase();
+  if (lower.endsWith('.mrpack')) return 'modpack';
+  if (lower.endsWith('.jar')) return 'mod';
+  if (lower.endsWith('.zip')) {
+    if (state.page === 'modpacks') return 'modpack';
+    if (state.page === 'resources' && ['shader', 'resourcepack', 'datapack'].includes(state.resourceKind)) return state.resourceKind;
+    return 'resourcepack';
+  }
+  return '';
+}
+
+async function importDroppedModpack(filePath) {
+  askVersionName('给导入的整合包起名', '', async (name) => {
+    toast('正在导入整合包，进度见右下角', '');
+    const res = await api.importModpack(filePath);
+    if (!res.ok) {
+      toast(res.error || '导入失败', 'error');
+      return;
+    }
+    state.installed = res.installed;
+    if (res.result.versionId) {
+      state.config.lastVersionId = res.result.versionId;
+      if (name) await setVersionName(res.result.versionId, name);
+    }
+    state.modpackResult = res.result.message;
+    state.page = 'modpacks';
+    toast(res.result.message, 'success');
+    render();
+  });
+}
+
+async function handleDroppedFiles(files) {
+  const groups = new Map();
+  const modpacks = [];
+  for (const file of files) {
+    const path = api.getPathForFile(file);
+    if (!path) continue;
+    const kind = droppedKindFor(file.name || path);
+    if (!kind) continue;
+    if (kind === 'modpack') modpacks.push(path);
+    else {
+      if (!groups.has(kind)) groups.set(kind, []);
+      groups.get(kind).push(path);
+    }
+  }
+  if (!groups.size && !modpacks.length) {
+    toast('只支持 .jar 模组、.zip 资源包/光影/数据包和 .mrpack 整合包', 'error');
+    return;
+  }
+  const vid = state.resourceVersionId || currentVersionId();
+  for (const [kind, paths] of groups) {
+    if (!vid) { toast('请先选择一个版本', 'error'); continue; }
+    if (kind === 'datapack' && !state.resourceWorld) { toast('导入数据包前请先选择存档', 'error'); continue; }
+    const result = await api.importContentPaths(kind, vid, kind === 'datapack' ? state.resourceWorld : '', paths);
+    if (!result.ok) { toast(result.error || '导入失败', 'error'); continue; }
+    toast('已拖入 ' + result.files.length + ' 个' + (kind === 'mod' ? '模组' : kind === 'shader' ? '光影' : kind === 'datapack' ? '数据包' : '资源包'), 'success');
+  }
+  if (modpacks.length) await importDroppedModpack(modpacks[0]);
+  if (state.page === 'resources') { await loadContent(); render(); }
+}
+
+async function importLocalContent() {
+  const kind = state.resourceKind;
+  if (!['mod', 'shader', 'resourcepack', 'datapack'].includes(kind)) {
+    toast('当前页面不支持导入本地文件', 'error');
+    return;
+  }
+  const vid = state.resourceVersionId || currentVersionId();
+  if (!vid) { toast('请先选择一个版本', 'error'); return; }
+  if (kind === 'datapack' && !state.resourceWorld) {
+    toast('请先选择目标存档', 'error');
+    return;
+  }
+  try {
+    const result = await api.importContent(kind, vid, kind === 'datapack' ? state.resourceWorld : '');
+    if (!result.ok) throw new Error(result.error || '导入失败');
+    if (result.canceled) return;
+    if (result.skipped && result.skipped.length) {
+      toast('已导入 ' + result.files.length + ' 个，跳过 ' + result.skipped.length + ' 个格式不支持的文件', 'info');
+    } else {
+      toast('已导入 ' + result.files.length + ' 个文件', 'success');
+    }
+    await loadContent();
+    render();
+  } catch (e) {
+    toast(e.message || '导入失败', 'error');
   }
 }
 
@@ -2069,6 +2168,56 @@ const SKIN_LIBRARY = [
   { file: 'skinmc/jarvin', name: 'Jarvin', tag: 'SkinMC 社区', url: 'https://skinmc.net/skins/creations/8cc2e2a5-596b-47bb-a7dd-70f7ca64895a' }
 ];
 
+async function loadMods(force = false) {
+  const vid = state.modsVersionId || currentVersionId();
+  if (!vid) { state.modsData = { dir: '', files: [] }; state.modsError = '请先选择一个版本'; render(); return; }
+  if (state.modsLoading && !force) return;
+  state.modsVersionId = vid;
+  state.modsLoading = true;
+  state.modsError = '';
+  render();
+  try {
+    const res = await api.listContent('mod', vid);
+    if (!res.ok) throw new Error(res.error || '读取模组失败');
+    state.modsData = { dir: res.data && res.data.dir || '', files: (res.data && res.data.files) || [] };
+  } catch (e) {
+    state.modsData = null;
+    state.modsError = e.message || '读取模组失败';
+  } finally {
+    state.modsLoading = false;
+    if (state.page === 'mods') render();
+  }
+}
+
+function pageMods() {
+  const vid = state.modsVersionId || currentVersionId();
+  const data = state.modsData;
+  const files = ((data && data.files) || []).filter((f) => {
+    const q = state.modsQuery.trim().toLowerCase();
+    return !q || String(f.name || '').toLowerCase().includes(q) || String(f.filename || '').toLowerCase().includes(q);
+  });
+  const enabled = files.filter((f) => f.enabled).length;
+  const totalSize = files.reduce((sum, f) => sum + (f.size || 0), 0);
+  const rows = files.length ? '<table class="data-table mod-table"><thead><tr><th>模组</th><th>大小</th><th>状态</th><th class="align-right">操作</th></tr></thead><tbody>' +
+    files.map((f) => '<tr><td><div class="mod-name"><b>' + esc(f.name) + '</b><small>' + esc(f.filename) + '</small></div></td>' +
+      '<td>' + esc(bytes(f.size || 0)) + '</td><td>' + (f.enabled ? tag('已启用', 'green') : tag('已禁用', 'gray')) + '</td>' +
+      '<td><div class="table-actions"><button class="btn btn-ghost btn-sm" data-action="mods-toggle" data-path="' + esc(f.path) + '" data-enabled="' + (f.enabled ? '0' : '1') + '">' + (f.enabled ? '禁用' : '启用') + '</button>' +
+      '<button class="btn btn-ghost btn-sm danger-text" data-action="mods-remove" data-path="' + esc(f.path) + '" data-name="' + esc(f.name) + '">删除</button></div></td></tr>').join('') + '</tbody></table>'
+    : quietEmpty('没有找到模组', state.modsQuery ? '换个关键词试试。' : '可以拖入 .jar 文件，或点“导入本地”。');
+  return '<div class="mods-page"><div class="section-toolbar"><div><div class="section-heading"><h2>模组管理</h2><span class="section-meta">' + files.length + ' 个</span></div>' +
+    '<p class="section-meta">管理当前实例的 mods 目录；禁用只会把文件改为 .disabled。</p></div><div class="spacer"></div>' +
+    '<button class="btn btn-ghost btn-sm" data-action="mods-enable-all"' + (state.modsLoading ? ' disabled' : '') + '>一键启用</button>' +
+    '<button class="btn btn-ghost btn-sm" data-action="mods-disable-all"' + (state.modsLoading ? ' disabled' : '') + '>一键禁用</button>' +
+    '<button class="btn btn-primary btn-sm" data-action="mods-import">导入本地</button>' +
+    '<button class="btn btn-ghost btn-sm" data-action="mods-open-dir">打开目录</button>' +
+    '<button class="btn btn-ghost btn-sm" data-action="mods-refresh"' + (state.modsLoading ? ' disabled' : '') + '>刷新</button></div>' +
+    '<div class="resource-target" style="margin:12px 0"><label for="modsVersion">实例</label><select id="modsVersion" class="select" data-change="mods-version">' + activeVersionOptions(vid) + '</select>' +
+    '<div class="search-box" style="max-width:320px;flex:1">' + icon('search') + '<input id="modsSearch" aria-label="搜索模组" placeholder="搜索模组" value="' + esc(state.modsQuery) + '"></div></div>' +
+    '<div class="mods-stats"><div><b>' + files.length + '</b><span>当前显示</span></div><div><b>' + enabled + '</b><span>已启用</span></div><div><b>' + (files.length - enabled) + '</b><span>已禁用</span></div><div><b>' + bytes(totalSize) + '</b><span>总大小</span></div></div>' +
+    (state.modsError ? '<p class="inline-error" role="alert">' + esc(state.modsError) + '</p>' : '') +
+    (state.modsLoading && !data ? '<p class="inline-note">正在读取 mods 目录…</p>' : rows) + '</div>';
+}
+
 function pageSkins() {
   const account = currentAccount();
   const data = state.skinData && state.skinData.accountId === (account ? account.id : '') ? state.skinData : null;
@@ -2922,6 +3071,49 @@ async function handleAction(action, el) {
     case 'toggle-content': await toggleContent(dataset.kind, dataset.path, dataset.enabled === '1'); break;
     case 'remove-content': await removeContent(dataset.kind, dataset.path, dataset.name); break;
     case 'refresh-content': await loadContent(); render(); break;
+    case 'import-local-content': await importLocalContent(); break;
+    case 'mods-refresh': await loadMods(true); break;
+    case 'mods-open-dir':
+      if (state.modsData && state.modsData.dir) await api.openPath(state.modsData.dir);
+      break;
+    case 'mods-import': {
+      const vid = state.modsVersionId || currentVersionId();
+      if (!vid) { toast('请先选择一个版本', 'error'); break; }
+      const result = await api.importContent('mod', vid, '');
+      if (!result.ok) { toast(result.error || '导入失败', 'error'); break; }
+      if (!result.canceled) {
+        toast('已导入 ' + result.files.length + ' 个模组', 'success');
+        await loadMods(true);
+      }
+      break;
+    }
+    case 'mods-enable-all':
+    case 'mods-disable-all': {
+      const enableAll = dataset.action === 'mods-enable-all';
+      if (!confirm((enableAll ? '启用' : '禁用') + '当前实例的全部模组？')) break;
+      const vid = state.modsVersionId || currentVersionId();
+      if (!vid) { toast('请先选择一个版本', 'error'); break; }
+      const res = await api.setAllContent('mod', vid, enableAll);
+      if (!res.ok) toast(res.error || '操作失败', 'error');
+      else {
+        toast((enableAll ? '已启用 ' : '已禁用 ') + res.changed + ' 个模组', 'success');
+        await loadMods(true);
+      }
+      break;
+    }
+    case 'mods-toggle': {
+      const res = await api.toggleContent('mod', dataset.path, dataset.enabled === '1');
+      if (!res.ok) toast(res.error || '操作失败', 'error');
+      else await loadMods(true);
+      break;
+    }
+    case 'mods-remove': {
+      if (!confirm('删除模组“' + dataset.name + '”？')) break;
+      const res = await api.removeContent('mod', dataset.path);
+      if (!res.ok) toast(res.error || '删除失败', 'error');
+      else await loadMods(true);
+      break;
+    }
     case 'check-content-updates': await checkContentUpdates(); break;
     case 'update-content': await runContentUpdate(dataset); break;
     case 'account-mode': accountMode = dataset.value || 'microsoft'; state.accountAdding = true; accountError = ''; render(); break;
@@ -3141,6 +3333,7 @@ function setPage(page) {
       loadManifest(false).catch(() => {});
     }
   }
+  if (page === 'mods') { state.modsVersionId = currentVersionId(); loadMods(true).catch(() => {}); }
   if (page === 'servers') loadServers();
   if (page === 'skins') loadSkinPage();
   if (page === 'logs') loadLatestLog().then(render).catch(() => {});
@@ -4858,6 +5051,10 @@ function bind() {
         if (state.resourceKind === 'recommend') await loadRecommendations(true);
         else await loadContent();
         render();
+      } else if (key === 'mods-version') {
+        state.modsVersionId = el.value;
+        state.modsData = null;
+        await loadMods(true);
       } else if (key === 'resource-world') {
         state.resourceWorld = el.value;
         render();
@@ -4911,6 +5108,12 @@ function bind() {
     }
     if (e.target.id === 'versionSearch') {
       state.versionQuery = e.target.value;
+    }
+    if (e.target.id === 'modsSearch') {
+      state.modsQuery = e.target.value;
+      render();
+      const input = $('modsSearch');
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
     }
     if (e.target.id === 'pickerSearch') {
       state.pickerQuery = e.target.value;
@@ -5149,5 +5352,34 @@ async function patchSetting(key, value) {
     state.announcements = result.items || [];
     if (unseenPopupAnnouncements().length) scheduleAnnouncementPopup();
     render();
+  });
+
+  const dropOverlay = document.createElement('div');
+  dropOverlay.id = 'emclDropOverlay';
+  dropOverlay.innerHTML = '<div class="emcl-drop-card"><b>松开以导入</b><span>模组：.jar · 资源包 / 光影 / 数据包：.zip · 整合包：.mrpack</span></div>';
+  document.body.appendChild(dropOverlay);
+  let dragDepth = 0;
+  document.addEventListener('dragenter', (event) => {
+    if (!event.dataTransfer || !Array.from(event.dataTransfer.types || []).includes('Files')) return;
+    event.preventDefault();
+    dragDepth += 1;
+    dropOverlay.classList.add('show');
+  });
+  document.addEventListener('dragover', (event) => {
+    if (!event.dataTransfer || !Array.from(event.dataTransfer.types || []).includes('Files')) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+  });
+  document.addEventListener('dragleave', (event) => {
+    if (!event.dataTransfer || !Array.from(event.dataTransfer.types || []).includes('Files')) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) dropOverlay.classList.remove('show');
+  });
+  document.addEventListener('drop', async (event) => {
+    if (!event.dataTransfer || !event.dataTransfer.files || !event.dataTransfer.files.length) return;
+    event.preventDefault();
+    dragDepth = 0;
+    dropOverlay.classList.remove('show');
+    await handleDroppedFiles(Array.from(event.dataTransfer.files));
   });
 })();

@@ -892,6 +892,44 @@ html[data-theme="dark"] .nbt-value-input:focus { background: #102536; }
 .content-update-main span { display: block; color: var(--blue); font-size: 10px; margin-top: 2px; }
 .content-update-row .btn { flex: 0 0 auto; }
 
+/* Mod management */
+.mods-page .section-heading { display: flex; align-items: baseline; gap: 10px; }
+.mods-page .section-heading h2 { margin: 0; }
+.mods-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.mods-stats > div { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.mods-stats b { display: block; font-size: 20px; line-height: 1.2; }
+.mods-stats span { display: block; margin-top: 3px; color: var(--muted); font-size: 10.5px; }
+.mod-table td { vertical-align: middle; }
+.mod-name b { display: block; font-size: 12px; overflow-wrap: anywhere; }
+.mod-name small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
+.table-actions { display: flex; justify-content: flex-end; gap: 5px; flex-wrap: wrap; }
+.danger-text { color: var(--red, #c23b3b) !important; }
+
+/* Drag and drop import */
+#emclDropOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 25, 42, .62);
+  backdrop-filter: blur(4px);
+}
+#emclDropOverlay.show { display: flex; }
+.emcl-drop-card {
+  min-width: 360px;
+  padding: 28px 34px;
+  border: 2px dashed rgba(125, 195, 255, .9);
+  border-radius: 18px;
+  background: #10283d;
+  color: #eaf5ff;
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+}
+.emcl-drop-card b { display: block; font-size: 20px; margin-bottom: 8px; }
+.emcl-drop-card span { display: block; color: #a9c2d8; font-size: 12px; line-height: 1.8; }
+
 /* dark notice final */
 html[data-theme="dark"] .notice-modal, html[data-theme="dark"] .modal.notice-modal { background: var(--card, #101b27) !important; color: var(--text, #e8f1fb) !important; border-color: var(--line, #26384a) !important; }
 html[data-theme="dark"] .notice-modal .modal-desc, html[data-theme="dark"] .notice-modal .card-subtitle { color: var(--text-2, #aab9c9) !important; }

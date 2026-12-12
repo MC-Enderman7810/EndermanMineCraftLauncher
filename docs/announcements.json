@@ -1,6 +1,36 @@
 {
   "announcements": [
     {
+      "id": "2026-12-12-emcl-1.26.26.54-bulk-mod-manager",
+      "title": "EMCL 1.26.26.54 已发布：一键启用/禁用与模组搜索",
+      "body": "模组管理页面新增一键启用、一键禁用和搜索。支持把 .jar 模组、.zip 资源包/光影/数据包和 .mrpack 整合包直接拖进启动器。\n\n同时修复 Forge 版本列表接口字段变化导致的“没有找到可用加载器版本”。",
+      "date": "2026-12-12",
+      "tag": "更新",
+      "kind": "update",
+      "pinned": true,
+      "url": "https://www.emcl.life/download.html"
+    },
+    {
+      "id": "2026-12-12-emcl-1.26.26.53-mod-manager",
+      "title": "EMCL 1.26.26.53 已发布：模组管理页面",
+      "body": "新增 PCL2 风格的模组管理页面：搜索、启用、禁用、删除、导入本地、打开 mods 目录。\n\n支持把 .jar 模组、.zip 资源包/光影/数据包和 .mrpack 整合包直接拖进启动器导入。\n\n同时修复 Forge 版本列表接口字段变化导致的“没有找到可用加载器版本”。",
+      "date": "2026-12-12",
+      "tag": "更新",
+      "kind": "update",
+      "pinned": true,
+      "url": "https://www.emcl.life/download.html"
+    },
+    {
+      "id": "2026-12-12-emcl-1.26.26.52-drag-drop",
+      "title": "EMCL 1.26.26.52 已发布：拖拽导入与加载器修复",
+      "body": "模组、光影、资源包、数据包页面现在可以直接把 .jar / .zip 文件拖进启动器导入，也可以点“导入本地”一次选择多个文件。\n\n修复 Forge 版本接口字段变化导致的“没有找到可用加载器版本”，NeoForge 增加 BMCLAPI 备用源。",
+      "date": "2026-12-12",
+      "tag": "更新",
+      "kind": "update",
+      "pinned": true,
+      "url": "https://www.emcl.life/download.html"
+    },
+    {
       "id": "2026-12-12-emcl-1.26.26.50-launch-fix",
       "title": "EMCL 1.26.26.50 已发布：修复启动卡在模组依赖检查",
       "body": "启动游戏时，模组依赖检查最多等待 6 秒；超时后自动跳过并继续启动，不再卡在 18%。\n\n已实测 Fabric 1.21.11 约 6 秒进入游戏进程。离线皮肤、开发者诊断和网络重试继续保留。",

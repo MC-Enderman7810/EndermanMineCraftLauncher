@@ -1,6 +1,6 @@
 'use strict';
 
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 function on(channel, callback) {
   const listener = (event, payload) => callback(payload);
@@ -73,6 +73,13 @@ contextBridge.exposeInMainWorld('emcl', {
   listContent: (kind, versionId) => ipcRenderer.invoke('content:list', kind, versionId),
   checkContentUpdates: (versionId) => ipcRenderer.invoke('content:checkUpdates', versionId),
   updateContent: (payload) => ipcRenderer.invoke('content:update', payload),
+  importContent: (kind, versionId, world) => ipcRenderer.invoke('content:import', kind, versionId, world),
+  importContentPaths: (kind, versionId, world, paths) => ipcRenderer.invoke('content:importPaths', kind, versionId, world, paths),
+  setAllContent: (kind, versionId, enabled) => ipcRenderer.invoke('content:setAll', kind, versionId, enabled),
+  getPathForFile: (file) => {
+    try { return webUtils && webUtils.getPathForFile ? webUtils.getPathForFile(file) : (file && file.path) || ''; }
+    catch { return (file && file.path) || ''; }
+  },
   listWorlds: (versionId) => ipcRenderer.invoke('content:worlds', versionId),
   toggleContent: (kind, filePath, enabled) => ipcRenderer.invoke('content:toggle', kind, filePath, enabled),
   removeContent: (kind, filePath) => ipcRenderer.invoke('content:remove', kind, filePath),

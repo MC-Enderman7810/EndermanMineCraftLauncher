@@ -1,6 +1,6 @@
 'use strict';
 
-const { fetchJson } = require('./util');
+const { fetchJson, fetchText } = require('./util');
 
 async function fabric(mc) {
   const list = await fetchJson('https://meta.fabricmc.net/v2/versions/loader/' + encodeURIComponent(mc));
@@ -20,7 +20,8 @@ async function quilt(mc) {
 
 async function forge(mc) {
   const data = await fetchJson('https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json');
-  const promos = data.promotions || {};
+  // Forge 的接口字段从 promotions 改成了 promos，兼容两种命名。
+  const promos = data.promos || data.promotions || {};
   const out = [];
   if (promos[mc + '-recommended']) out.push({ version: promos[mc + '-recommended'], stable: true });
   if (promos[mc + '-latest'] && !out.some((x) => x.version === promos[mc + '-latest'])) {
@@ -31,12 +32,29 @@ async function forge(mc) {
 
 async function neoforge(mc) {
   const parts = String(mc).split('.');
-  const prefix = parts.length >= 2 ? parts[1] + '.' + parts[2] : '';
-  const res = await fetch('https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml', {
-    headers: { 'User-Agent': 'EMCL/1.26.25.14' }
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const xml = await res.text();
+  // NeoForge 在 1.20.1–1.21.10 使用独立主版本号；1.21.11 起改为 21.11.x。
+  const legacyPrefix = {
+    '1.20.1': '47.', '1.20.2': '48.', '1.20.3': '49.', '1.20.4': '49.',
+    '1.20.5': '50.', '1.20.6': '50.', '1.21': '51.', '1.21.1': '52.',
+    '1.21.3': '53.', '1.21.4': '54.', '1.21.5': '55.', '1.21.6': '56.',
+    '1.21.7': '57.', '1.21.8': '58.', '1.21.9': '59.', '1.21.10': '60.'
+  };
+  const prefix = legacyPrefix[String(mc)] || (parts.length >= 2 ? parts[1] + '.' + parts[2] : '');
+  const urls = [
+    'https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml',
+    'https://bmclapi2.bangbang93.com/maven/net/neoforged/neoforge/maven-metadata.xml'
+  ];
+  let xml = '';
+  let lastError = null;
+  for (const url of urls) {
+    try {
+      xml = await fetchText(url, { timeout: 12000, retries: 0 });
+      if (xml) break;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  if (!xml) throw lastError || new Error('无法获取 NeoForge 版本列表');
   const all = [...xml.matchAll(/<version>([^<]+)<\/version>/g)].map((m) => m[1])
     .filter((v) => !prefix || v.startsWith(prefix + '.'))
     .reverse();
