@@ -153,6 +153,7 @@
   }
 
   function showTranslationNotice(lang) {
+    if (lang === 'en-US') { var existing = document.querySelector('.site-i18n-notice'); if (existing) existing.remove(); return; }
     var id = 'emcl-i18n-notice';
     var note = document.getElementById(id);
     if (lang === 'zh-CN' || lang === 'zh-TW' || !NOTICE_TEXTS[lang]) {
@@ -181,10 +182,6 @@
 
   function applyLanguage(lang) {
     if (LANGS.indexOf(lang) < 0) lang = 'zh-CN';
-    if (lang === 'en-US' && /\/sianhgheln\/?(index\.html)?$/.test(location.pathname)) {
-      location.href = 'en.html';
-      return;
-    }
     currentLang = lang;
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;

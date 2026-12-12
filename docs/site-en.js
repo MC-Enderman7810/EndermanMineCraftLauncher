@@ -322,5 +322,8 @@ window.EMCL_EN_EXTRA = {
   "支持把 .jar 模组、.zip 资源包/光影/数据包和 .mrpack 整合包直接拖进启动器导入。": "Supports dragging .jar mods, .zip resource packs/shaders/data packs and .mrpack modpacks into the launcher.",
   "EMCL 1.26.26.52 已发布：拖拽导入与加载器修复": "EMCL 1.26.26.52 released: drag-and-drop import and loader fixes",
   "模组、光影、资源包、数据包页面现在可以直接把 .jar / .zip 文件拖进启动器导入，也可以点“导入本地”一次选择多个文件。": "Mod, shader, resource-pack and data-pack pages now accept .jar/.zip files by drag and drop, and “Import local” can select multiple files at once.",
-  "修复 Forge 版本接口字段变化导致的“没有找到可用加载器版本”，NeoForge 增加 BMCLAPI 备用源。": "Fixes “no loader versions found” from the Forge API change and adds a BMCLAPI fallback for NeoForge."
+  "修复 Forge 版本接口字段变化导致的“没有找到可用加载器版本”，NeoForge 增加 BMCLAPI 备用源。": "Fixes “no loader versions found” from the Forge API change and adds a BMCLAPI fallback for NeoForge.",
+  "版本 1.26.26.55": "Version 1.26.26.55",
+  "EMCL-SianhGheln-Setup-1.26.26.55.exe · 约 100 MB": "EMCL-SianhGheln-Setup-1.26.26.55.exe · about 100 MB",
+  "EMCL-SianhGheln-Setup-1.26.26.55.exe": "EMCL-SianhGheln-Setup-1.26.26.55.exe"
 };
