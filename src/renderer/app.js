@@ -729,7 +729,7 @@ function pageSzyHome() {
     ? '<div class="home-eyebrow">' + esc(holiday.dateLabel) + ' · ' + esc(holiday.name) + '</div><h2>' + esc(holiday.greeting) + '</h2><p class="home-holiday-note">' + esc(holiday.note) + '</p>'
     : '<div class="home-eyebrow">MINECRAFT / JAVA EDITION</div><h2>世界，等你出发。</h2>';
   return '<div class="home-screen' + (holiday ? ' holiday-home holiday-home-' + esc(holiday.id) : '') + '">' +
-    '<div class="home-scene' + (holiday ? ' holiday-scene holiday-scene-' + esc(holiday.id) : '') + '"' + ((customBg || presetBg) ? ' style="background-image:linear-gradient(180deg,rgba(8,24,40,.18),rgba(8,24,40,.58)),url(&quot;' + esc(customBg || presetBg) + '&quot;);background-size:cover;background-position:center"' : '') + '>' +
+    '<div class="home-scene' + (holiday ? ' holiday-scene holiday-scene-' + esc(holiday.id) : '') + '"' + ((customBg || presetBg) ? ' style="background-image:linear-gradient(180deg,rgba(8,24,40,.18),rgba(8,24,40,.58)),url(&quot;' + esc(customBg || presetBg) + '&quot;) !important;background-size:cover !important;background-position:center !important"' : '') + '>' +
       '<div class="home-utilities">' +
         '<button class="scene-notices" data-action="launcher-center" title="通知与帮助" aria-label="通知与帮助">' +
           uiIcon('bell') + (unread || hasUpdate ? '<span class="notice-indicator"></span>' : '') + '</button>' +
