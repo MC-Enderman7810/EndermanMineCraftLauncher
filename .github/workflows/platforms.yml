@@ -26,7 +26,7 @@ jobs:
       - name: Smoke test AppImage
         run: |
           set +e
-          timeout 20s xvfb-run -a ./dist/*.AppImage --no-sandbox --disable-gpu --appimage-extract-and-run > smoke.log 2>&1
+          timeout 20s xvfb-run -a env APPIMAGE_EXTRACT_AND_RUN=1 ./dist/*.AppImage --no-sandbox --disable-gpu > smoke.log 2>&1
           code=$?
           set -e
           cat smoke.log
