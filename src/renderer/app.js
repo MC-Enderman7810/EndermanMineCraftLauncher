@@ -684,6 +684,7 @@ const HOLIDAY_IMAGES = {
   midautumn: 'assets/holidays/midautumn.jpg',
   christmas: 'assets/holidays/christmas.jpg',
   national: 'assets/holidays/national.jpg',
+  memorial: 'assets/holidays/memorial.jpg',
   hkmo: 'assets/holidays/national.jpg',
   victory: 'assets/holidays/national.jpg'
 };
@@ -695,7 +696,8 @@ const HOLIDAY_PRESETS = [
   { id: 'lantern', label: '元宵 / 灯笼', image: 'assets/holidays/lantern.jpg' },
   { id: 'midautumn', label: '中秋', image: 'assets/holidays/midautumn.jpg' },
   { id: 'christmas', label: '圣诞', image: 'assets/holidays/christmas.jpg' },
-  { id: 'national', label: '国庆 / 回归 / 抗战', image: 'assets/holidays/national.jpg' }
+  { id: 'national', label: '国庆 / 回归 / 抗战', image: 'assets/holidays/national.jpg' },
+  { id: 'memorial', label: '国家公祭日', image: 'assets/holidays/memorial.jpg' }
 ];
 
 function holidayBackground(key) {
@@ -720,7 +722,7 @@ function pageSzyHome() {
   const preset = state.config.homeBackgroundPreset || 'auto';
   let presetBg = '';
   if (!customBg && preset !== 'default') {
-    const key = preset === 'auto' ? (holiday && !holiday.memorial ? holiday.id : '') : preset;
+    const key = preset === 'auto' ? (holiday ? holiday.id : '') : preset;
     presetBg = holidayBackground(key);
   }
   const holidayCaption = holiday
