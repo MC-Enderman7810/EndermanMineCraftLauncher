@@ -44,14 +44,19 @@
     'ru-RU': {
       '首页':'Главная','主页':'Главная','功能':'Возможности','说明':'Руководства','下载':'Загрузка','安卓版':'Android','鸿蒙版':'HarmonyOS','公告':'Новости','小游戏':'Мини-игры','反馈':'Обратная связь','历史版本':'История версий','商弦特供版':'Издание SianhGheln','商弦官网':'Официальный сайт SianhGheln','市歌':'Городская песня','标准版下载':'Скачать стандартную версию','版本':'Версия','安装版':'Установщик','独立数据目录':'Отдельный каталог данных'
     }
-  };  Object.assign(COMMON_LOCAL["ja-JP"], {"主页":"ホーム","查看详情":"詳細を見る","使用说明":"ガイド","功能总览":"機能一覧","公告、更新与反馈":"お知らせ・更新・フィードバック","下载 EMCL":"EMCL をダウンロード","查看功能清单":"機能一覧を見る","选择下载方式":"ダウンロード方法を選択","便携版":"ポータブル版","微软商店":"Microsoft Store","系统要求":"システム要件","更新内容":"更新内容","已知问题":"既知の問題","提交反馈":"フィードバックを送信","查看完整使用说明":"詳しいガイドを読む","常见问题":"よくある質問","返回":"戻る","复制":"コピー","已复制":"コピーしました","版本隔离":"バージョン分離","游戏目录":"ゲームディレクトリ","启动日志":"起動ログ","日志与设置":"ログと設定","账户与登录":"アカウントとログイン","游戏安装与启动":"ゲームのインストールと起動","资源下载":"リソースのダウンロード","整合包":"MODパック","本地服务器":"ローカルサーバー","皮肤与披风":"スキンとマント","功能说明":"機能ガイド","支持邮箱":"サポートメール","隐私政策":"プライバシーポリシー","服务条款":"利用規約","开发者模式":"開発者モード"});
+  };  Object.assign(COMMON_LOCAL["ja-JP"], {"从商店下载":"ストアから入手","自动更新":"自動更新","微软 / 离线 / 第三方登录":"Microsoft / オフライン / サードパーティ","OpenGL 自动检测 · 软件渲染兼容":"OpenGL 自動検出 · ソフトウェアレンダリング対応","版本 / Java / 内存":"バージョン / Java / メモリ","模组 / 光影 / 资源包":"MOD / シェーダー / リソースパック","启动 / 停止 / RCON":"起動 / 停止 / RCON","Java / 内存 / 目录":"Java / メモリ / フォルダー","公告与更新":"お知らせと更新","三通道 / 反馈":"3 チャンネル / フィードバック","功能索引":"機能一覧"});
+  Object.assign(COMMON_LOCAL["ja-JP"], {"主页":"ホーム","查看详情":"詳細を見る","使用说明":"ガイド","功能总览":"機能一覧","公告、更新与反馈":"お知らせ・更新・フィードバック","下载 EMCL":"EMCL をダウンロード","查看功能清单":"機能一覧を見る","选择下载方式":"ダウンロード方法を選択","便携版":"ポータブル版","微软商店":"Microsoft Store","系统要求":"システム要件","更新内容":"更新内容","已知问题":"既知の問題","提交反馈":"フィードバックを送信","查看完整使用说明":"詳しいガイドを読む","常见问题":"よくある質問","返回":"戻る","复制":"コピー","已复制":"コピーしました","版本隔离":"バージョン分離","游戏目录":"ゲームディレクトリ","启动日志":"起動ログ","日志与设置":"ログと設定","账户与登录":"アカウントとログイン","游戏安装与启动":"ゲームのインストールと起動","资源下载":"リソースのダウンロード","整合包":"MODパック","本地服务器":"ローカルサーバー","皮肤与披风":"スキンとマント","功能说明":"機能ガイド","支持邮箱":"サポートメール","隐私政策":"プライバシーポリシー","服务条款":"利用規約","开发者模式":"開発者モード"});
+  Object.assign(COMMON_LOCAL["ko-KR"], {"从商店下载":"스토어에서 받기","自动更新":"자동 업데이트","微软 / 离线 / 第三方登录":"Microsoft / 오프라인 / 타사","OpenGL 自动检测 · 软件渲染兼容":"OpenGL 자동 감지 · 소프트웨어 렌더링 지원","版本 / Java / 内存":"버전 / Java / 메모리","模组 / 光影 / 资源包":"모드 / 셰이더 / 리소스 팩","启动 / 停止 / RCON":"시작 / 중지 / RCON","Java / 内存 / 目录":"Java / 메모리 / 폴더","公告与更新":"공지 및 업데이트","三通道 / 反馈":"3개 채널 / 피드백","功能索引":"기능 색인"});
   Object.assign(COMMON_LOCAL["ko-KR"], {"主页":"홈","查看详情":"자세히 보기","使用说明":"가이드","功能总览":"기능 개요","公告、更新与反馈":"공지 · 업데이트 · 피드백","下载 EMCL":"EMCL 다운로드","查看功能清单":"기능 목록 보기","选择下载方式":"다운로드 방식 선택","便携版":"포터블 버전","微软商店":"Microsoft Store","系统要求":"시스템 요구 사항","更新内容":"업데이트 내용","已知问题":"알려진 문제","提交反馈":"피드백 보내기","查看完整使用说明":"전체 가이드 보기","常见问题":"자주 묻는 질문","返回":"뒤로","复制":"복사","已复制":"복사됨","版本隔离":"버전 격리","游戏目录":"게임 디렉터리","启动日志":"시작 로그","日志与设置":"로그 및 설정","账户与登录":"계정 및 로그인","游戏安装与启动":"게임 설치 및 시작","资源下载":"리소스 다운로드","整合包":"모드팩","本地服务器":"로컬 서버","皮肤与披风":"스킨 및 망토","功能说明":"기능 가이드","支持邮箱":"지원 이메일","隐私政策":"개인정보 처리방침","服务条款":"서비스 약관","开发者模式":"개발자 모드"});
+  Object.assign(COMMON_LOCAL["fr-FR"], {"从商店下载":"Obtenir sur Microsoft Store","自动更新":"Mises à jour automatiques","微软 / 离线 / 第三方登录":"Microsoft / Hors ligne / Tiers","OpenGL 自动检测 · 软件渲染兼容":"Détection OpenGL · Rendu logiciel","版本 / Java / 内存":"Version / Java / Mémoire","模组 / 光影 / 资源包":"Mods / Shaders / Packs","启动 / 停止 / RCON":"Démarrer / Arrêter / RCON","Java / 内存 / 目录":"Java / Mémoire / Dossiers","公告与更新":"Actualités et mises à jour","三通道 / 反馈":"3 canaux / Commentaires","功能索引":"Index des fonctions"});
   Object.assign(COMMON_LOCAL["fr-FR"], {"主页":"Accueil","查看详情":"Voir les détails","使用说明":"Guides","功能总览":"Aperçu des fonctionnalités","公告、更新与反馈":"Actualités, mises à jour et commentaires","下载 EMCL":"Télécharger EMCL","查看功能清单":"Voir la liste des fonctionnalités","选择下载方式":"Choisir le mode de téléchargement","便携版":"Version portable","微软商店":"Microsoft Store","系统要求":"Configuration requise","更新内容":"Notes de version","已知问题":"Problèmes connus","提交反馈":"Envoyer un commentaire","查看完整使用说明":"Lire le guide complet","常见问题":"FAQ","返回":"Retour","复制":"Copier","已复制":"Copié","版本隔离":"Isolation des versions","游戏目录":"Dossier de jeu","启动日志":"Journal de démarrage","日志与设置":"Journaux et paramètres","账户与登录":"Comptes et connexion","游戏安装与启动":"Installation et lancement","资源下载":"Téléchargement de ressources","整合包":"Modpacks","本地服务器":"Serveurs locaux","皮肤与披风":"Skins et capes","功能说明":"Guide des fonctionnalités","支持邮箱":"E-mail de support","隐私政策":"Politique de confidentialité","服务条款":"Conditions d’utilisation","开发者模式":"Mode développeur"});
+  Object.assign(COMMON_LOCAL["ru-RU"], {"从商店下载":"Получить в Microsoft Store","自动更新":"Автообновление","微软 / 离线 / 第三方登录":"Microsoft / Офлайн / Сторонние","OpenGL 自动检测 · 软件渲染兼容":"Автоопределение OpenGL · Программный рендеринг","版本 / Java / 内存":"Версия / Java / Память","模组 / 光影 / 资源包":"Моды / Шейдеры / Ресурсы","启动 / 停止 / RCON":"Запуск / Стоп / RCON","Java / 内存 / 目录":"Java / Память / Папки","公告与更新":"Новости и обновления","三通道 / 反馈":"3 канала / Отзывы","功能索引":"Индекс функций"});
   Object.assign(COMMON_LOCAL["ru-RU"], {"主页":"Главная","查看详情":"Подробнее","使用说明":"Руководства","功能总览":"Обзор возможностей","公告、更新与反馈":"Новости, обновления и отзывы","下载 EMCL":"Скачать EMCL","查看功能清单":"Список возможностей","选择下载方式":"Выбрать способ загрузки","便携版":"Портативная версия","微软商店":"Microsoft Store","系统要求":"Системные требования","更新内容":"Что нового","已知问题":"Известные проблемы","提交反馈":"Отправить отзыв","查看完整使用说明":"Читать полное руководство","常见问题":"Частые вопросы","返回":"Назад","复制":"Копировать","已复制":"Скопировано","版本隔离":"Изоляция версий","游戏目录":"Папка игры","启动日志":"Журнал запуска","日志与设置":"Журналы и настройки","账户与登录":"Аккаунты и вход","游戏安装与启动":"Установка и запуск игры","资源下载":"Загрузка ресурсов","整合包":"Модпаки","本地服务器":"Локальные серверы","皮肤与披风":"Скины и плащи","功能说明":"Руководство по функциям","支持邮箱":"Почта поддержки","隐私政策":"Политика конфиденциальности","服务条款":"Условия использования","开发者模式":"Режим разработчика"});
 
   var siteDicts = (typeof window !== 'undefined' && window.EMCL_SITE_DICTS) ? window.EMCL_SITE_DICTS : {};
   var extraEn = (typeof window !== 'undefined' && window.EMCL_EN_EXTRA) ? window.EMCL_EN_EXTRA : {};
   var autoDicts = (typeof window !== 'undefined' && window.EMCL_AUTO_DICTS) ? window.EMCL_AUTO_DICTS : {};
+  var pivotDicts = (typeof window !== 'undefined' && window.EMCL_PIVOT) ? window.EMCL_PIVOT : {};
   var dictionaries = {
     'en-US': Object.assign({}, common, autoDicts.en || {}, siteDicts['en-US'] || {}, extraEn),
     'ja-JP': Object.assign({}, siteDicts['ja-JP'] || {}, autoDicts.ja || {}, COMMON_LOCAL['ja-JP']),
@@ -230,7 +235,10 @@
         var normalized = key.replace(/\s+/g, ' ');
         var value = dict[key];
         if (value == null) value = dict[normalized];
-        if (value == null && en !== dict) value = en[key] || en[normalized];
+        if (value == null && en !== dict) {
+          var english = en[key] || en[normalized];
+          if (english) value = (pivotDicts[lang] && pivotDicts[lang][english]) || dict[english] || english;
+        }
         node.nodeValue = value ? brandFix(value) : raw;
       });
       attrNodes.forEach(function (item) {
@@ -242,7 +250,10 @@
         var normalized = key.replace(/\s+/g, ' ');
         var value = dict[key];
         if (value == null) value = dict[normalized];
-        if (value == null && en !== dict) value = en[key] || en[normalized];
+        if (value == null && en !== dict) {
+          var english = en[key] || en[normalized];
+          if (english) value = (pivotDicts[lang] && pivotDicts[lang][english]) || dict[english] || english;
+        }
         item.el.setAttribute(item.attr, value ? brandFix(value) : raw);
       });
     }
