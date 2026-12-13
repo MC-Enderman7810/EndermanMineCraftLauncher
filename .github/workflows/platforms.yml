@@ -52,8 +52,9 @@ jobs:
           npx electron-builder --mac dir --arm64 --publish never
           codesign --force --deep --sign - "dist/mac/EMCL.app"
           codesign --force --deep --sign - "dist/mac-arm64/EMCL.app"
-          ditto -c -k --sequesterRsrc --keepParent "dist/mac/EMCL.app" "dist/EMCL-1.26.2-6.16-mac.zip"
-          ditto -c -k --sequesterRsrc --keepParent "dist/mac-arm64/EMCL.app" "dist/EMCL-1.26.2-6.16-arm64-mac.zip"
+          VERSION=$(node -p "require('./package.json').version")
+          ditto -c -k --sequesterRsrc --keepParent "dist/mac/EMCL.app" "dist/EMCL-${VERSION}-mac.zip"
+          ditto -c -k --sequesterRsrc --keepParent "dist/mac-arm64/EMCL.app" "dist/EMCL-${VERSION}-arm64-mac.zip"
       - name: Publish release assets
         uses: softprops/action-gh-release@v2
         with:
