@@ -1,15 +1,15 @@
 {
-  "version": "1.26.26.60",
+  "version": "1.26.26.61",
   "releaseDate": "2026-12-13",
   "notes": [
-    "个性化设置新增节日主页图片选择",
-    "新增元旦、春节、元宵、中秋、圣诞、国庆等节日图片",
-    "节日图片按本机日期自动切换，也可固定选择",
-    "继续保留全部节日页面和公祭日样式"
+    "修复商弦版节日图片被主题背景覆盖",
+    "补充国家公祭日节日图片",
+    "macOS / Linux / 旧版 Windows 平台构建同步到当前功能",
+    "Android / HarmonyOS 节日功能同步中"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.60/EMCL-Setup-1.26.26.60.exe",
-  "sha256": "BCD90478A9CE25CB1F3F43743469110E3F065C9C03C00480B80259459CF1C251",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.60.asar",
-  "asarSha256": "F1AE24A371E170B40A40BE53BD2789BA0A83EB8A88E4431D4B4A71E5630E5676"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.61/EMCL-Setup-1.26.26.61.exe",
+  "sha256": "84DB6D61AABE0DBA6495B40EBF37746CEEE05CAE89108D7C73151F60C536E1D3",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.61.asar",
+  "asarSha256": "4726F7C5913E598516552FEA4E577117DE0DDA6297B6AD739A6D33A91ABC3C8E"
 }

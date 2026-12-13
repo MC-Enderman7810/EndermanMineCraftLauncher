@@ -1,16 +1,15 @@
 {
-  "version": "1.1.1",
-  "releaseDate": "2026-12-01",
+  "version": "1.1.2",
+  "releaseDate": "2026-12-13",
   "notes": [
-    "应用内更新改为仅通过 api.emcl.life 检查与下载",
-    "公告改为通过 api.emcl.life 获取",
-    "新增微软账户登录与第三方 Yggdrasil 登录",
-    "正式包名 com.emcl.launcher",
-    "Minecraft 1.20.1 可进入主菜单",
-    "EMCL 专属切角八边形按键",
-    "模组搜索、安装、列表与删除"
+    "首页新增按手机本地日期识别的节日横幅和节日标题",
+    "支持元旦、情人节、妇女节、除夕、春节、元宵、清明、劳动、母亲、儿童、父亲、端午、教师、中秋、国庆、重阳、万圣、感恩、公祭日、圣诞、跨年、南北小年、愚人节、中考、高考、港澳回归日、抗战胜利纪念日",
+    "农历节日使用 Android ChineseCalendar 识别",
+    "国家公祭日使用黑白图片和素色横幅",
+    "设置新增节日主页图片选择，支持自动/默认/指定节日并保存在本机",
+    "保留现有版本下载、模组搜索安装和设置功能"
   ],
   "url": "https://www.emcl.life/android.html",
-  "downloadUrl": "https://www.emcl.life/downloads/android/EMCL-Android-1.1.1.apk",
-  "sha256": "10A3BF4217BAF37EB37F58E92E4DB992DDEA0845317E4ACAF4C0EB121BD144D0"
+  "downloadUrl": "https://www.emcl.life/downloads/android/EMCL-Android-1.1.2.apk",
+  "sha256": "624E01DB8D36A9B2EFED4544E2B65AC4E36C5D0D143AA0985A08174A0C81E83E"
 }

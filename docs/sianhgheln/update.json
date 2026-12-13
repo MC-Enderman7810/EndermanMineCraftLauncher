@@ -1,5 +1,5 @@
 {
-  "version": "1.26.26.60",
+  "version": "1.26.26.61",
   "releaseDate": "2026-12-13",
   "notes": [
     "新增节日主页图片和个性化选择",
@@ -7,8 +7,8 @@
     "继续保留独立数据目录和 SianhGheln 品牌"
   ],
   "url": "https://www.emcl.life/sianhgheln/",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/sianh-v1.26.26.60/EMCL-SianhGheln-Setup-1.26.26.60.exe",
-  "sha256": "FC99F2D34EA9DC646E17313E54341D415E8CC095DA1A8251C59967F7248DEA74",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-sianh-1.26.26.60.asar",
-  "asarSha256": "D78D0128844C1DD7DE2F99EFAAEBAE23CCA22705EBBFE64ABE069E6B2DD069E4"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/sianh-v1.26.26.61/EMCL-SianhGheln-Setup-1.26.26.61.exe",
+  "sha256": "AF5CD4F3B487AE54FC43AE28662CD577AC5D10A57930BB024058F761C9A62256",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-sianh-1.26.26.61.asar",
+  "asarSha256": "2665FA1D2B59D30A35014F23AA34B4D54044D49D86D5CCCB4F7E2E92285CAFD3"
 }
