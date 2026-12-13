@@ -7,7 +7,8 @@ const { spawn } = require('child_process');
 const {
   ensureDir, exists, fetchJson, downloadFile, readJson, writeJson, removeTree, safeName
 } = require('./util');
-const { installLibrariesForVersion, scanInstalled } = require('./minecraft');
+const { installLibrariesForVersion, scanInstalled, instanceDir } = require('./minecraft');
+const modrinth = require('./modrinth');
 const { resolveJava, ensureJava, javaMajorForMc } = require('./java');
 
 const FABRIC_META = 'https://meta.fabricmc.net/v2';
@@ -46,8 +47,31 @@ async function installFabric(store, mcVersion, gameDir, progress, loaderVersion 
   await installLibrariesForVersion(id, gameDir, source, (done, total, msg) => {
     progress(25 + (total ? done / total * 70 : 0), msg || '依赖库');
   });
+  let fabricApi = '';
+  try {
+    const apiProject = await modrinth.getProject('fabric-api');
+    const apiTarget = instanceDir(config, id);
+    const existing = await fsp.readdir(path.join(apiTarget, 'mods')).catch(() => []);
+    if (!existing.some((name) => /^fabric-api.*\.jar$/i.test(name))) {
+      progress(94, '下载 Fabric API');
+      const installed = await modrinth.install('mod', apiProject, {
+        gameVersion: mcVersion,
+        loader: 'fabric',
+        instanceDir: apiTarget,
+        strict: true,
+        onProgress: (received, total) => progress(94 + Math.round((total ? received / total : 0) * 5), '下载 Fabric API')
+      });
+      fabricApi = installed && installed.filename ? installed.filename : 'fabric-api';
+      progress(99, 'Fabric API 已安装');
+    }
+  } catch (error) {
+    fabricApi = 'skip:' + (error.message || '下载失败');
+  }
   progress(100, 'Fabric 安装完成');
-  return { versionId: id, loader: 'Fabric', loaderVersion: version, message: 'Fabric ' + version + ' 已安装' };
+  const apiNote = fabricApi && !fabricApi.startsWith('skip:')
+    ? '，Fabric API 已下载'
+    : (fabricApi.startsWith('skip:') ? '，Fabric API 未下载：' + fabricApi.slice(5) : '');
+  return { versionId: id, loader: 'Fabric', loaderVersion: version, message: 'Fabric ' + version + ' 已安装' + apiNote };
 }
 
 async function installQuilt(store, mcVersion, gameDir, progress, loaderVersion = '') {
