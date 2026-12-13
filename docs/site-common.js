@@ -208,6 +208,15 @@
       .replace(/Shige/gi, 'city song');
   }
 
+
+  function versionFix(value) {
+    if (!value || currentLang === 'zh-CN') return value;
+    var words = { 'en-US': 'Stable', 'ja-JP': '安定版', 'ko-KR': '안정판', 'fr-FR': 'Stable', 'ru-RU': 'Стабильная' };
+    var word = words[currentLang];
+    if (!word) return value;
+    return String(value).replace(/正式版/g, word);
+  }
+
   function applyLanguage(lang) {
     if (LANGS.indexOf(lang) < 0) lang = 'zh-CN';
     currentLang = lang;
@@ -244,7 +253,7 @@
           var english = en[key] || en[normalized];
           if (english) value = (pivotDicts[lang] && pivotDicts[lang][english]) || dict[english] || english;
         }
-        node.nodeValue = value ? brandFix(value) : raw;
+        node.nodeValue = value ? brandFix(versionFix(value)) : versionFix(raw);
       });
       attrNodes.forEach(function (item) {
         var rawMap = attrOriginals.get(item.el);
@@ -259,7 +268,7 @@
           var english = en[key] || en[normalized];
           if (english) value = (pivotDicts[lang] && pivotDicts[lang][english]) || dict[english] || english;
         }
-        item.el.setAttribute(item.attr, value ? brandFix(value) : raw);
+        item.el.setAttribute(item.attr, value ? brandFix(versionFix(value)) : versionFix(raw));
       });
     }
     document.querySelectorAll('select option').forEach(function (option) {
@@ -342,7 +351,7 @@
     var value = dict[key];
     if (value == null) value = dict[normalized];
     if (value == null && dict !== en) value = en[key] || en[normalized];
-    return value ? brandFix(value) : raw;
+    return value ? brandFix(versionFix(value)) : versionFix(raw);
   }
 
   function translateNewNode(node) {
