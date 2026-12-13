@@ -350,6 +350,15 @@
   html.memorial-day .brand-icon, html.memorial-day .store-badge, html.memorial-day .platform-icon { filter:grayscale(1); }
   html.memorial-day .btn, html.memorial-day .kicker, html.memorial-day .special { box-shadow:none; }
   html.memorial-day .special { background:#222 !important; }
+
+  .memorial-message { display:none; margin:18px 0 8px; border:1px solid #333; background:#111; color:#eee; }
+  .memorial-message-inner { width:min(1180px, calc(100% - 48px)); margin:0 auto; padding:22px 0; display:grid; grid-template-columns:150px minmax(0,1fr); gap:22px; align-items:center; }
+  .memorial-message .memorial-year { font-size:24px; font-weight:800; letter-spacing:1px; color:#fff; border-right:1px solid #444; padding-right:20px; }
+  .memorial-message h2 { margin:0 0 6px; font-size:19px; letter-spacing:.5px; color:#fff; }
+  .memorial-message p { margin:0; color:#c9c9c9; line-height:1.9; font-size:13px; }
+  .memorial-message .memorial-en { margin-top:6px; color:#9d9d9d; font-size:11px; }
+  html.memorial-day .memorial-message { display:block; }
+  @media (max-width:640px) { .memorial-message-inner { grid-template-columns:1fr; gap:8px; } .memorial-message .memorial-year { border-right:0; border-bottom:1px solid #444; padding:0 0 8px; font-size:20px; } }
   </style>
   <link rel="stylesheet" href="./site-common.css?v=7">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
@@ -357,7 +366,7 @@
 <link rel="apple-touch-icon" href="./assets/emcl-icon.png">
 </head>
 <body>
-<div class="memorial-banner" id="memorialBanner" hidden><div class="memorial-inner"><span class="memorial-date">12·13</span><strong>国家公祭日</strong><span class="memorial-note">铭记历史 · 缅怀遇难同胞 · 珍爱和平</span></div></div>
+<div class="memorial-banner" id="memorialBanner" hidden><div class="memorial-inner"><span class="memorial-date">12·13</span><strong>南京大屠杀死难者国家公祭日</strong><span class="memorial-note">铭记历史 · 缅怀遇难同胞 · 珍爱和平</span></div></div>
 <div class="wrap">
   <header>
     <a class="brand" href="./index.html">
@@ -423,6 +432,17 @@
         <a class="index-row" href="#f7"><i>07</i><b>日志与设置</b><span>Java / 内存 / 目录</span></a>
         <a class="index-row" href="#f8"><i>08</i><b>公告与更新</b><span>三通道 / 反馈</span></a>
       </aside>
+    </section>
+
+    <section class="memorial-message" id="memorialMessage" hidden aria-label="南京大屠杀死难者国家公祭日">
+      <div class="memorial-message-inner">
+        <div class="memorial-year">1937.12.13</div>
+        <div class="memorial-copy">
+          <h2>南京大屠杀死难者国家公祭日</h2>
+          <p>1937年12月13日，南京沦陷，三十万同胞惨遭杀戮。昭昭前事，惕惕后人。铭记历史，缅怀遇难同胞，珍爱和平。</p>
+          <p class="memorial-en">National Memorial Day for the Victims of the Nanjing Massacre · Remember history, mourn the victims, cherish peace.</p>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="features">
@@ -625,6 +645,8 @@
     document.documentElement.classList.add('memorial-day');
     var banner=document.getElementById('memorialBanner');
     if(banner) banner.hidden=false;
+    var message=document.getElementById('memorialMessage');
+    if(message) message.hidden=false;
   }
 })();
 </script>
