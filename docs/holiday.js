@@ -43,6 +43,14 @@
       { id: 'thanksgiving', name: '感恩节', greeting: '感恩节快乐', icon: '恩', note: '谢谢一路同行的你。', custom: function () { return nthWeekday(d, 10, 4, 4); } },
       { id: 'memorial', name: '南京大屠杀死难者国家公祭日', greeting: '铭记历史 · 珍爱和平', icon: '念', note: '缅怀遇难同胞，珍爱和平。', fixed: [12, 13], memorial: true },
       { id: 'christmas', name: '圣诞节', greeting: '圣诞快乐', icon: '诞', note: '愿平安与温暖常在。', fixed: [12, 25] },
+      { id: 'springeve', name: '除夕', greeting: '除夕快乐', icon: '夕', note: '辞旧迎新，阖家团圆。', custom: function () { var n = new Date(d.getTime() + 86400000); var x = lunar(n); return !!x && x.month === 1 && x.day === 1; } },
+      { id: 'xiaonian-n', name: '小年（北方）', greeting: '小年快乐', icon: '年', note: '小年到，年味浓。', lunar: [12, 23] },
+      { id: 'xiaonian-s', name: '小年（南方）', greeting: '小年快乐', icon: '年', note: '小年到，年味浓。', lunar: [12, 24] },
+      { id: 'aprilfools', name: '愚人节', greeting: '愚人节快乐', icon: '趣', note: '轻松一下，别当真。', fixed: [4, 1] },
+      { id: 'zhongkao', name: '中考', greeting: '中考加油', icon: '中', note: '沉着应考，落笔生花。', days: [[6, 15], [6, 16], [6, 17]] },
+      { id: 'gaokao', name: '高考', greeting: '高考加油', icon: '高', note: '愿你合上笔盖时，有战士收刀入鞘的骄傲。', days: [[6, 7], [6, 8]] },
+      { id: 'hkmo', name: '港澳回归日', greeting: '庆祝回归', icon: '归', note: '香港 1997 年 7 月 1 日回归，澳门 1999 年 12 月 20 日回归。', days: [[7, 1], [12, 20]] },
+      { id: 'victory', name: '中国人民抗日战争胜利纪念日', greeting: '铭记历史 · 珍爱和平', icon: '和', note: '1945 年 9 月 3 日，中国人民抗日战争胜利。', fixed: [9, 3] },
       { id: 'newyearseve', name: '跨年夜', greeting: '新年快乐', icon: '跨', note: '和这一年好好告别。', fixed: [12, 31] }
     ];
     for (var i = 0; i < list.length; i++) {
@@ -85,6 +93,15 @@
         card.innerHTML = '<div class="holiday-feature-copy"><span class="holiday-feature-kicker">HAPPY NEW YEAR · ' + h.dateLabel.slice(0, 4) + '</span><h2>新年快乐</h2><p>愿新的一年，所有期待都有回应，所有出发都有回程。</p></div>' +
           '<div class="holiday-feature-date"><b>01</b><span>01</span><small>元旦 · 新年第一天</small></div>';
         hero.insertAdjacentElement('afterend', card);
+      }
+    } else if (h.id !== 'memorial') {
+      var hero2 = document.querySelector('.hero');
+      if (hero2 && !document.querySelector('.holiday-feature')) {
+        var card2 = document.createElement('section');
+        card2.className = 'holiday-feature holiday-feature-' + h.id;
+        card2.innerHTML = '<div class="holiday-feature-copy"><span class="holiday-feature-kicker">' + h.dateLabel + ' · ' + h.name + '</span><h2>' + h.greeting + '</h2><p>' + h.note + '</p></div>' +
+          '<div class="holiday-feature-date"><b>' + h.icon + '</b><small>EMCL 节日问候</small></div>';
+        hero2.insertAdjacentElement('afterend', card2);
       }
     }
   }

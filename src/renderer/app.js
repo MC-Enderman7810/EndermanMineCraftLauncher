@@ -773,9 +773,18 @@ function pageHoliday() {
       '<button class="btn btn-ghost" data-action="goto" data-page="mods">管理模组</button>' +
       '<button class="btn btn-ghost" data-action="goto" data-page="resources">下载资源</button></div></section>';
   }
+  const extra = {
+    zhongkao: '<p>各地中考时间不同，请以当地教育考试院公布为准。</p>',
+    gaokao: '<p>高考日期以当地教育考试院公布为准。</p>',
+    hkmo: '<p>1997 年 7 月 1 日香港回归祖国；1999 年 12 月 20 日澳门回归祖国。</p>',
+    victory: '<p>1945 年 9 月 3 日，中国人民抗日战争胜利。</p>',
+    springeve: '<p>除夕按农历计算，是辞旧迎新、阖家团圆的日子。</p>',
+    'xiaonian-n': '<p>北方小年通常在农历腊月二十三。</p>',
+    'xiaonian-s': '<p>南方小年通常在农历腊月二十四。</p>'
+  }[h.id] || '';
   const body = memorial
     ? '<p>1937 年 12 月 13 日，南京沦陷，三十万同胞惨遭杀戮。昭昭前事，惕惕后人。</p><p>铭记历史，缅怀遇难同胞，珍爱和平。</p>'
-    : '<p>' + esc(h.note) + '</p><p>这是根据你电脑本地日期自动识别的节日，不同时区的用户会按自己的日期看到对应内容。</p>';
+    : '<p>' + esc(h.note) + '</p>' + extra + '<p>这是根据你电脑本地日期自动识别的节日，不同时区的用户会按自己的日期看到对应内容。</p>';
   return '<section class="holiday-page ' + (memorial ? 'is-memorial' : '') + '">' +
     '<div class="holiday-page-hero"><span class="holiday-page-icon">' + esc(h.icon) + '</span><div>' +
     '<div class="holiday-eyebrow">' + esc(h.dateLabel) + ' · ' + esc(h.name) + '</div>' +

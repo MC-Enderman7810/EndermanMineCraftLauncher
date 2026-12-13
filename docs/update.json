@@ -1,15 +1,15 @@
 {
-  "version": "1.26.26.57",
+  "version": "1.26.26.59",
   "releaseDate": "2026-12-13",
   "notes": [
-    "支持 Forge + OptiFine 组合安装：Forge 安装完成后自动把 OptiFine 放入 mods",
-    "安装 Fabric 时自动下载对应版本的 Fabric API",
-    "补齐多语言界面翻译并修复混排",
-    "模组管理、一键启用/禁用、搜索和拖拽导入继续保留"
+    "新增按本机日期识别的节日主页和启动器节日页面",
+    "支持元旦、情人节、妇女节、除夕、春节、元宵、清明、劳动、母亲、儿童、父亲、端午、教师、中秋、国庆、重阳、万圣、感恩、公祭日、圣诞、跨年、南北小年、愚人节、中考、高考、港澳回归日、抗战胜利纪念日",
+    "节日页面按本地时区判断，不同地区用户看到各自日期",
+    "继续保留 Forge + OptiFine、Fabric API、模组管理和多语言"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.57.exe",
-  "sha256": "FE577E29541D7F4E70BA4F52F99278C474DB626D1407E9DAA95B8B9D463D2641",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.57.asar",
-  "asarSha256": "0667A25E26C273142FA4BD394E16E4D0FDB4B64FB3F18CC1CAB9C456F6C04D9A"
+  "downloadUrl": "https://www.emcl.life/downloads/EMCL-Setup-1.26.26.59.exe",
+  "sha256": "FC4122DF7302B6763A794F4E8453C4EADE6521B391397E34CEA6460CD227EA66",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.59.asar",
+  "asarSha256": "6BFA50A3210DB3E2B39C2D7B09B52A834CE88E898235C72B8DA6E2D89F7BC153"
 }
