@@ -1,14 +1,14 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "releaseDate": "2026-12-13",
   "notes": [
-    "Fabric 版本选中后自动下载 Fabric API 到 mods",
-    "版本页新增加载器安装入口（Fabric / Forge / OptiFine）",
-    "设置新增任意本地图片作为首页背景，优先于节日图片",
-    "模组支持导入、启用/禁用和删除",
-    "保留完整 PojavLauncher 启动、账户、版本和模组能力"
+    "Forge 安装页新增“同时安装 OptiFine”选项",
+    "Forge 安装完成后自动下载 OptiFine_<MC>_<patch>.jar 到 mods",
+    "已有 OptiFine jar 时跳过，失败清理 .part 残留",
+    "Fabric / Quilt + OptiFine 仍不提供组合选项",
+    "继续保留节日主页、自定义背景、Fabric API、模组导入和启用/禁用"
   ],
   "url": "https://www.emcl.life/android.html",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EMCL-Android/releases/download/android-v1.3.0/EMCL-Android-1.3.0-arm64.apk",
-  "sha256": "7CD3969FA0C6432BED74064D4D34466B65546660B5F2E769133C3AA1C9650D34"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EMCL-Android/releases/download/android-v1.3.1/EMCL-Android-1.3.1-arm64.apk",
+  "sha256": "0F796DDD1CD6EDDAEC7140AF9B37ADA832B65AEEADC9690D3C00D4E6498B2C0F"
 }
