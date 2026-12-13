@@ -687,16 +687,19 @@ function pageSzyHome() {
   const launchLabel = state.gameRunning ? '停止游戏' : (busy ? '正在启动…'
     : (!version ? '安装游戏' : (!account ? '登录账户' : '启动游戏')));
   const customBg = state.config.backgroundImage ? localFileUrl(state.config.backgroundImage) : '';
-  return '<div class="home-screen">' +
-    '<div class="home-scene"' + (customBg ? ' style="background-image:linear-gradient(180deg,rgba(8,24,40,.18),rgba(8,24,40,.58)),url(&quot;' + esc(customBg) + '&quot;);background-size:cover;background-position:center"' : '') + '>' +
+  const holiday = currentHoliday();
+  const holidayCaption = holiday
+    ? '<div class="home-eyebrow">' + esc(holiday.dateLabel) + ' · ' + esc(holiday.name) + '</div><h2>' + esc(holiday.greeting) + '</h2><p class="home-holiday-note">' + esc(holiday.note) + '</p>'
+    : '<div class="home-eyebrow">MINECRAFT / JAVA EDITION</div><h2>世界，等你出发。</h2>';
+  return '<div class="home-screen' + (holiday ? ' holiday-home holiday-home-' + esc(holiday.id) : '') + '">' +
+    '<div class="home-scene' + (holiday ? ' holiday-scene holiday-scene-' + esc(holiday.id) : '') + '"' + (customBg ? ' style="background-image:linear-gradient(180deg,rgba(8,24,40,.18),rgba(8,24,40,.58)),url(&quot;' + esc(customBg) + '&quot;);background-size:cover;background-position:center"' : '') + '>' +
       '<div class="home-utilities">' +
         '<button class="scene-notices" data-action="launcher-center" title="通知与帮助" aria-label="通知与帮助">' +
           uiIcon('bell') + (unread || hasUpdate ? '<span class="notice-indicator"></span>' : '') + '</button>' +
         '<button class="scene-account" data-action="goto-accounts" title="账户">' + uiIcon('user') +
           '<span' + (account ? ' data-i18n-skip' : '') + '>' + esc(account ? account.name : '未登录') + '</span></button>' +
       '</div>' +
-      '<div class="home-caption"><div class="home-eyebrow">MINECRAFT / JAVA EDITION</div>' +
-        '<h2>世界，等你出发。</h2></div>' +
+      '<div class="home-caption">' + holidayCaption + '</div>' +
     '</div>' +
     '<div class="launch-bar">' +
       '<div class="launch-version"><span class="launch-version-label">当前版本</span>' +
