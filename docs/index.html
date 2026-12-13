@@ -359,6 +359,26 @@
   .memorial-message .memorial-en { margin-top:6px; color:#9d9d9d; font-size:11px; }
   html.memorial-day .memorial-message { display:block; }
   @media (max-width:640px) { .memorial-message-inner { grid-template-columns:1fr; gap:8px; } .memorial-message .memorial-year { border-right:0; border-bottom:1px solid #444; padding:0 0 8px; font-size:20px; } }
+
+  /* Local-device holiday dressing */
+  .holiday-banner { background:var(--holiday-bg, #14243a); color:#fff; border-bottom:1px solid rgba(255,255,255,.14); }
+  .holiday-banner-inner { width:min(1180px, calc(100% - 48px)); margin:0 auto; min-height:46px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:12px; }
+  .holiday-icon { width:26px; height:26px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,.16); font-weight:800; }
+  .holiday-banner strong { font-size:13px; letter-spacing:.4px; }
+  .holiday-date { color:rgba(255,255,255,.72); margin-left:8px; }
+  .holiday-note { color:rgba(255,255,255,.78); margin-left:auto; }
+  html[data-holiday="newyear"] { --holiday-bg:#7a1f2b; } html[data-holiday="valentine"] { --holiday-bg:#8f2d45; } html[data-holiday="women"] { --holiday-bg:#8a3b63; } html[data-holiday="spring"] { --holiday-bg:#9b1c1c; --blue:#b52b2b; --blue-dark:#7e1d1d; --blue-soft:#fff0ed; } html[data-holiday="lantern"] { --holiday-bg:#8a3a10; } html[data-holiday="qingming"] { --holiday-bg:#3e5b50; } html[data-holiday="labor"] { --holiday-bg:#8a5a19; } html[data-holiday="mother"] { --holiday-bg:#9b3b5e; } html[data-holiday="children"] { --holiday-bg:#2f7fb5; } html[data-holiday="father"] { --holiday-bg:#345a78; } html[data-holiday="dragonboat"] { --holiday-bg:#2f6b45; } html[data-holiday="teachers"] { --holiday-bg:#7b4a1f; } html[data-holiday="midautumn"] { --holiday-bg:#7a4c13; } html[data-holiday="national"] { --holiday-bg:#a51f1f; } html[data-holiday="double9"] { --holiday-bg:#7c5a1c; } html[data-holiday="halloween"] { --holiday-bg:#5e3a12; } html[data-holiday="thanksgiving"] { --holiday-bg:#8a4a18; } html[data-holiday="christmas"] { --holiday-bg:#14532d; } html[data-holiday="newyearseve"] { --holiday-bg:#3b2a67; }
+  @media (max-width:640px) { .holiday-banner-inner { padding:8px 0; } .holiday-note { width:100%; margin-left:40px; } }
+
+  .holiday-feature { display:flex; align-items:center; justify-content:space-between; gap:24px; margin:18px 0 8px; padding:24px 28px; border-radius:18px; color:#fff; background:linear-gradient(120deg,#7d1d1d,#b23a2f 55%,#c99a3d); box-shadow:0 16px 38px rgba(90,28,20,.18); }
+  .holiday-feature-copy h2 { margin:6px 0; font-size:30px; letter-spacing:1px; }
+  .holiday-feature-copy p { margin:0; color:rgba(255,255,255,.82); line-height:1.8; font-size:13px; }
+  .holiday-feature-kicker { font-size:10px; letter-spacing:2px; color:rgba(255,255,255,.7); font-weight:700; }
+  .holiday-feature-date { text-align:center; border-left:1px solid rgba(255,255,255,.25); padding-left:24px; min-width:110px; }
+  .holiday-feature-date b { display:block; font-size:42px; line-height:1; }
+  .holiday-feature-date span { display:block; font-size:20px; opacity:.72; margin-top:2px; }
+  .holiday-feature-date small { display:block; margin-top:7px; color:rgba(255,255,255,.72); font-size:10px; }
+  @media (max-width:640px) { .holiday-feature { display:block; padding:20px; } .holiday-feature-date { border-left:0; border-top:1px solid rgba(255,255,255,.25); padding:12px 0 0; margin-top:14px; } }
   </style>
   <link rel="stylesheet" href="./site-common.css?v=7">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
@@ -649,6 +669,7 @@
   }
 })();
 </script>
+  <script src="./holiday.js?v=1"></script>
   <script src="./site-i18n.js?v=1"></script>
 <script src="./site-en.js?v=9"></script>
 <script src="./site-auto.js?v=13"></script>

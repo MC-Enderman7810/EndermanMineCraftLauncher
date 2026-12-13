@@ -128,6 +128,7 @@ const PAGE_META = {
   versionPicker: { title: '选择版本', subtitle: '选择本次启动的游戏实例' },
   resources: { title: '下载', subtitle: '游戏版本 · 模组 · 光影 · 资源包 · 数据包' },
   mods: { title: '模组管理', subtitle: '启用、禁用、删除和导入本地模组' },
+  holiday: { title: '节日', subtitle: '按本机日期显示的节日问候' },
   modpacks: { title: '整合包', subtitle: '导入 PCL2 / Modrinth / CurseForge 整合包' },
   accounts: { title: '账户', subtitle: '离线 · 微软 · 第三方验证' },
   skins: { title: '皮肤库', subtitle: '正面预览 · 推荐皮肤 · 披风' },
@@ -394,6 +395,8 @@ function render() {
     state.page = 'home';
   }
   document.body.dataset.page = state.page;
+  const activeHoliday = currentHoliday();
+  document.body.dataset.holiday = activeHoliday ? activeHoliday.id : '';
   const oldScroll = $('content').scrollTop;
   renderNav();
   renderTopbar();
@@ -411,6 +414,7 @@ function render() {
     versionPicker: pageVersionPicker,
     resources: pageResources,
     mods: pageMods,
+    holiday: pageHoliday,
     modpacks: pageModpacks,
     accounts: pageAccounts,
     skins: pageSkins,
@@ -736,8 +740,54 @@ function pageVersionPicker() {
       '<button class="btn btn-primary" data-action="goto-versions">前往下载版本</button></div>') + '</div>';
 }
 
+function currentHoliday() {
+  try { return window.EMCL_HOLIDAYS ? window.EMCL_HOLIDAYS.current() : null; }
+  catch { return null; }
+}
+
+function holidayBanner() {
+  const h = currentHoliday();
+  if (!h) return '';
+  return '<button class="holiday-banner holiday-banner-' + esc(h.id) + '" data-action="open-holiday">' +
+    '<span class="holiday-banner-icon">' + esc(h.icon) + '</span>' +
+    '<span class="holiday-banner-main"><b>' + esc(h.greeting) + '</b><small>' + esc(h.dateLabel) + ' · ' + esc(h.name) + '</small></span>' +
+    '<span class="holiday-banner-note">' + esc(h.note) + '</span><span class="holiday-banner-arrow">›</span></button>';
+}
+
+function pageHoliday() {
+  const h = currentHoliday();
+  if (!h) {
+    return '<div class="empty"><div class="empty-icon">' + icon('bell') + '</div><h2>今天没有节日</h2><p>EMCL 会根据本机日期自动显示节日问候。</p><button class="btn btn-primary" data-action="goto" data-page="home">返回首页</button></div>';
+  }
+  const memorial = h.id === 'memorial';
+  if (h.id === 'newyear') {
+    const year = h.dateLabel.slice(0, 4);
+    return '<section class="holiday-page holiday-page-newyear">' +
+      '<div class="holiday-page-hero"><span class="holiday-page-icon">新</span><div>' +
+      '<div class="holiday-eyebrow">HAPPY NEW YEAR · ' + esc(year) + '</div>' +
+      '<h1>新年快乐</h1><p class="holiday-sub">愿新的一年，所有期待都有回应，所有出发都有回程。</p></div></div>' +
+      '<div class="holiday-page-card"><p>今天是 ' + esc(year) + ' 年 1 月 1 日，元旦。</p>' +
+      '<p>这是根据你电脑本地日期自动识别的节日页面。不同时区的用户会在自己的 1 月 1 日看到它。</p>' +
+      '<p>新的一年，继续造你想造的世界。</p></div>' +
+      '<div class="holiday-actions"><button class="btn btn-primary" data-action="goto" data-page="home">返回首页</button>' +
+      '<button class="btn btn-ghost" data-action="goto" data-page="mods">管理模组</button>' +
+      '<button class="btn btn-ghost" data-action="goto" data-page="resources">下载资源</button></div></section>';
+  }
+  const body = memorial
+    ? '<p>1937 年 12 月 13 日，南京沦陷，三十万同胞惨遭杀戮。昭昭前事，惕惕后人。</p><p>铭记历史，缅怀遇难同胞，珍爱和平。</p>'
+    : '<p>' + esc(h.note) + '</p><p>这是根据你电脑本地日期自动识别的节日，不同时区的用户会按自己的日期看到对应内容。</p>';
+  return '<section class="holiday-page ' + (memorial ? 'is-memorial' : '') + '">' +
+    '<div class="holiday-page-hero"><span class="holiday-page-icon">' + esc(h.icon) + '</span><div>' +
+    '<div class="holiday-eyebrow">' + esc(h.dateLabel) + ' · ' + esc(h.name) + '</div>' +
+    '<h1>' + esc(h.greeting) + '</h1><p class="holiday-sub">' + esc(h.note) + '</p></div></div>' +
+    '<div class="holiday-page-card">' + body + '</div>' +
+    '<div class="holiday-actions"><button class="btn btn-primary" data-action="goto" data-page="home">返回首页</button>' +
+    '<button class="btn btn-ghost" data-action="goto" data-page="mods">管理模组</button></div>' +
+    '</section>';
+}
+
 function pageHome() {
-  return pageSzyHome() +
+  return holidayBanner() + pageSzyHome() +
     '<div class="home-overview">' +
       '<div class="dashboard-head"><div><h1>概览</h1><p>启动、版本、账户与最近公告</p></div>' +
       '<button class="btn btn-ghost" data-action="goto" data-page="versions">管理版本</button></div>' +
@@ -3126,6 +3176,7 @@ async function handleAction(action, el) {
     case 'developer-account-remove': await removeDeveloperAccount(); break;
     case 'refresh-account': await refreshAccount(dataset.id); break;
     case 'open-feedback': openFeedbackModal(); break;
+    case 'open-holiday': setPage('holiday'); break;
     case 'add-local-server': await addLocalServer(); break;
     case 'save-local-server': await saveLocalServer(); break;
     case 'create-server-wizard': await openServerWizard(); break;

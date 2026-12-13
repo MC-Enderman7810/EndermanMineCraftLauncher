@@ -905,6 +905,38 @@ html[data-theme="dark"] .nbt-value-input:focus { background: #102536; }
 .table-actions { display: flex; justify-content: flex-end; gap: 5px; flex-wrap: wrap; }
 .danger-text { color: var(--red, #c23b3b) !important; }
 
+/* Holiday greeting */
+.holiday-banner { display:flex; align-items:center; gap:10px; width:100%; margin:0 0 10px; padding:9px 12px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(100deg,var(--card),var(--bg-2)); color:var(--text); text-align:left; cursor:pointer; font:inherit; }
+.holiday-banner:hover { border-color:var(--line-strong); }
+.holiday-banner-icon { width:30px; height:30px; border-radius:9px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:800; flex:none; }
+.holiday-banner-main { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.holiday-banner-main b { font-size:13px; }
+.holiday-banner-main small { color:var(--muted); font-size:10px; }
+.holiday-banner-note { color:var(--muted); font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.holiday-banner-arrow { margin-left:auto; color:var(--muted); font-size:18px; }
+.holiday-page { max-width:760px; }
+.holiday-page-hero { display:flex; align-items:flex-start; gap:16px; padding:26px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(135deg,var(--card),var(--bg-2)); }
+.holiday-page-icon { width:58px; height:58px; border-radius:16px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; flex:none; }
+.holiday-eyebrow { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.5px; }
+.holiday-page h1 { margin:5px 0 4px; font-size:28px; }
+.holiday-sub { color:var(--text-2); margin:0; }
+.holiday-page-card { margin-top:12px; padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--text-2); line-height:1.9; font-size:12px; }
+.holiday-page-card p { margin:0 0 8px; }
+.holiday-actions { display:flex; gap:8px; margin-top:14px; }
+.holiday-page.is-memorial { filter:grayscale(1); }
+body[data-holiday="spring"] { --accent:#b52b2b; --accent-dark:#7e1d1d; --accent-soft:#fff0ed; --accent-softer:#fff8f6; }
+body[data-holiday="national"] { --accent:#a51f1f; --accent-dark:#7e1d1d; --accent-soft:#fff0ed; }
+body[data-holiday="christmas"] { --accent:#18794e; --accent-dark:#0f5132; --accent-soft:#e8f7ef; }
+body[data-holiday="midautumn"], body[data-holiday="lantern"] { --accent:#a15c14; --accent-dark:#77420c; --accent-soft:#fff5e6; }
+body[data-holiday="halloween"] { --accent:#a15c14; --accent-dark:#6b3d0c; --accent-soft:#fff2df; }
+body[data-holiday="memorial"] { --accent:#555; --accent-dark:#222; --accent-soft:#eee; }
+body[data-holiday="newyear"] { --accent:#a5482d; --accent-dark:#7d2f1d; --accent-soft:#fff2e8; --accent-softer:#fff9f4; }
+.holiday-page-newyear .holiday-page-hero { background:linear-gradient(120deg,#7d1d1d,#b23a2f 55%,#c99a3d); color:#fff; border-color:transparent; }
+.holiday-page-newyear .holiday-page-icon { background:rgba(255,255,255,.16); color:#fff; }
+.holiday-page-newyear .holiday-eyebrow { color:rgba(255,255,255,.7); }
+.holiday-page-newyear .holiday-sub { color:rgba(255,255,255,.84); }
+.holiday-page-newyear .holiday-page-card { background:linear-gradient(180deg,#fffaf4,#fff); }
+
 /* Drag and drop import */
 #emclDropOverlay {
   position: fixed;
