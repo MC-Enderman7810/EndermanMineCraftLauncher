@@ -2986,8 +2986,8 @@ async function handleAction(action, el) {
       const shaderSelect = $('installShaderType');
       const shaderType = shaderSelect ? shaderSelect.value : '';
       const shaderVersion = $('installShaderVersion') ? $('installShaderVersion').value : '';
-      if (shaderType === 'optifine' && dataset.loader !== 'vanilla') {
-        toast('OptiFine 只能与原版一起安装，请把模组加载器选为原版', 'error');
+      if (shaderType === 'optifine' && dataset.loader !== 'vanilla' && dataset.loader !== 'forge') {
+        toast('OptiFine 只能与原版或 Forge 一起安装', 'error');
         break;
       }
       await openLoaderVersionPicker(dataset.id, dataset.url, dataset.loader, !!shaderType, shaderType, shaderVersion);
@@ -3770,14 +3770,14 @@ function openInstallOptions(id, url) {
       '<div class="field"><label>光影加载器</label><select class="input" id="installShaderType">' +
       '<option value="">不安装</option><option value="iris">Iris</option>' +
       '<option value="oculus">Oculus（Forge）</option>' +
-      '<option value="optifine">OptiFine（作为独立版本安装）</option></select>' +
+      '<option value="optifine">OptiFine（原版独立 / Forge 兼容）</option></select>' +
       '<select class="input" id="installShaderVersion" style="margin-top:6px" disabled><option value="">光影加载器版本：自动最新</option></select></div></div>' +
       '<div class="card-subtitle" style="margin:6px 0 10px">选择下面的模组加载器开始安装；原版不使用光影加载器。</div>' +
       '<div class="loader-choices">' + choices.map((c) =>
       '<button class="loader-choice" data-action="choose-loader" data-id="' + esc(id) +
       '" data-url="' + esc(url) + '" data-loader="' + c.id + '">' +
       '<strong>' + c.name + '</strong><span>' + c.desc + '</span></button>').join('') + '</div>' +
-      '<div class="card-subtitle" style="margin-top:10px">Forge / NeoForge 会调用官方安装器，需要 Java；光影加载器会额外下载一个模组。</div>',
+      '<div class="card-subtitle" style="margin-top:10px">Forge / NeoForge 会调用官方安装器，需要 Java；Forge + OptiFine 会把 OptiFine 放入 mods；光影加载器会额外下载一个模组。</div>',
     actions: [{ label: '取消', kind: 'ghost', action: 'close-modal' }]
   });
   setTimeout(() => {

@@ -615,8 +615,7 @@ function registerIpc() {
       let shaderResult = null;
       let shaderError = '';
 
-      if (shaderType === 'optifine') {
-        if (selected) throw new Error('OptiFine 只能与原版一起安装，请把模组加载器选为原版');
+      if (shaderType === 'optifine' && !selected) {
         const patches = await optifine.versions(versionId);
         const patch = shaderVersion || (patches[0] && patches[0].patch);
         if (!patch) throw new Error('没有找到适配 ' + versionId + ' 的 OptiFine 版本');
@@ -647,8 +646,22 @@ function registerIpc() {
 
       if (withShader && selected) {
         try {
-          shaderResult = await installShaderLoader(store, finalVersionId, versionId, selected,
-            taskId, '安装 ' + versionId, shaderType, shaderVersion);
+          if (shaderType === 'optifine') {
+            if (selected !== 'forge') {
+              throw new Error('OptiFine 只能与原版或 Forge 组合安装');
+            }
+            const patches = await optifine.versions(versionId);
+            const patch = shaderVersion || (patches[0] && patches[0].patch);
+            if (!patch) throw new Error('没有找到适配 ' + versionId + ' 的 OptiFine 版本');
+            updateTask(taskId, '安装 ' + versionId, 88, '下载 OptiFine ' + patch);
+            const opti = await optifine.installForgeMod(store, versionId, patch,
+              instanceDir(config, finalVersionId),
+              (p, msg) => updateTask(taskId, '安装 ' + versionId, 88 + p * 0.1, msg));
+            shaderResult = { optifine: true, versionId: finalVersionId, patch, filename: opti.filename };
+          } else {
+            shaderResult = await installShaderLoader(store, finalVersionId, versionId, selected,
+              taskId, '安装 ' + versionId, shaderType, shaderVersion);
+          }
         } catch (e) {
           shaderError = e.message || '光影加载器安装失败';
           console.warn('[EMCL] shader loader failed:', shaderError);

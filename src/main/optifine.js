@@ -92,4 +92,24 @@ async function install(store, mcVersion, patch, progress = () => {}) {
   };
 }
 
-module.exports = { versions, install };
+async function installForgeMod(store, mcVersion, patch, instanceDir, progress = () => {}) {
+  const mods = path.join(instanceDir, 'mods');
+  await ensureDir(mods);
+  const filename = 'OptiFine_' + mcVersion + '_' + patch + '.jar';
+  const target = path.join(mods, filename);
+  if (fs.existsSync(target)) {
+    progress(100, 'OptiFine 已存在');
+    return { ok: true, installed: false, path: target, filename };
+  }
+  const url = BMCL + encodeURIComponent(mcVersion) + '/HD_U/' + encodeURIComponent(patch);
+  progress(20, '下载 OptiFine ' + patch);
+  await downloadFile(url, target, {
+    timeout: 600000,
+    retries: 3,
+    onProgress: (received, total) => progress(20 + (total ? received / total * 75 : 0), '下载 OptiFine')
+  });
+  progress(100, 'OptiFine 已放入 mods');
+  return { ok: true, installed: true, path: target, filename };
+}
+
+module.exports = { versions, install, installForgeMod };
