@@ -1,15 +1,13 @@
 {
-  "version": "1.1.2",
+  "version": "1.2.0",
   "releaseDate": "2026-12-13",
   "notes": [
-    "首页新增按手机本地日期识别的节日横幅和节日标题",
-    "支持元旦、情人节、妇女节、除夕、春节、元宵、清明、劳动、母亲、儿童、父亲、端午、教师、中秋、国庆、重阳、万圣、感恩、公祭日、圣诞、跨年、南北小年、愚人节、中考、高考、港澳回归日、抗战胜利纪念日",
-    "农历节日使用 Android ChineseCalendar 识别",
-    "国家公祭日使用黑白图片和素色横幅",
-    "设置新增节日主页图片选择，支持自动/默认/指定节日并保存在本机",
-    "保留现有版本下载、模组搜索安装和设置功能"
+    "完整 PojavLauncher 核心 + 节日主页",
+    "首页节日横幅、详情弹窗和公祭日黑白样式",
+    "设置新增节日主页图片选择（自动/默认/指定节日）",
+    "保留版本安装、微软/第三方账户、模组搜索安装和启动能力"
   ],
   "url": "https://www.emcl.life/android.html",
-  "downloadUrl": "https://www.emcl.life/downloads/android/EMCL-Android-1.1.2.apk",
-  "sha256": "624E01DB8D36A9B2EFED4544E2B65AC4E36C5D0D143AA0985A08174A0C81E83E"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EMCL-Android/releases/download/android-v1.2.0/EMCL-Android-1.2.0-arm64.apk",
+  "sha256": "7A5CF5BA1110032570070306054F0B2E39EBF830B9DB5E09C1BD476A15AA48C8"
 }
