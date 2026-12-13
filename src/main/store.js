@@ -98,6 +98,7 @@ class Store {
       developerEdition: isDev,
       announcerToken: '',
       backgroundImage: '',
+      homeBackgroundPreset: 'auto',
       playerType: '',
       playerTypeAsked: false,
       proxyUrl: '',

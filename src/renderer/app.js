@@ -673,6 +673,35 @@ function homeOverview() {
       '</div><div class="card-subtitle" style="margin-top:8px">来自 minecraftservers.org，按类型展示前 30 名，可复制 IP。</div></div>';
 }
 
+const HOLIDAY_IMAGES = {
+  newyear: 'assets/holidays/newyear.jpg',
+  newyearseve: 'assets/holidays/newyear.jpg',
+  spring: 'assets/holidays/spring.jpg',
+  springeve: 'assets/holidays/spring.jpg',
+  lantern: 'assets/holidays/lantern.jpg',
+  'xiaonian-n': 'assets/holidays/spring.jpg',
+  'xiaonian-s': 'assets/holidays/spring.jpg',
+  midautumn: 'assets/holidays/midautumn.jpg',
+  christmas: 'assets/holidays/christmas.jpg',
+  national: 'assets/holidays/national.jpg',
+  hkmo: 'assets/holidays/national.jpg',
+  victory: 'assets/holidays/national.jpg'
+};
+const HOLIDAY_PRESETS = [
+  { id: 'auto', label: '自动跟随节日', image: 'assets/home-panorama.png' },
+  { id: 'default', label: '默认全景', image: 'assets/home-panorama.png' },
+  { id: 'newyear', label: '新年 / 跨年', image: 'assets/holidays/newyear.jpg' },
+  { id: 'spring', label: '春节 / 除夕 / 小年', image: 'assets/holidays/spring.jpg' },
+  { id: 'lantern', label: '元宵 / 灯笼', image: 'assets/holidays/lantern.jpg' },
+  { id: 'midautumn', label: '中秋', image: 'assets/holidays/midautumn.jpg' },
+  { id: 'christmas', label: '圣诞', image: 'assets/holidays/christmas.jpg' },
+  { id: 'national', label: '国庆 / 回归 / 抗战', image: 'assets/holidays/national.jpg' }
+];
+
+function holidayBackground(key) {
+  return HOLIDAY_IMAGES[key] || '';
+}
+
 function pageSzyHome() {
   const version = currentVersion();
   const account = currentAccount();
@@ -688,11 +717,17 @@ function pageSzyHome() {
     : (!version ? '安装游戏' : (!account ? '登录账户' : '启动游戏')));
   const customBg = state.config.backgroundImage ? localFileUrl(state.config.backgroundImage) : '';
   const holiday = currentHoliday();
+  const preset = state.config.homeBackgroundPreset || 'auto';
+  let presetBg = '';
+  if (!customBg && preset !== 'default') {
+    const key = preset === 'auto' ? (holiday && !holiday.memorial ? holiday.id : '') : preset;
+    presetBg = holidayBackground(key);
+  }
   const holidayCaption = holiday
     ? '<div class="home-eyebrow">' + esc(holiday.dateLabel) + ' · ' + esc(holiday.name) + '</div><h2>' + esc(holiday.greeting) + '</h2><p class="home-holiday-note">' + esc(holiday.note) + '</p>'
     : '<div class="home-eyebrow">MINECRAFT / JAVA EDITION</div><h2>世界，等你出发。</h2>';
   return '<div class="home-screen' + (holiday ? ' holiday-home holiday-home-' + esc(holiday.id) : '') + '">' +
-    '<div class="home-scene' + (holiday ? ' holiday-scene holiday-scene-' + esc(holiday.id) : '') + '"' + (customBg ? ' style="background-image:linear-gradient(180deg,rgba(8,24,40,.18),rgba(8,24,40,.58)),url(&quot;' + esc(customBg) + '&quot;);background-size:cover;background-position:center"' : '') + '>' +
+    '<div class="home-scene' + (holiday ? ' holiday-scene holiday-scene-' + esc(holiday.id) : '') + '"' + ((customBg || presetBg) ? ' style="background-image:linear-gradient(180deg,rgba(8,24,40,.18),rgba(8,24,40,.58)),url(&quot;' + esc(customBg || presetBg) + '&quot;);background-size:cover;background-position:center"' : '') + '>' +
       '<div class="home-utilities">' +
         '<button class="scene-notices" data-action="launcher-center" title="通知与帮助" aria-label="通知与帮助">' +
           uiIcon('bell') + (unread || hasUpdate ? '<span class="notice-indicator"></span>' : '') + '</button>' +
@@ -2517,7 +2552,13 @@ function pageSettings() {
       '" title="' + color + '" aria-label="' + color + '"></button>').join('') + '</div>') +
     settingOption('首页背景', '选择一张本地图片作为首页背景；不会上传到网络。', '<div class="inline-actions">' +
       '<button class="btn btn-soft" data-action="choose-background">选择图片</button>' +
-      (c.backgroundImage ? '<button class="btn btn-ghost" data-action="clear-background">恢复默认</button>' : '') + '</div>');
+      (c.backgroundImage ? '<button class="btn btn-ghost" data-action="clear-background">恢复默认</button>' : '') + '</div>') +
+    settingOption('节日主页图片', '按本机日期自动切换节日图片，也可以固定选择一张。', '<div class="holiday-preset-grid">' +
+      HOLIDAY_PRESETS.map((p) => {
+        const selected = (c.homeBackgroundPreset || 'auto') === p.id && !c.backgroundImage;
+        return '<button class="holiday-preset ' + (selected ? 'selected' : '') + '" data-action="set-home-background" data-preset="' + p.id + '">' +
+          '<img src="' + p.image + '" alt=""><span>' + esc(p.label) + '</span></button>';
+      }).join('') + '</div>');
   if (section === 'render') content = '<h2 class="detail-title">渲染辅助</h2>' +
     settingOption('当前图形', (state.glInfo && state.glInfo.renderer) || '未检测到 OpenGL', '<span class="small">' + esc((state.glInfo && state.glInfo.version) || '') + '</span>') +
     settingOption('OpenGL 兼容包', '适用于缺少 OpenGL 驱动的 Windows 设备，通过 DirectX 提供 OpenGL。', '<button class="btn btn-soft" data-action="render-helper-store">安装</button>') +
@@ -2979,6 +3020,13 @@ async function handleAction(action, el) {
       state.config = saved.config;
       render();
       toast('已恢复默认背景', 'success');
+      break;
+    }
+    case 'set-home-background': {
+      const saved = await api.patchConfig({ homeBackgroundPreset: dataset.preset || 'auto', backgroundImage: '' });
+      state.config = saved.config;
+      render();
+      toast(dataset.preset === 'auto' ? '节日图片将自动跟随日期' : '首页图片已更新', 'success');
       break;
     }
     case 'save-proxy': {

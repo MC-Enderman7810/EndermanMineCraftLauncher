@@ -1,13 +1,13 @@
 {
-  "version": "1.26.26.55",
-  "releaseDate": "2026-12-12",
+  "version": "1.26.26.60",
+  "releaseDate": "2026-12-13",
   "notes": [
-    "补齐全部界面语言翻译并修复设置页混排",
-    "同步发布版 1.26.26.55 的模组管理、拖拽导入和加载器修复"
+    "新增节日主页图片和个性化选择",
+    "同步全部节日页面、公祭日样式和本地日期识别"
   ],
   "url": "https://www.emcl.life/dev/",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.26.55/EMCL-Dev-Setup-1.26.26.55.exe",
-  "sha256": "E8C6B75D82143FCBD98AC2DD6A4333C55568F69035C5AF873681D34F820A9146",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-dev-1.26.26.55.asar",
-  "asarSha256": "CD5A1D2CBB2A6BAB9280A4F56B0B42AF662B0A858E3ACD3BE453CB9F6FFADAF0"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.26.60/EMCL-Dev-Setup-1.26.26.60.exe",
+  "sha256": "046D5D29B0CB8AF76EB4804CFB2EA99AD1730B9CF4E65F1C0834DBA2FB091FB6",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-dev-1.26.26.60.asar",
+  "asarSha256": "F1AE24A371E170B40A40BE53BD2789BA0A83EB8A88E4431D4B4A71E5630E5676"
 }
