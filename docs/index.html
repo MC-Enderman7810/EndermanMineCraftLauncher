@@ -338,6 +338,18 @@
       .feature-row { gap: 12px; }
       .feature-row h3 { font-size: 16px; }
     }
+
+  /* National Memorial Day, December 13 */
+  .memorial-banner { display:none; background:#111; color:#f2f2f2; border-bottom:1px solid #333; }
+  .memorial-banner .memorial-inner { width:min(1180px, calc(100% - 48px)); margin:0 auto; min-height:46px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:12px; letter-spacing:.2px; }
+  .memorial-banner .memorial-date { font-weight:800; color:#fff; border:1px solid #666; border-radius:5px; padding:3px 7px; }
+  .memorial-banner strong { font-size:13px; letter-spacing:1px; }
+  .memorial-banner .memorial-note { color:#c9c9c9; }
+  html.memorial-day body { filter:grayscale(1); background:#f2f2f2; }
+  html.memorial-day .memorial-banner { display:block; }
+  html.memorial-day .brand-icon, html.memorial-day .store-badge, html.memorial-day .platform-icon { filter:grayscale(1); }
+  html.memorial-day .btn, html.memorial-day .kicker, html.memorial-day .special { box-shadow:none; }
+  html.memorial-day .special { background:#222 !important; }
   </style>
   <link rel="stylesheet" href="./site-common.css?v=7">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
@@ -345,6 +357,7 @@
 <link rel="apple-touch-icon" href="./assets/emcl-icon.png">
 </head>
 <body>
+<div class="memorial-banner" id="memorialBanner" hidden><div class="memorial-inner"><span class="memorial-date">12·13</span><strong>国家公祭日</strong><span class="memorial-note">铭记历史 · 缅怀遇难同胞 · 珍爱和平</span></div></div>
 <div class="wrap">
   <header>
     <a class="brand" href="./index.html">
@@ -605,6 +618,16 @@
   </footer>
 </div>
 
+<script>
+(function(){
+  var now=new Date();
+  if(now.getMonth()===11 && now.getDate()===13){
+    document.documentElement.classList.add('memorial-day');
+    var banner=document.getElementById('memorialBanner');
+    if(banner) banner.hidden=false;
+  }
+})();
+</script>
   <script src="./site-i18n.js?v=1"></script>
 <script src="./site-en.js?v=9"></script>
 <script src="./site-auto.js?v=13"></script>
