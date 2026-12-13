@@ -342,5 +342,8 @@ window.EMCL_EN_EXTRA = {
   "EMCL 版本更新、维护通知和开发者消息。此页面直接从 emcl.life 读取，国内网络无需访问 GitHub。": "EMCL version updates, maintenance notices and developer messages. This page reads directly from emcl.life; no GitHub access is required in mainland China.",
   "更新": "Update",
   "公告": "News",
-  "查看详情 ↗": "View details ↗"
+  "查看详情 ↗": "View details ↗",
+  "南京大屠杀死难者国家公祭日": "National Memorial Day for the Victims of the Nanjing Massacre",
+  "铭记历史 · 缅怀遇难同胞 · 珍爱和平": "Remember history · Mourn the victims · Cherish peace",
+  "1937年12月13日，南京沦陷，三十万同胞惨遭杀戮。昭昭前事，惕惕后人。铭记历史，缅怀遇难同胞，珍爱和平。": "On December 13, 1937, Nanjing fell and 300,000 of our compatriots were killed. Let us remember history, mourn the victims, and cherish peace."
 };
