@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const root = 'C:\\emcl-release';
+const root = path.resolve(__dirname, '..');
 const secretFile = path.join(root, '.announce-secret');
 const updateFile = path.join(root, 'docs', 'update.json');
 
