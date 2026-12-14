@@ -1,35 +1,35 @@
 (function () {
   'use strict';
 
-  var CNY = 7.5;
+  var CNY = 8.0;
   var GOLD_PER_CNY = 19283829;
   var RATES = {
     CNY: 1,
-    USD: 0.1408,
-    GBP: 0.1117,
-    CAD: 0.2041,
-    AUD: 0.2128,
-    EUR: 0.1307,
-    CHF: 0.1250,
-    HKD: 1.09,
-    MOP: 1.15,
-    SGD: 0.1893,
-    TWD: 4.45,
-    MYR: 0.7467,
-    JPY: 21.3,
-    KRW: 190,
-    RUB: 113
+    USD: 1.3 / 8,
+    GBP: 0.95 / 8,
+    CAD: 1.65 / 8,
+    AUD: 1.7 / 8,
+    EUR: 1.1 / 8,
+    CHF: 1.1 / 8,
+    HKD: 9 / 8,
+    MOP: 9.2 / 8,
+    SGD: 1.6 / 8,
+    TWD: 40 / 8,
+    MYR: 6 / 8,
+    JPY: 190 / 8,
+    KRW: 1700 / 8,
+    RUB: 860 / 8
   };
   var LABELS = {
     'zh-CN': {
       CNY: '人民币 CNY', USD: '美元 USD', GBP: '英镑 GBP', CAD: '加元 CAD',
       AUD: '澳元 AUD', EUR: '欧元 EUR', CHF: '瑞士法郎 CHF', HKD: '港币 HKD',
       MOP: '澳门币 MOP', SGD: '新加坡元 SGD', TWD: '新台币 TWD', MYR: '马来西亚林吉特 MYR',
-      JPY: '日元 JPY', KRW: '韩元 KRW', RUB: '卢布 RUB', GOLD: '金圆券（玩笑）'
+      JPY: '日元 JPY', KRW: '韩元 KRW', RUB: '卢布 RUB', GOLD: '金圆券'
     },
     'zh-TW': {
       CNY: '人民幣 CNY', HKD: '港幣 HKD', MOP: '澳門幣 MOP', SGD: '新加坡元 SGD',
-      TWD: '新台幣 TWD', MYR: '馬來西亞林吉特 MYR', GOLD: '金圓券（玩笑）'
+      TWD: '新台幣 TWD', MYR: '馬來西亞林吉特 MYR', GOLD: '金圓券'
     },
     'en-US': { USD: 'US dollar USD', GBP: 'British pound GBP', CAD: 'Canadian dollar CAD', AUD: 'Australian dollar AUD' },
     'ja-JP': { JPY: '日本円 JPY' },
@@ -49,16 +49,16 @@
   var TEXT = {
     'zh-CN': {
       unit: '元 / 次 · 基础定制',
-      include: '7.5 元包含什么',
-      exclude: '7.5 元是基础品牌定制，不包含新增大型功能、重写界面、服务器托管或 Minecraft 游戏本体。',
-      confirm: '确认素材、链接和 7.5 元费用。',
+      include: '8.0 元包含什么',
+      exclude: '8.0 元是基础品牌定制，不包含新增大型功能、重写界面、服务器托管或 Minecraft 游戏本体。',
+      confirm: '确认素材、链接和 8.0 元费用。',
       note: '汇率仅供参考，实际支付金额以付款时为准。'
     },
     'zh-TW': {
       unit: '人民幣 / 次 · 基礎客製',
-      include: '7.5 元人民幣包含什麼',
-      exclude: '7.5 元人民幣是基礎品牌客製，不包含新增大型功能、重寫介面、伺服器託管或 Minecraft 遊戲本體。',
-      confirm: '確認素材、連結和 7.5 元人民幣費用。',
+      include: '8.0 元人民幣包含什麼',
+      exclude: '8.0 元人民幣是基礎品牌客製，不包含新增大型功能、重寫介面、伺服器託管或 Minecraft 遊戲本體。',
+      confirm: '確認素材、連結和 8.0 元人民幣費用。',
       note: '匯率僅供參考，實際支付金額以付款時為準。'
     },
     'en-US': {
@@ -149,7 +149,7 @@
       if (normalized === 'zh-TW') {
         var joke = document.createElement('div');
         joke.className = 'price-joke';
-        joke.textContent = '金圓券換算純屬玩笑，不是真實可付款貨幣。';
+        joke.textContent = '金圓券換算僅供參考，不是真實可付款貨幣。';
         note.appendChild(joke);
       }
     }

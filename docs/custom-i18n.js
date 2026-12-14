@@ -37,7 +37,7 @@
       '04 交付': '04 Delivery',
       '发安装包，并提供独立更新页。': 'Send the installer and provide a separate update page.',
       '© 2026 EMCL Studio · 定制版本服务': '© 2026 EMCL Studio · Custom edition service',
-      '__description__': 'EMCL custom edition service: base branding customization from ¥7.5, covering name, icon, colors, background, website and server entry. SianhGheln Edition is a working example.'
+      '__description__': 'EMCL custom edition service: base branding customization from ¥8.0, covering name, icon, colors, background, website and server entry. SianhGheln Edition is a working example.'
     },
     'ja-JP': {
       '定制版本 · EMCL': 'カスタム版 · EMCL',
@@ -74,7 +74,7 @@
       '04 交付': '04 納品',
       '发安装包，并提供独立更新页。': 'インストーラーと専用更新ページを提供します。',
       '© 2026 EMCL Studio · 定制版本服务': '© 2026 EMCL Studio · カスタム版サービス',
-      '__description__': 'EMCL カスタム版サービス。基本ブランドカスタマイズは 7.5 元から。名前、アイコン、配色、背景、公式サイト、サーバー入口を変更できます。SianhGheln 版は制作事例です。'
+      '__description__': 'EMCL カスタム版サービス。基本ブランドカスタマイズは 8.0 元から。名前、アイコン、配色、背景、公式サイト、サーバー入口を変更できます。SianhGheln 版は制作事例です。'
     },
     'ko-KR': {
       '定制版本 · EMCL': '맞춤 제작 버전 · EMCL',
@@ -111,7 +111,7 @@
       '04 交付': '04 전달',
       '发安装包，并提供独立更新页。': '설치 파일을 보내고 별도 업데이트 페이지를 제공합니다.',
       '© 2026 EMCL Studio · 定制版本服务': '© 2026 EMCL Studio · 맞춤 제작 서비스',
-      '__description__': 'EMCL 맞춤 제작 서비스. 기본 브랜드 맞춤은 7.5위안부터이며 이름, 아이콘, 색상, 배경, 웹사이트, 서버 주소를 변경할 수 있습니다. SianhGheln 에디션은 실제 사례입니다.'
+      '__description__': 'EMCL 맞춤 제작 서비스. 기본 브랜드 맞춤은 8.0위안부터이며 이름, 아이콘, 색상, 배경, 웹사이트, 서버 주소를 변경할 수 있습니다. SianhGheln 에디션은 실제 사례입니다.'
     },
     'fr-FR': {
       '定制版本 · EMCL': 'Éditions personnalisées · EMCL',
@@ -148,7 +148,7 @@
       '04 交付': '04 Livraison',
       '发安装包，并提供独立更新页。': 'Envoi de l’installateur et d’une page de mise à jour séparée.',
       '© 2026 EMCL Studio · 定制版本服务': '© 2026 EMCL Studio · Service d’édition personnalisée',
-      '__description__': 'Service d’édition personnalisée EMCL : personnalisation de marque à partir de 7,5 ¥ (nom, icône, couleurs, arrière-plan, site et entrée serveur). L’édition SianhGheln en est un exemple.'
+      '__description__': 'Service d’édition personnalisée EMCL : personnalisation de marque à partir de 8,0 ¥ (nom, icône, couleurs, arrière-plan, site et entrée serveur). L’édition SianhGheln en est un exemple.'
     },
     'ru-RU': {
       '定制版本 · EMCL': 'Индивидуальные версии · EMCL',
@@ -185,8 +185,17 @@
       '04 交付': '04 Передача',
       '发安装包，并提供独立更新页。': 'Отправка установщика и отдельной страницы обновлений.',
       '© 2026 EMCL Studio · 定制版本服务': '© 2026 EMCL Studio · Индивидуальная сборка',
-      '__description__': 'Индивидуальные версии EMCL: базовая настройка брендинга от 7,5 юаня — название, значок, цвета, фон, сайт и вход на сервер. Версия SianhGheln — пример работы.'
+      '__description__': 'Индивидуальные версии EMCL: базовая настройка брендинга от 8,0 юаня — название, значок, цвета, фон, сайт и вход на сервер. Версия SianhGheln — пример работы.'
     }
+  };
+
+  var HERO = {
+    'zh-CN': '定制你的 <span>EMCL</span>',
+    'en-US': 'Customize your <span>EMCL</span>',
+    'ja-JP': 'あなたの <span>EMCL</span> をカスタマイズ',
+    'ko-KR': '나만의 <span>EMCL</span> 만들기',
+    'fr-FR': 'Personnalisez votre <span>EMCL</span>',
+    'ru-RU': 'Настройте свой <span>EMCL</span>'
   };
 
   function updateMeta() {
@@ -194,6 +203,8 @@
     var dict = window.EMCL_CUSTOM_I18N[lang];
     var meta = document.querySelector('meta[name="description"]');
     if (meta && dict && dict.__description__) meta.setAttribute('content', dict.__description__);
+    var hero = document.getElementById('customHeroTitle');
+    if (hero && HERO[lang]) hero.innerHTML = HERO[lang];
   }
   document.addEventListener('emcl:language-changed', updateMeta);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateMeta);
