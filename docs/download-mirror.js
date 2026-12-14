@@ -9,9 +9,9 @@
   var select = document.getElementById('downloadMirror');
 
   function selected() {
-    var value = 'direct';
-    try { value = localStorage.getItem('emcl-download-mirror') || 'direct'; } catch (e) {}
-    return MIRRORS[value] === undefined ? 'direct' : value;
+    var value = 'ghproxy';
+    try { value = localStorage.getItem('emcl-download-mirror') || 'ghproxy'; } catch (e) {}
+    return MIRRORS[value] === undefined ? 'ghproxy' : value;
   }
 
   function apply(value) {
