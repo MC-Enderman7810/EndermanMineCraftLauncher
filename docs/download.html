@@ -168,6 +168,12 @@
     .platform-help summary { cursor:pointer; color:var(--blue); font-weight:700; }
     .platform-help p { margin:7px 0 4px; }
     .platform-help code { display:block; margin:5px 0; padding:7px 8px; overflow:auto; font-size:10px; border-radius:7px; background:var(--blue-soft); color:var(--ink); }
+    .mirror-box { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:18px 0 0; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.72); color:var(--muted); font-size:12px; }
+    .mirror-title { font-weight:800; color:var(--ink); }
+    .mirror-box select { padding:6px 28px 6px 9px; border:1px solid var(--line); border-radius:8px; background:var(--white); color:var(--ink); font:inherit; }
+    .mirror-hint { font-size:11px; color:var(--muted); }
+    html[data-theme="dark"] .mirror-box { background:rgba(255,255,255,.05); }
+    html[data-theme="dark"] .mirror-box select { background:#13243a; color:#eaf3ff; border-color:rgba(255,255,255,.18); }
 </style>
   <link rel="stylesheet" href="./site-common.css?v=7">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
@@ -206,6 +212,16 @@
         <span class="chip">免费</span>
         <span class="chip">Microsoft Store 已上架</span>
       </div>
+    </section>
+
+    <section class="mirror-box" id="mirrorBox" aria-label="Download mirror">
+      <span class="mirror-title">Download mirror</span>
+      <select id="downloadMirror" aria-label="Download mirror">
+        <option value="direct">GitHub direct</option>
+        <option value="ghproxy">Accelerated mirror 1</option>
+        <option value="ghfast">Accelerated mirror 2</option>
+      </select>
+      <span class="mirror-hint">Applies to GitHub Release downloads below. Website-hosted files stay direct.</span>
     </section>
 
     <section class="os-recommend" id="osRecommendation">
@@ -360,5 +376,6 @@
 <script src="./site-pivot.js?v=1"></script>
 <script src="./site-common.js?v=20"></script>
   <script src="./download-os.js?v=2"></script>
+  <script src="./download-mirror.js?v=1"></script>
 </body>
 </html>

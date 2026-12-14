@@ -21,10 +21,21 @@
     RUB: 113
   };
   var LABELS = {
-    CNY: '人民币 CNY', USD: '美元 USD', GBP: '英镑 GBP', CAD: '加元 CAD',
-    AUD: '澳元 AUD', EUR: '欧元 EUR', CHF: '瑞士法郎 CHF', HKD: '港币 HKD',
-    MOP: '澳门币 MOP', SGD: '新加坡元 SGD', TWD: '新台币 TWD', MYR: '马来西亚林吉特 MYR',
-    JPY: '日元 JPY', KRW: '韩元 KRW', RUB: '卢布 RUB'
+    'zh-CN': {
+      CNY: '人民币 CNY', USD: '美元 USD', GBP: '英镑 GBP', CAD: '加元 CAD',
+      AUD: '澳元 AUD', EUR: '欧元 EUR', CHF: '瑞士法郎 CHF', HKD: '港币 HKD',
+      MOP: '澳门币 MOP', SGD: '新加坡元 SGD', TWD: '新台币 TWD', MYR: '马来西亚林吉特 MYR',
+      JPY: '日元 JPY', KRW: '韩元 KRW', RUB: '卢布 RUB', GOLD: '金圆券（玩笑）'
+    },
+    'zh-TW': {
+      CNY: '人民幣 CNY', HKD: '港幣 HKD', MOP: '澳門幣 MOP', SGD: '新加坡元 SGD',
+      TWD: '新台幣 TWD', MYR: '馬來西亞林吉特 MYR', GOLD: '金圓券（玩笑）'
+    },
+    'en-US': { USD: 'US dollar USD', GBP: 'British pound GBP', CAD: 'Canadian dollar CAD', AUD: 'Australian dollar AUD' },
+    'ja-JP': { JPY: '日本円 JPY' },
+    'ko-KR': { KRW: '대한민국 원 KRW' },
+    'fr-FR': { EUR: 'Euro EUR', CHF: 'Franc suisse CHF' },
+    'ru-RU': { RUB: 'Российский рубль RUB' }
   };
   var BY_LANG = {
     'zh-CN': ['CNY'],
@@ -67,7 +78,7 @@
     'ja-JP': {
       unit: '1回 · ベースカスタマイズ',
       include: 'ベースカスタマイズに含まれる内容',
-      exclude: '基本料金はブランド変更のみです。大型機能の追加、UI の書き換え、サーバー托管、Minecraft 本体は含まれません。',
+      exclude: '基本料金はブランド変更のみです。大型機能の追加、UI の書き換え、サーバーホスティング、Minecraft 本体は含まれません。',
       confirm: '素材、リンク、基本料金を確認します。',
       note: '為替レートは参考値です。実際の請求額は異なる場合があります。'
     },
@@ -123,8 +134,9 @@
 
     var list = document.getElementById('priceList');
     if (list) {
+      var labels = LABELS[normalized] || LABELS['zh-CN'];
       list.innerHTML = codes.map(function (code) {
-        var label = code === 'GOLD' ? '金圓券（玩笑）' : LABELS[code];
+        var label = labels[code] || LABELS['zh-CN'][code] || code;
         var amount = code === 'GOLD' ? CNY : CNY * RATES[code];
         return '<div class="price-chip' + (code === 'GOLD' ? ' gold' : '') + '">' +
           '<b>' + money(amount, code, normalized) + '</b><span>' + label + '</span></div>';

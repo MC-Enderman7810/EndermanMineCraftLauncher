@@ -62,12 +62,13 @@
   var extraEn = (typeof window !== 'undefined' && window.EMCL_EN_EXTRA) ? window.EMCL_EN_EXTRA : {};
   var autoDicts = (typeof window !== 'undefined' && window.EMCL_AUTO_DICTS) ? window.EMCL_AUTO_DICTS : {};
   var pivotDicts = (typeof window !== 'undefined' && window.EMCL_PIVOT) ? window.EMCL_PIVOT : {};
+  var customDicts = (typeof window !== 'undefined' && window.EMCL_CUSTOM_I18N) ? window.EMCL_CUSTOM_I18N : {};
   var dictionaries = {
-    'en-US': Object.assign({}, common, autoDicts.en || {}, siteDicts['en-US'] || {}, extraEn),
-    'ja-JP': Object.assign({}, siteDicts['ja-JP'] || {}, autoDicts.ja || {}, COMMON_LOCAL['ja-JP']),
-    'ko-KR': Object.assign({}, siteDicts['ko-KR'] || {}, autoDicts.ko || {}, COMMON_LOCAL['ko-KR']),
-    'fr-FR': Object.assign({}, siteDicts['fr-FR'] || {}, autoDicts.fr || {}, COMMON_LOCAL['fr-FR']),
-    'ru-RU': Object.assign({}, siteDicts['ru-RU'] || {}, autoDicts.ru || {}, COMMON_LOCAL['ru-RU'])
+    'en-US': Object.assign({}, common, autoDicts.en || {}, siteDicts['en-US'] || {}, extraEn, customDicts['en-US'] || {}),
+    'ja-JP': Object.assign({}, siteDicts['ja-JP'] || {}, autoDicts.ja || {}, COMMON_LOCAL['ja-JP'], customDicts['ja-JP'] || {}),
+    'ko-KR': Object.assign({}, siteDicts['ko-KR'] || {}, autoDicts.ko || {}, COMMON_LOCAL['ko-KR'], customDicts['ko-KR'] || {}),
+    'fr-FR': Object.assign({}, siteDicts['fr-FR'] || {}, autoDicts.fr || {}, COMMON_LOCAL['fr-FR'], customDicts['fr-FR'] || {}),
+    'ru-RU': Object.assign({}, siteDicts['ru-RU'] || {}, autoDicts.ru || {}, COMMON_LOCAL['ru-RU'], customDicts['ru-RU'] || {})
   };
   var en = dictionaries['en-US'];
   var currentLang = 'zh-CN';
