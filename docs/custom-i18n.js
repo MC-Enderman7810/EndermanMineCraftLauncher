@@ -197,6 +197,14 @@
     'fr-FR': 'Personnalisez votre <span>EMCL</span>',
     'ru-RU': 'Настройте свой <span>EMCL</span>'
   };
+  var CONSULT = {
+    'zh-CN': '定制咨询：<a href="mailto:EMCLsupport2026@163.com">EMCLsupport2026@163.com</a> · 也可在商弦群联系维护者。付款前请先确认需求和交付内容。',
+    'en-US': 'Customization contact: <a href="mailto:EMCLsupport2026@163.com">EMCLsupport2026@163.com</a> · You can also reach the maintainer in the SianhGheln group. Please confirm requirements and deliverables before paying.',
+    'ja-JP': 'カスタマイズ相談：<a href="mailto:EMCLsupport2026@163.com">EMCLsupport2026@163.com</a> · SianhGheln グループで管理者に連絡することもできます。お支払い前に要件と納品内容をご確認ください。',
+    'ko-KR': '맞춤 제작 문의: <a href="mailto:EMCLsupport2026@163.com">EMCLsupport2026@163.com</a> · SianhGheln 그룹에서 관리자에게 연락할 수도 있습니다. 결제 전에 요구 사항과 전달 내용을 확인해 주세요.',
+    'fr-FR': 'Contact personnalisation : <a href="mailto:EMCLsupport2026@163.com">EMCLsupport2026@163.com</a> · Vous pouvez aussi joindre le responsable dans le groupe SianhGheln. Confirmez les besoins et les livrables avant de payer.',
+    'ru-RU': 'Контакты по настройке: <a href="mailto:EMCLsupport2026@163.com">EMCLsupport2026@163.com</a> · Также можно связаться с администратором в группе SianhGheln. Перед оплатой подтвердите требования и состав работы.'
+  };
 
   function updateMeta() {
     var lang = localStorage.getItem('emcl-lang') || document.documentElement.lang || 'zh-CN';
@@ -205,6 +213,8 @@
     if (meta && dict && dict.__description__) meta.setAttribute('content', dict.__description__);
     var hero = document.getElementById('customHeroTitle');
     if (hero && HERO[lang]) hero.innerHTML = HERO[lang];
+    var consult = document.getElementById('consultNotice');
+    if (consult && CONSULT[lang]) consult.innerHTML = CONSULT[lang];
   }
   document.addEventListener('emcl:language-changed', updateMeta);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateMeta);
