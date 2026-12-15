@@ -170,13 +170,47 @@ function mergeLegacyArguments(chain) {
   return parts.join(' ');
 }
 
+function ensureLwjglTinyfd(libraries) {
+  if (!Array.isArray(libraries)) return libraries;
+  if (libraries.some((lib) => /^org\.lwjgl:lwjgl-tinyfd:/.test(String(lib.name || '')))) return libraries;
+  const lwjgl = libraries.find((lib) => /^org\.lwjgl:lwjgl:/.test(String(lib.name || '')));
+  if (!lwjgl) return libraries;
+  const version = String(lwjgl.name).split(':')[2];
+  if (!version || Number(version.split('.')[0]) < 3) return libraries;
+  const rel = 'org/lwjgl/lwjgl-tinyfd/' + version + '/lwjgl-tinyfd-' + version;
+  const base = 'https://libraries.minecraft.net/';
+  const artifact = (path) => ({
+    path: path,
+    url: base + path,
+    sha1: '',
+    size: 0
+  });
+  libraries.push({
+    name: 'org.lwjgl:lwjgl-tinyfd:' + version,
+    downloads: {
+      artifact: artifact(rel + '.jar'),
+      classifiers: {
+        'natives-windows': artifact(rel + '-natives-windows.jar'),
+        'natives-linux': artifact(rel + '-natives-linux.jar'),
+        'natives-macos': artifact(rel + '-natives-macos.jar')
+      }
+    },
+    natives: {
+      windows: 'natives-windows',
+      linux: 'natives-linux',
+      osx: 'natives-macos'
+    }
+  });
+  return libraries;
+}
+
 async function resolveVersion(gameDir, id) {
   const chain = await loadVersionChain(gameDir, id);
   const last = chain[chain.length - 1];
   const base = chain[0];
   const merged = Object.assign({}, base.json);
   merged.id = id;
-  merged.libraries = mergeLibraries(chain);
+  merged.libraries = ensureLwjglTinyfd(mergeLibraries(chain));
   merged.arguments = {
     game: mergeArguments(chain, 'game'),
     jvm: mergeArguments(chain, 'jvm')
