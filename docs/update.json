@@ -1,15 +1,14 @@
 {
-  "version": "1.26.26.61",
-  "releaseDate": "2026-12-13",
+  "version": "1.26.26.62",
+  "releaseDate": "2026-12-14",
   "notes": [
-    "修复商弦版节日图片被主题背景覆盖",
-    "补充国家公祭日节日图片",
-    "macOS / Linux / 旧版 Windows 平台构建同步到当前功能",
-    "Android / HarmonyOS 节日功能同步中"
+    "修复 OpenGL 兼容包按钮错误跳转到 EMCL 商店页",
+    "兼容包链接改为 OpenCL 和 OpenGL 兼容包",
+    "发布便携版不再携带开发者通道"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.61/EMCL-Setup-1.26.26.61.exe",
-  "sha256": "84DB6D61AABE0DBA6495B40EBF37746CEEE05CAE89108D7C73151F60C536E1D3",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.61.asar",
-  "asarSha256": "4726F7C5913E598516552FEA4E577117DE0DDA6297B6AD739A6D33A91ABC3C8E"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.62/EMCL-Setup-1.26.26.62.exe",
+  "sha256": "9D9D176FF621182F8953BD4681632679F74BF019DA0A7C4062896BB2BC731DAB",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.62.asar",
+  "asarSha256": "469C5D223CE99E22802995DCC7912BF91A3937D6DE7F1A24711D27F18A6A4D34"
 }

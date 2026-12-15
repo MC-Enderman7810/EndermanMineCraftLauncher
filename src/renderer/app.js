@@ -3071,7 +3071,7 @@ async function handleAction(action, el) {
       break;
     }
     case 'render-helper-store': {
-      const res = await api.openExternal('https://apps.microsoft.com/detail/9PHPTWV56WXB');
+      const res = await api.openExternal('https://apps.microsoft.com/detail/9NQPSL29BFFF');
       if (res && res.ok === false) toast(res.error || '无法打开 Microsoft Store', 'error');
       break;
     }
