@@ -1,5 +1,6 @@
 'use strict';
 
+const EMCL_VERSION = require('../../package.json').version;
 const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
@@ -8,7 +9,7 @@ const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
 const AdmZip = require('adm-zip');
 
-const USER_AGENT = 'EMCL/1.26.25.14 (Windows; Minecraft Java Edition launcher)';
+const USER_AGENT = 'EMCL/' + EMCL_VERSION + ' (Windows; Minecraft Java Edition launcher)';
 
 function ensureDir(dir) {
   return fsp.mkdir(dir, { recursive: true });

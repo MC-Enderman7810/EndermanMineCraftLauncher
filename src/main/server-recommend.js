@@ -1,5 +1,6 @@
 'use strict';
 
+const EMCL_VERSION = require('../../package.json').version;
 const BASE = 'https://minecraftservers.org';
 const TYPES = [
   { id: 'survival', name: '生存' },
@@ -53,7 +54,7 @@ function parse(html, type) {
 
 async function fetchPage(type, page) {
   const res = await fetch(BASE + '/type/' + encodeURIComponent(type) + (page > 1 ? '/' + page : ''), {
-    headers: { 'User-Agent': 'EMCL/1.26.25.14 (server recommendations)' },
+    headers: { 'User-Agent': 'EMCL/' + EMCL_VERSION + ' (server recommendations)' },
     signal: AbortSignal.timeout(15000)
   });
   if (!res.ok) throw new Error('HTTP ' + res.status);

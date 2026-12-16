@@ -1,5 +1,6 @@
 'use strict';
 
+const EMCL_VERSION = require('../../package.json').version;
 const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
@@ -60,7 +61,7 @@ async function runInstaller(java, jar, cwd, args) {
 
 async function downloadToFile(url, target, headers) {
   const res = await fetch(url, {
-    headers: Object.assign({ 'User-Agent': 'EMCL/1.26.25.14 (server setup)' }, headers || {}),
+    headers: Object.assign({ 'User-Agent': 'EMCL/' + EMCL_VERSION + ' (server setup)' }, headers || {}),
     redirect: 'follow'
   });
   if (!res.ok) throw new Error('下载失败 HTTP ' + res.status + '：' + url);
@@ -159,7 +160,7 @@ class ServerManager {
     if (loader === 'paper') {
       const res = await fetch('https://fill.papermc.io/v3/projects/paper/versions/' +
         encodeURIComponent(version) + '/builds/latest', {
-        headers: { 'User-Agent': 'EMCL/1.26.25.14 (server setup)' }
+        headers: { 'User-Agent': 'EMCL/' + EMCL_VERSION + ' (server setup)' }
       });
       if (!res.ok) throw new Error('Paper 没有找到 ' + version + ' 的服务端（HTTP ' + res.status + '）');
       const info = await res.json();
@@ -188,7 +189,7 @@ class ServerManager {
       await downloadToFile(serverUrl, path.join(dir, 'server.jar'));
     } else if (loader === 'forge') {
       const promo = await (await fetch('https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json',
-        { headers: { 'User-Agent': 'EMCL/1.26.25.14 (server setup)' } })).json();
+        { headers: { 'User-Agent': 'EMCL/' + EMCL_VERSION + ' (server setup)' } })).json();
       const forgeVersion = (promo.promos && (promo.promos[version + '-recommended'] || promo.promos[version + '-latest'])) || '';
       if (!forgeVersion) throw new Error('Forge 没有找到 ' + version + ' 的推荐版本');
       const full = version + '-' + forgeVersion;
@@ -203,7 +204,7 @@ class ServerManager {
       jarName = '';
     } else if (loader === 'neoforge') {
       const meta = await fetch('https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge',
-        { headers: { 'User-Agent': 'EMCL/1.26.25.14 (server setup)' } });
+        { headers: { 'User-Agent': 'EMCL/' + EMCL_VERSION + ' (server setup)' } });
       if (!meta.ok) throw new Error('NeoForge 版本服务不可达（HTTP ' + meta.status + '）');
       const json = await meta.json();
       const prefix = version.split('.').slice(1).join('.') + '.';

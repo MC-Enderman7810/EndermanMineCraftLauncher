@@ -1,5 +1,6 @@
 'use strict';
 
+const EMCL_VERSION = require('../../package.json').version;
 const path = require('path');
 const { ensureDir, downloadFile, safeName, formatBytes } = require('./util');
 
@@ -23,7 +24,7 @@ const KIND_DIRS = {
 function headers() {
   return {
     'Accept': 'application/json',
-    'User-Agent': 'EMCL/1.26.25.14 (Windows; Minecraft Java launcher)'
+    'User-Agent': 'EMCL/' + EMCL_VERSION + ' (Windows; Minecraft Java launcher)'
   };
 }
 

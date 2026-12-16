@@ -1,5 +1,6 @@
 'use strict';
 
+const EMCL_VERSION = require('../../package.json').version;
 const path = require('path');
 const fs = require('fs');
 const fsp = fs.promises;
@@ -201,7 +202,7 @@ async function installForge(store, mcVersion, gameDir, progress, options = {}) {
 
 async function neoForgeVersions(mcVersion) {
   const xml = await (await fetch(NEOFORGE_MAVEN, {
-    headers: { 'User-Agent': 'EMCL/1.26.25.14' }
+    headers: { 'User-Agent': 'EMCL/' + EMCL_VERSION + '' }
   })).text();
   const versions = [...xml.matchAll(/<version>([^<]+)<\/version>/g)].map((m) => m[1]);
   if (!/^1\./.test(mcVersion)) return [];

@@ -1,5 +1,6 @@
 'use strict';
 
+const EMCL_VERSION = require('../../package.json').version;
 const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
@@ -7,7 +8,7 @@ const crypto = require('crypto');
 const AdmZip = require('adm-zip');
 
 const API = 'https://api.modrinth.com/v2';
-const UA = 'EMCL/1.26.25.14 (mod dependency check)';
+const UA = 'EMCL/' + EMCL_VERSION + ' (mod dependency check)';
 
 async function sha512(file) {
   const buf = await fsp.readFile(file);

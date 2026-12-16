@@ -1,14 +1,14 @@
 {
-  "version": "1.26.26.63",
-  "releaseDate": "2026-12-15",
+  "version": "1.26.26.64",
+  "releaseDate": "2026-12-16",
   "notes": [
-    "修复 1.18.2 启动时缺少 lwjgl-tinyfd 导致的 NoClassDefFoundError",
-    "启动前自动补齐缺失的 LWJGL TinyFileDialogs 依赖",
-    "启动命令使用当前启动器版本号"
+    "统一所有网络请求的 User-Agent 为当前版本",
+    "启动参数中的 minecraft.launcher.version 使用当前版本号",
+    "修复 1.18.2 缺少 lwjgl-tinyfd 依赖的问题"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.63/EMCL-Setup-1.26.26.63.exe",
-  "sha256": "1B6F676C126B426A537F024A7DB34BC7D4B041C68DAC1A2CF02DC5C49581CF17",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.63.asar",
-  "asarSha256": "B1CCA02F5386404654C4B7842582244A472FD5C127214AF33C59835E87E3B675"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.64/EMCL-Setup-1.26.26.64.exe",
+  "sha256": "53932D2A2D5E3D40C739DAF029A754F1BD835F80F2D76C13EACF96131B46AA04",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.64.asar",
+  "asarSha256": "5860E182B27B68900D827F82A4C4578FE9AA8C38157D59C7C0BEC82CAC6F562F"
 }

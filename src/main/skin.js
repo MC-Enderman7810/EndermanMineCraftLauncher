@@ -1,5 +1,6 @@
 'use strict';
 
+const EMCL_VERSION = require('../../package.json').version;
 const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
@@ -120,7 +121,7 @@ async function offlineSkin(store, account) {
 
 async function fetchImage(url, isSkin = false) {
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'EMCL/1.26.25.14', 'Accept': 'image/png,image/*' },
+    headers: { 'User-Agent': 'EMCL/' + EMCL_VERSION + '', 'Accept': 'image/png,image/*' },
     redirect: 'follow',
     signal: AbortSignal.timeout(20000)
   });
@@ -180,7 +181,7 @@ async function microsoftSkin(store, account) {
     headers: {
       'Authorization': 'Bearer ' + account.accessToken,
       'Accept': 'application/json',
-      'User-Agent': 'EMCL/1.26.25.14'
+      'User-Agent': 'EMCL/' + EMCL_VERSION + ''
     },
     signal: AbortSignal.timeout(15000)
   });
@@ -221,7 +222,7 @@ async function thirdPartySkin(account) {
   if (!root || !uuid) return { url: '', model: 'steve' };
   const json = await fetchJson(root + '/sessionserver/session/minecraft/profile/' + uuid, {
     timeout: 15000,
-    headers: { 'User-Agent': 'EMCL/1.26.25.14' }
+    headers: { 'User-Agent': 'EMCL/' + EMCL_VERSION + '' }
   });
   const skin = skinFromTextures(json.properties);
   return skin || { url: '', model: 'steve' };
@@ -306,7 +307,7 @@ async function changeCape(store, capeId, hide = false) {
       'Authorization': 'Bearer ' + account.accessToken,
       'Content-Type': 'application/json',
       'Accept': 'application/json',
-      'User-Agent': 'EMCL/1.26.25.14'
+      'User-Agent': 'EMCL/' + EMCL_VERSION + ''
     },
     body: hide ? undefined : JSON.stringify({ capeId: String(capeId || '') })
   });

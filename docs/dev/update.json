@@ -1,13 +1,13 @@
 {
-  "version": "1.26.26.63",
+  "version": "1.26.26.64",
   "releaseDate": "2026-12-13",
   "notes": [
     "新增节日主页图片和个性化选择",
     "同步全部节日页面、公祭日样式和本地日期识别"
   ],
   "url": "https://www.emcl.life/dev/",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.26.63/EMCL-Dev-Setup-1.26.26.63.exe",
-  "sha256": "19F33032788BD46539F497751D7E7C5BFEB1A4074B6DEF698738F9A6D704E01A",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-dev-1.26.26.63.asar",
-  "asarSha256": "ABC1AD82EBC1A9B94F84DA52F6C0B8736A2AB9C45A2759D61EC104729ADE2AC8"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/dev-v1.26.26.64/EMCL-Dev-Setup-1.26.26.64.exe",
+  "sha256": "EEEE975EB17B1E82D04171DFE54C8710E8A99002E7BB8CA98EA2F6361EAD3890",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-dev-1.26.26.64.asar",
+  "asarSha256": "E0DED9D0C475064CA6EE6C556BB0C491184381259AD46A454EE56AAF31DAA5B4"
 }
