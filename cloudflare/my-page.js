@@ -15,7 +15,8 @@ nav{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:700}nav 
 nav select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;font-size:12px}
 .lang-picker{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
 .lang-picker:hover{border-color:var(--accent);color:var(--text)}
-.lang-picker select{border:0;background:transparent;padding:2px 0;color:var(--text);font-size:12px;cursor:pointer;outline:none}
+.lang-picker select{border:0;background:transparent;padding:2px 0;color:var(--text);font-size:12px;cursor:pointer;outline:none;color-scheme:dark}
+.lang-picker select option{background:#102842;color:#eef7ff}
 .lang-globe{font-size:14px;line-height:1}
 .hero{display:flex;align-items:center;gap:28px;padding:64px 0 44px;flex-wrap:wrap}.avatar{width:112px;height:112px;border-radius:26px;object-fit:cover;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.35);background:var(--bg2)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px}.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(66,211,146,.14)}
