@@ -1,0 +1,15 @@
+{
+  "version": "1.26.26.64",
+  "releaseDate": "2026-12-16",
+  "notes": [
+    "帜和语特供版首次发布",
+    "采用帜和语页面的鼠尾草绿、墨蓝和纸白配色",
+    "独立数据目录 emcl-launcher-seniva 和独立更新检查",
+    "包含节日主页、模组管理、Forge + OptiFine、Fabric API 与自定义首页背景"
+  ],
+  "url": "https://www.emcl.life/seniva/",
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/seniva-v1.26.26.64/EMCL-Seniva-Setup-1.26.26.64.exe",
+  "sha256": "E22B918DBE2B8038835C9A6683560D055B871479CBD7FB2AD8AD0B3017CECED9",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-seniva-1.26.26.64.asar",
+  "asarSha256": "AC475D8FCEAC7F8DE80E9011FF721FC3F9FB4D41C9A97A4145CC0CBE5A59226F"
+}

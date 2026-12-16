@@ -1,0 +1,14 @@
+{
+  "announcements": [
+    {
+      "id": "2026-12-16-seniva-1.26.26.64",
+      "title": "帜和语特供版 1.26.26.64 已发布",
+      "body": "帜和语特供版是 EMCL 的新特别版本。采用臤徘斯创作的帜和语主题配色：鼠尾草绿、墨蓝和纸白色，使用独立数据目录 emcl-launcher-seniva 和独立更新检查。\n\n包含标准版的版本安装、模组管理、Forge + OptiFine、Fabric API 自动下载、自定义首页背景和节日主页。\n\n帜和语由臤徘斯 / Kinboise 创作，主页与词典：https://k.guc1010.top/Seniva/",
+      "date": "2026-12-16",
+      "tag": "更新",
+      "kind": "update",
+      "pinned": true,
+      "url": "https://www.emcl.life/seniva/"
+    }
+  ]
+}
