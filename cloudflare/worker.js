@@ -1,6 +1,18 @@
+import { MY_PAGE } from './my-page.js';
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === 'my.emcl.life') {
+      return new Response(MY_PAGE, {
+        headers: {
+          'content-type': 'text/html; charset=utf-8',
+          'cache-control': 'public, max-age=300',
+          'x-content-type-options': 'nosniff',
+          'referrer-policy': 'strict-origin-when-cross-origin'
+        }
+      });
+    }
     const origin = request.headers.get('Origin') || '';
     const allowed = new Set([
       env.ALLOWED_ORIGIN || 'https://www.emcl.life',
