@@ -13,6 +13,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text)}.brand img{width:34px;height:34px;border-radius:10px;object-fit:cover}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px;font-weight:600}
 nav{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:700}nav a{color:var(--muted)}nav a:hover{color:var(--accent)}
 nav select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;font-size:12px}
+.lang-picker{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+.lang-picker:hover{border-color:var(--accent);color:var(--text)}
+.lang-picker select{border:0;background:transparent;padding:2px 0;color:var(--text);font-size:12px;cursor:pointer;outline:none}
+.lang-globe{font-size:14px;line-height:1}
 .hero{display:flex;align-items:center;gap:28px;padding:64px 0 44px;flex-wrap:wrap}.avatar{width:112px;height:112px;border-radius:26px;object-fit:cover;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.35);background:var(--bg2)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px}.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(66,211,146,.14)}
 h1{margin:12px 0 6px;font-size:clamp(36px,7vw,58px);line-height:1.08;letter-spacing:-2px}h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -30,7 +34,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
 <a class="brand" href="https://my.emcl.life"><img src="https://avatars.githubusercontent.com/MC-Enderman7810" alt=""><span>MC_Enderman7810<small>PERSONAL SITE</small></span></a>
 <nav>
 <a href="#about" data-i18n="navAbout">关于</a><a href="#projects" data-i18n="navProjects">项目</a><a href="https://www.emcl.life" data-i18n="navEmcl">EMCL 官网</a><a href="https://www.emcl.life/feedback/" data-i18n="navFeedback">反馈</a><a href="https://github.com/MC-Enderman7810" target="_blank" rel="noopener">GitHub</a>
-<select id="langSelect" aria-label="Language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en-US">English</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="fr-FR">Français</option><option value="ru-RU">Русский</option></select>
+<label class="lang-picker" for="langSelect"><span class="lang-globe" aria-hidden="true">🌐</span><span data-i18n="langLabel">语言</span><select id="langSelect" aria-label="Language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en-US">English</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="fr-FR">Français</option><option value="ru-RU">Русский</option></select></label>
 </nav>
 </header>
 <section class="hero">
@@ -64,7 +68,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     'zh-CN': {
       title:'MC_Enderman7810 · 个人主页',
       desc:'MC_Enderman7810 的个人主页：EMCL Minecraft Java 启动器开发、商弦特供版和跨平台项目。',
-      navAbout:'关于',navProjects:'项目',navEmcl:'EMCL 官网',navFeedback:'反馈',eyebrow:'EMCL 开发者',
+      navAbout:'关于',langLabel:'语言',navProjects:'项目',navEmcl:'EMCL 官网',navFeedback:'反馈',eyebrow:'EMCL 开发者',
       heroHi:'你好，我是',heroText:'Minecraft Java 启动器 EMCL 的开发者。把安装、启动、资源下载和模组管理放进一个清晰、好用的界面里。',
       btnDownload:'下载 EMCL',btnContact:'联系我',aboutTitle:'关于我 / About',
       aboutText:'我是 EMCL（Enderman MineCraft Launcher）的维护者，关注 Minecraft Java 版启动器、Windows / macOS / Linux / Android / HarmonyOS 多平台体验，以及让工具变得更简单、更可靠。',
@@ -77,7 +81,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     'zh-TW': {
       title:'MC_Enderman7810 · 個人主頁',
       desc:'MC_Enderman7810 的個人主頁：EMCL Minecraft Java 啟動器開發、商弦特供版和跨平台專案。',
-      navAbout:'關於',navProjects:'專案',navEmcl:'EMCL 官網',navFeedback:'回饋',eyebrow:'EMCL 開發者',
+      navAbout:'關於',langLabel:'語言',navProjects:'專案',navEmcl:'EMCL 官網',navFeedback:'回饋',eyebrow:'EMCL 開發者',
       heroHi:'你好，我是',heroText:'Minecraft Java 啟動器 EMCL 的開發者。把安裝、啟動、資源下載和模組管理放進一個清晰、好用的介面裡。',
       btnDownload:'下載 EMCL',btnContact:'聯絡我',aboutTitle:'關於我 / About',
       aboutText:'我是 EMCL（Enderman MineCraft Launcher）的維護者，關注 Minecraft Java 版啟動器、Windows / macOS / Linux / Android / HarmonyOS 多平台體驗，以及讓工具變得更簡單、更可靠。',
@@ -90,7 +94,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     'en-US': {
       title:'MC_Enderman7810 · Personal site',
       desc:'Personal site of MC_Enderman7810: developer of the EMCL Minecraft Java launcher, SianhGheln Edition and cross-platform projects.',
-      navAbout:'About',navProjects:'Projects',navEmcl:'EMCL site',navFeedback:'Feedback',eyebrow:'EMCL DEVELOPER',
+      navAbout:'About',langLabel:'Language',navProjects:'Projects',navEmcl:'EMCL site',navFeedback:'Feedback',eyebrow:'EMCL DEVELOPER',
       heroHi:"Hi, I'm",heroText:'Developer of the EMCL Minecraft Java launcher. Installation, launching, resource downloads and mod management in one clear, friendly interface.',
       btnDownload:'Download EMCL',btnContact:'Contact me',aboutTitle:'About',
       aboutText:'I maintain EMCL (Enderman MineCraft Launcher), focusing on Minecraft Java launchers, the Windows / macOS / Linux / Android / HarmonyOS experience, and tools that stay simple and reliable.',
@@ -103,7 +107,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     'ja-JP': {
       title:'MC_Enderman7810 · 個人サイト',
       desc:'MC_Enderman7810 の個人サイト。EMCL Minecraft Java ランチャーの開発、SianhGheln エディション、クロスプラットフォームのプロジェクトを紹介します。',
-      navAbout:'私について',navProjects:'プロジェクト',navEmcl:'EMCL 公式',navFeedback:'フィードバック',eyebrow:'EMCL 開発者',
+      navAbout:'私について',langLabel:'言語',navProjects:'プロジェクト',navEmcl:'EMCL 公式',navFeedback:'フィードバック',eyebrow:'EMCL 開発者',
       heroHi:'こんにちは、',heroText:'Minecraft Java ランチャー EMCL の開発者です。インストール、起動、リソースのダウンロード、MOD 管理を分かりやすい一つの画面にまとめています。',
       btnDownload:'EMCL をダウンロード',btnContact:'お問い合わせ',aboutTitle:'私について',
       aboutText:'EMCL（Enderman MineCraft Launcher）のメンテナンスをしています。Minecraft Java ランチャーと Windows / macOS / Linux / Android / HarmonyOS の使い勝手、そしてシンプルで信頼できるツールづくりに関心があります。',
@@ -116,7 +120,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     'ko-KR': {
       title:'MC_Enderman7810 · 개인 사이트',
       desc:'MC_Enderman7810의 개인 사이트입니다. EMCL Minecraft Java 런처 개발, SianhGheln 에디션, 크로스 플랫폼 프로젝트를 소개합니다.',
-      navAbout:'소개',navProjects:'프로젝트',navEmcl:'EMCL 공식',navFeedback:'피드백',eyebrow:'EMCL 개발자',
+      navAbout:'소개',langLabel:'언어',navProjects:'프로젝트',navEmcl:'EMCL 공식',navFeedback:'피드백',eyebrow:'EMCL 개발자',
       heroHi:'안녕하세요,',heroText:'Minecraft Java 런처 EMCL 개발자입니다. 설치, 실행, 리소스 다운로드, 모드 관리를 하나의 깔끔한 화면에 담았습니다.',
       btnDownload:'EMCL 다운로드',btnContact:'문의하기',aboutTitle:'소개',
       aboutText:'EMCL(Enderman MineCraft Launcher)을 유지 관리하며 Minecraft Java 런처, Windows / macOS / Linux / Android / HarmonyOS 경험, 더 간단하고 믿을 수 있는 도구를 고민합니다.',
@@ -129,7 +133,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     'fr-FR': {
       title:'MC_Enderman7810 · Site personnel',
       desc:'Site personnel de MC_Enderman7810 : développement du lanceur EMCL pour Minecraft Java, édition SianhGheln et projets multiplateformes.',
-      navAbout:'À propos',navProjects:'Projets',navEmcl:'Site EMCL',navFeedback:'Commentaires',eyebrow:'DÉVELOPPEUR EMCL',
+      navAbout:'À propos',langLabel:'Langue',navProjects:'Projets',navEmcl:'Site EMCL',navFeedback:'Commentaires',eyebrow:'DÉVELOPPEUR EMCL',
       heroHi:'Bonjour, je suis',heroText:"Développeur du lanceur EMCL pour Minecraft Java. Installation, lancement, téléchargement de ressources et gestion des mods dans une interface claire et agréable.",
       btnDownload:'Télécharger EMCL',btnContact:'Me contacter',aboutTitle:'À propos',
       aboutText:"Je maintiens EMCL (Enderman MineCraft Launcher), avec un intérêt pour les lanceurs Minecraft Java, l'expérience Windows / macOS / Linux / Android / HarmonyOS et des outils simples et fiables.",
@@ -142,7 +146,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     'ru-RU': {
       title:'MC_Enderman7810 · Личный сайт',
       desc:'Личный сайт MC_Enderman7810: разработка лаунчера EMCL для Minecraft Java, издание SianhGheln и кроссплатформенные проекты.',
-      navAbout:'Обо мне',navProjects:'Проекты',navEmcl:'Сайт EMCL',navFeedback:'Отзывы',eyebrow:'РАЗРАБОТЧИК EMCL',
+      navAbout:'Обо мне',langLabel:'Язык',navProjects:'Проекты',navEmcl:'Сайт EMCL',navFeedback:'Отзывы',eyebrow:'РАЗРАБОТЧИК EMCL',
       heroHi:'Привет, я',heroText:'Разработчик лаунчера EMCL для Minecraft Java. Установка, запуск, загрузка ресурсов и управление модами в одном понятном интерфейсе.',
       btnDownload:'Скачать EMCL',btnContact:'Связаться',aboutTitle:'Обо мне',
       aboutText:'Поддерживаю EMCL (Enderman MineCraft Launcher): лаунчеры Minecraft Java, опыт Windows / macOS / Linux / Android / HarmonyOS и инструменты, которые остаются простыми и надёжными.',
