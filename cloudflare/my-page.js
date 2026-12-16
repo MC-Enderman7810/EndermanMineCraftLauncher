@@ -26,11 +26,11 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
 <body>
 <div class="wrap">
 <header>
-<a class="brand" href="https://my.emcl.life"><img src="https://github.com/MC_Enderman7810.png" alt=""><span>MC_Enderman7810<small>PERSONAL SITE</small></span></a>
-<nav><a href="#about">关于</a><a href="#projects">项目</a><a href="https://www.emcl.life">EMCL 官网</a><a href="https://www.emcl.life/feedback/">反馈</a><a href="https://github.com/MC_Enderman7810" target="_blank" rel="noopener">GitHub</a></nav>
+<a class="brand" href="https://my.emcl.life"><img src="https://avatars.githubusercontent.com/MC-Enderman7810" alt=""><span>MC_Enderman7810<small>PERSONAL SITE</small></span></a>
+<nav><a href="#about">关于</a><a href="#projects">项目</a><a href="https://www.emcl.life">EMCL 官网</a><a href="https://www.emcl.life/feedback/">反馈</a><a href="https://github.com/MC-Enderman7810" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 <section class="hero">
-<img class="avatar" src="https://github.com/MC_Enderman7810.png" alt="MC_Enderman7810">
+<img class="avatar" src="https://avatars.githubusercontent.com/MC-Enderman7810" alt="MC_Enderman7810">
 <div>
 <span class="eyebrow"><i class="dot"></i> EMCL DEVELOPER</span>
 <h1>你好，我是 <span>MC_Enderman7810</span></h1>
