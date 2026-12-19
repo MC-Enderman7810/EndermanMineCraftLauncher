@@ -943,7 +943,7 @@ body[data-holiday="memorial"] { --accent:#555; --accent-dark:#222; --accent-soft
 body[data-holiday="newyear"] { --accent:#a5482d; --accent-dark:#7d2f1d; --accent-soft:#fff2e8; --accent-softer:#fff9f4; }
 .home-holiday-note { margin:9px 0 0; color:rgba(255,255,255,.82); font-size:13px; text-shadow:0 2px 10px rgba(0,0,0,.35); }
 body[data-holiday="newyear"] .home-scene, body[data-holiday="spring"] .home-scene, body[data-holiday="springeve"] .home-scene { background-image:linear-gradient(120deg,rgba(100,20,20,.68),rgba(190,125,35,.28)),url("assets/home-panorama.png"); }
-body[data-holiday="national"] .home-scene, body[data-holiday="hkmo"] .home-scene { background-image:linear-gradient(120deg,rgba(125,20,20,.72),rgba(35,25,25,.25)),url("assets/home-panorama.png"); }
+body[data-holiday="national"] .home-scene, body[data-holiday="hk"] .home-scene, body[data-holiday="mo"] .home-scene { background-image:linear-gradient(120deg,rgba(125,20,20,.72),rgba(35,25,25,.25)),url("assets/home-panorama.png"); }
 body[data-holiday="christmas"] .home-scene { background-image:linear-gradient(120deg,rgba(12,70,40,.72),rgba(20,40,30,.2)),url("assets/home-panorama.png"); }
 body[data-holiday="midautumn"] .home-scene, body[data-holiday="lantern"] .home-scene, body[data-holiday="xiaonian-n"] .home-scene, body[data-holiday="xiaonian-s"] .home-scene { background-image:linear-gradient(120deg,rgba(90,55,15,.72),rgba(160,100,25,.25)),url("assets/home-panorama.png"); }
 body[data-holiday="memorial"] .home-scene { filter:grayscale(1); background-image:linear-gradient(180deg,rgba(15,15,15,.68),rgba(20,20,20,.5)),url("assets/home-panorama.png"); }

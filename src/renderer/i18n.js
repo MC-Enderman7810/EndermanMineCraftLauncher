@@ -70,6 +70,8 @@
     '游戏': 'Game',
     'Java 与内存': 'Java and memory',
     '外观': 'Appearance',
+    '渲染': 'Rendering',
+    '功能': 'Features',
     '开发者': 'Developer',
     '更改目录': 'Change folder',
     '导入已有游戏': 'Import existing game',
@@ -1137,6 +1139,8 @@
     "Game": "遊戲",
     "Java and memory": "Java 與記憶體",
     "Appearance": "外觀",
+    "Rendering": "渲染",
+    "Features": "功能",
     "Developer": "開發人員",
     "Change folder": "變更目錄",
     "Import existing game": "導入已有的檔案",
@@ -1237,6 +1241,8 @@
     "Game": "ゲーム",
     "Java and memory": "Javaとメモリ",
     "Appearance": "外観",
+    "Rendering": "レンダリング",
+    "Features": "機能",
     "Developer": "開発者",
     "Change folder": "フォルダの変更",
     "Import existing game": "既存のゲームをインポート",
@@ -1337,6 +1343,8 @@
     "Game": "게임",
     "Java and memory": "Java 및 메모리",
     "Appearance": "외형",
+    "Rendering": "렌더링",
+    "Features": "기능",
     "Developer": "개발진",
     "Change folder": "폴더 변경",
     "Import existing game": "기존 게임 가져오기",
@@ -1435,8 +1443,10 @@
     "Upload skin": "Upoader habillage",
     "Visible layers": "Couches visibles",
     "Game": "Jeu",
-    "Java and memory": "et la mémoire",
-    "Appearance": "Aspect",
+    "Java and memory": "Java et mémoire",
+    "Appearance": "Apparence",
+    "Rendering": "Rendu",
+    "Features": "Fonctionnalités",
     "Developer": "Développeur",
     "Change folder": "Changer de dossier",
     "Import existing game": "Importer une partie existante",
@@ -1537,6 +1547,8 @@
     "Game": "игра",
     "Java and memory": "Java и память",
     "Appearance": "Внешний вид",
+    "Rendering": "Рендеринг",
+    "Features": "Функции",
     "Developer": "Разработчик",
     "Change folder": "Изменить папку",
     "Import existing game": "Импортировать существующую игру",
@@ -1585,6 +1597,20 @@
 };
   const LOCALE_CODE_MAP = { ja: 'ja-JP', ko: 'ko-KR', fr: 'fr-FR', ru: 'ru-RU' };
   Object.keys(LOCALE_SUPPLEMENT).forEach((code) => Object.assign(LOCALES[LOCALE_CODE_MAP[code] || code], LOCALE_SUPPLEMENT[code]));
+
+  Object.assign(EN, {"NBT 编辑器":"NBT Editor","打开一个 NBT 文件开始":"Open an NBT file to get started","选择 NBT 文件":"Select NBT file","打开 NBT 文件":"Open NBT file","打开 level.dat":"Open level.dat","下载 NBTExplorer":"Download NBTExplorer","打开 NBTExplorer 下载页":"Open NBTExplorer download page","快捷打开":"Quick open","当前游戏目录":"Current game folder","外部工具":"External tools","可选":"Optional","正在读取当前存档…":"Reading current saves…","当前游戏目录没有找到 level.dat 或 playerdata。":"No level.dat or playerdata found in the current game folder.","GZip 压缩":"GZip compressed","未压缩":"Uncompressed","有未保存修改":"Unsaved changes","保存中…":"Saving…","保存":"Save","恢复备份":"Restore backup","关闭":"Close","上次保存备份：":"Last save backup:","搜索键名或值":"Search keys or values","没有匹配的 NBT 节点。":"No matching NBT nodes.","直接浏览和修改存档数据。常用入口放在最前面，编辑区、备份和外部工具各自独立，不和普通设置混在一起。":"Browse and edit save data directly. Common shortcuts come first; the editor, backups, and external tools stay separate from normal settings.","需要 region/区块级编辑时，使用 NBTExplorer。EMCL 内置编辑器只处理单个 NBT 文件，避免误改 .mca 区块。":"For region or chunk-level editing, use NBTExplorer. The built-in EMCL editor only handles individual NBT files to avoid accidentally changing .mca regions.","未知":"Unknown"});
+  Object.assign(LOCALES["zh-TW"], {"NBT Editor":"NBT 編輯器","Open an NBT file to get started":"開啟一個 NBT 檔案開始","Select NBT file":"選擇 NBT 檔案","Open NBT file":"開啟 NBT 檔案","Open level.dat":"開啟 level.dat","Download NBTExplorer":"下載 NBTExplorer","Open NBTExplorer download page":"開啟 NBTExplorer 下載頁","Quick open":"快速開啟","Current game folder":"目前遊戲目錄","External tools":"外部工具","Optional":"選用","Reading current saves…":"正在讀取目前存檔…","No level.dat or playerdata found in the current game folder.":"目前遊戲目錄沒有找到 level.dat 或 playerdata。","GZip compressed":"GZip 壓縮","Uncompressed":"未壓縮","Unsaved changes":"有未儲存修改","Saving…":"儲存中…","Save":"儲存","Restore backup":"還原備份","Close":"關閉","Last save backup:":"上次儲存備份：","Search keys or values":"搜尋鍵名或值","No matching NBT nodes.":"沒有符合的 NBT 節點。","Browse and edit save data directly. Common shortcuts come first; the editor, backups, and external tools stay separate from normal settings.":"直接瀏覽和修改存檔資料。常用入口放在最前面，編輯區、備份和外部工具各自獨立，不與一般設定混在一起。","For region or chunk-level editing, use NBTExplorer. The built-in EMCL editor only handles individual NBT files to avoid accidentally changing .mca regions.":"需要 region/區塊級編輯時，使用 NBTExplorer。EMCL 內建編輯器只處理單個 NBT 檔案，避免誤改 .mca 區塊。","Unknown":"未知"});
+  Object.assign(LOCALES["ja-JP"], {"NBT Editor":"NBT エディター","Open an NBT file to get started":"NBT ファイルを開いて開始","Select NBT file":"NBT ファイルを選択","Open NBT file":"NBT ファイルを開く","Open level.dat":"level.dat を開く","Download NBTExplorer":"NBTExplorer をダウンロード","Open NBTExplorer download page":"NBTExplorer のダウンロードページを開く","Quick open":"クイックオープン","Current game folder":"現在のゲームフォルダー","External tools":"外部ツール","Optional":"任意","Reading current saves…":"現在のセーブを読み込み中…","No level.dat or playerdata found in the current game folder.":"現在のゲームフォルダーに level.dat または playerdata が見つかりません。","GZip compressed":"GZip 圧縮","Uncompressed":"非圧縮","Unsaved changes":"未保存の変更","Saving…":"保存中…","Save":"保存","Restore backup":"バックアップを復元","Close":"閉じる","Last save backup:":"前回の保存バックアップ：","Search keys or values":"キー名または値を検索","No matching NBT nodes.":"一致する NBT ノードがありません。","Browse and edit save data directly. Common shortcuts come first; the editor, backups, and external tools stay separate from normal settings.":"セーブデータを直接閲覧・編集します。よく使う入口を先頭に置き、編集エリア、バックアップ、外部ツールは通常の設定と分けています。","For region or chunk-level editing, use NBTExplorer. The built-in EMCL editor only handles individual NBT files to avoid accidentally changing .mca regions.":"region/チャンク単位の編集には NBTExplorer を使用してください。EMCL の内蔵エディターは単一の NBT ファイルのみを扱い、.mca リージョンを誤って変更しないようにします。","Unknown":"不明"});
+  Object.assign(LOCALES["ko-KR"], {"NBT Editor":"NBT 편집기","Open an NBT file to get started":"NBT 파일을 열어 시작","Select NBT file":"NBT 파일 선택","Open NBT file":"NBT 파일 열기","Open level.dat":"level.dat 열기","Download NBTExplorer":"NBTExplorer 다운로드","Open NBTExplorer download page":"NBTExplorer 다운로드 페이지 열기","Quick open":"빠른 열기","Current game folder":"현재 게임 폴더","External tools":"외부 도구","Optional":"선택 사항","Reading current saves…":"현재 저장을 읽는 중…","No level.dat or playerdata found in the current game folder.":"현재 게임 폴더에서 level.dat 또는 playerdata를 찾을 수 없습니다.","GZip compressed":"GZip 압축","Uncompressed":"압축되지 않음","Unsaved changes":"저장되지 않은 변경 사항","Saving…":"저장 중…","Save":"저장","Restore backup":"백업 복원","Close":"닫기","Last save backup:":"마지막 저장 백업:","Search keys or values":"키 이름 또는 값 검색","No matching NBT nodes.":"일치하는 NBT 노드가 없습니다.","Browse and edit save data directly. Common shortcuts come first; the editor, backups, and external tools stay separate from normal settings.":"저장 데이터를 직접 찾아보고 수정합니다. 자주 쓰는 항목을 앞에 두고 편집 영역, 백업, 외부 도구는 일반 설정과 분리했습니다.","For region or chunk-level editing, use NBTExplorer. The built-in EMCL editor only handles individual NBT files to avoid accidentally changing .mca regions.":"region/청크 단위 편집에는 NBTExplorer를 사용하세요. EMCL 내장 편집기는 단일 NBT 파일만 처리해 .mca 영역을 잘못 수정하지 않도록 합니다.","Unknown":"알 수 없음"});
+  Object.assign(LOCALES["fr-FR"], {"NBT Editor":"Éditeur NBT","Open an NBT file to get started":"Ouvrez un fichier NBT pour commencer","Select NBT file":"Sélectionner un fichier NBT","Open NBT file":"Ouvrir un fichier NBT","Open level.dat":"Ouvrir level.dat","Download NBTExplorer":"Télécharger NBTExplorer","Open NBTExplorer download page":"Ouvrir la page de téléchargement de NBTExplorer","Quick open":"Ouverture rapide","Current game folder":"Dossier de jeu actuel","External tools":"Outils externes","Optional":"Facultatif","Reading current saves…":"Lecture des sauvegardes actuelles…","No level.dat or playerdata found in the current game folder.":"Aucun fichier level.dat ou playerdata trouvé dans le dossier de jeu actuel.","GZip compressed":"Compressé en GZip","Uncompressed":"Non compressé","Unsaved changes":"Modifications non enregistrées","Saving…":"Enregistrement…","Save":"Enregistrer","Restore backup":"Restaurer la sauvegarde","Close":"Fermer","Last save backup:":"Dernière sauvegarde :","Search keys or values":"Rechercher une clé ou une valeur","No matching NBT nodes.":"Aucun nœud NBT correspondant.","Browse and edit save data directly. Common shortcuts come first; the editor, backups, and external tools stay separate from normal settings.":"Parcourez et modifiez directement les données de sauvegarde. Les raccourcis courants sont en premier ; l'éditeur, les sauvegardes et les outils externes restent séparés des réglages habituels.","For region or chunk-level editing, use NBTExplorer. The built-in EMCL editor only handles individual NBT files to avoid accidentally changing .mca regions.":"Pour modifier des régions ou des chunks, utilisez NBTExplorer. L'éditeur intégré à EMCL ne gère que les fichiers NBT individuels afin d'éviter de modifier accidentellement des régions .mca.","Unknown":"Inconnu"});
+  Object.assign(LOCALES["ru-RU"], {"NBT Editor":"Редактор NBT","Open an NBT file to get started":"Откройте файл NBT, чтобы начать","Select NBT file":"Выбрать файл NBT","Open NBT file":"Открыть файл NBT","Open level.dat":"Открыть level.dat","Download NBTExplorer":"Скачать NBTExplorer","Open NBTExplorer download page":"Открыть страницу загрузки NBTExplorer","Quick open":"Быстрое открытие","Current game folder":"Текущая папка игры","External tools":"Внешние инструменты","Optional":"Необязательно","Reading current saves…":"Чтение текущих сохранений…","No level.dat or playerdata found in the current game folder.":"В текущей папке игры не найдены level.dat или playerdata.","GZip compressed":"Сжатие GZip","Uncompressed":"Без сжатия","Unsaved changes":"Есть несохранённые изменения","Saving…":"Сохранение…","Save":"Сохранить","Restore backup":"Восстановить резервную копию","Close":"Закрыть","Last save backup:":"Резервная копия последнего сохранения:","Search keys or values":"Поиск ключей или значений","No matching NBT nodes.":"Подходящих узлов NBT не найдено.","Browse and edit save data directly. Common shortcuts come first; the editor, backups, and external tools stay separate from normal settings.":"Просматривайте и изменяйте данные сохранений напрямую. Часто используемые разделы размещены сверху; редактор, резервные копии и внешние инструменты отделены от обычных настроек.","For region or chunk-level editing, use NBTExplorer. The built-in EMCL editor only handles individual NBT files to avoid accidentally changing .mca regions.":"Для редактирования region и чанков используйте NBTExplorer. Встроенный редактор EMCL работает только с отдельными файлами NBT, чтобы не изменить регионы .mca по ошибке.","Unknown":"Неизвестно"});
+
+  Object.assign(EN, {"香港回归纪念日":"Hong Kong Handover Day","澳门回归纪念日":"Macau Handover Day","庆祝香港回归":"Celebrating Hong Kong's return","庆祝澳门回归":"Celebrating Macau's return","1997 年 7 月 1 日，香港回归祖国。":"Hong Kong returned to China on 1 July 1997.","1999 年 12 月 20 日，澳门回归祖国。":"Macau returned to China on 20 December 1999."});
+  Object.assign(LOCALES["zh-TW"], {"Hong Kong Handover Day":"香港回歸紀念日","Macau Handover Day":"澳門回歸紀念日","Celebrating Hong Kong's return":"慶祝香港回歸","Celebrating Macau's return":"慶祝澳門回歸","Hong Kong returned to China on 1 July 1997.":"1997 年 7 月 1 日，香港回歸祖國。","Macau returned to China on 20 December 1999.":"1999 年 12 月 20 日，澳門回歸祖國。"});
+  Object.assign(LOCALES["ja-JP"], {"Hong Kong Handover Day":"香港返還記念日","Macau Handover Day":"マカオ返還記念日","Celebrating Hong Kong's return":"香港返還を祝う","Celebrating Macau's return":"マカオ返還を祝う","Hong Kong returned to China on 1 July 1997.":"1997 年 7 月 1 日、香港は中国に返還されました。","Macau returned to China on 20 December 1999.":"1999 年 12 月 20 日、マカオは中国に返還されました。"});
+  Object.assign(LOCALES["ko-KR"], {"Hong Kong Handover Day":"홍콩 반환 기념일","Macau Handover Day":"마카오 반환 기념일","Celebrating Hong Kong's return":"홍콩 반환 기념","Celebrating Macau's return":"마카오 반환 기념","Hong Kong returned to China on 1 July 1997.":"1997년 7월 1일, 홍콩이 중국으로 반환되었습니다.","Macau returned to China on 20 December 1999.":"1999년 12월 20일, 마카오가 중국으로 반환되었습니다."});
+  Object.assign(LOCALES["fr-FR"], {"Hong Kong Handover Day":"Journée du retour de Hong Kong","Macau Handover Day":"Journée du retour de Macao","Celebrating Hong Kong's return":"Célébrons le retour de Hong Kong","Celebrating Macau's return":"Célébrons le retour de Macao","Hong Kong returned to China on 1 July 1997.":"Hong Kong est retourné à la Chine le 1er juillet 1997.","Macau returned to China on 20 December 1999.":"Macao est retourné à la Chine le 20 décembre 1999."});
+  Object.assign(LOCALES["ru-RU"], {"Hong Kong Handover Day":"День возвращения Гонконга","Macau Handover Day":"День возвращения Макао","Celebrating Hong Kong's return":"Праздник возвращения Гонконга","Celebrating Macau's return":"Праздник возвращения Макао","Hong Kong returned to China on 1 July 1997.":"1 июля 1997 года Гонконг вернулся в состав Китая.","Macau returned to China on 20 December 1999.":"20 декабря 1999 года Макао вернулся в состав Китая."});
 
   function normalize(value) {
     return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();

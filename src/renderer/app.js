@@ -685,7 +685,8 @@ const HOLIDAY_IMAGES = {
   christmas: 'assets/holidays/christmas.jpg',
   national: 'assets/holidays/national.jpg',
   memorial: 'assets/holidays/memorial.jpg',
-  hkmo: 'assets/holidays/national.jpg',
+  hk: 'assets/holidays/national.jpg',
+  mo: 'assets/holidays/national.jpg',
   victory: 'assets/holidays/national.jpg'
 };
 const HOLIDAY_PRESETS = [
@@ -816,7 +817,8 @@ function pageHoliday() {
   const extra = {
     zhongkao: '<p>各地中考时间不同，请以当地教育考试院公布为准。</p>',
     gaokao: '<p>高考日期以当地教育考试院公布为准。</p>',
-    hkmo: '<p>1997 年 7 月 1 日香港回归祖国；1999 年 12 月 20 日澳门回归祖国。</p>',
+    hk: '<p>1997 年 7 月 1 日，香港回归祖国。</p>',
+    mo: '<p>1999 年 12 月 20 日，澳门回归祖国。</p>',
     victory: '<p>1945 年 9 月 3 日，中国人民抗日战争胜利。</p>',
     springeve: '<p>除夕按农历计算，是辞旧迎新、阖家团圆的日子。</p>',
     'xiaonian-n': '<p>北方小年通常在农历腊月二十三。</p>',

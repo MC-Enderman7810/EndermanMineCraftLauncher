@@ -44,7 +44,8 @@
     { id: 'aprilfools', name: '愚人节', greeting: '愚人节快乐', icon: '趣', note: '轻松一下，别当真。', fixed: [4, 1] },
     { id: 'zhongkao', name: '中考', greeting: '中考加油', icon: '中', note: '沉着应考，落笔生花。', days: [[6, 15], [6, 16], [6, 17]] },
     { id: 'gaokao', name: '高考', greeting: '高考加油', icon: '高', note: '愿你合上笔盖时，有战士收刀入鞘的骄傲。', days: [[6, 7], [6, 8]] },
-    { id: 'hkmo', name: '港澳回归日', greeting: '庆祝回归', icon: '归', note: '香港 1997 年 7 月 1 日回归，澳门 1999 年 12 月 20 日回归。', days: [[7, 1], [12, 20]] },
+    { id: 'hk', name: '香港回归纪念日', greeting: '庆祝香港回归', icon: '归', note: '1997 年 7 月 1 日，香港回归祖国。', fixed: [7, 1] },
+    { id: 'mo', name: '澳门回归纪念日', greeting: '庆祝澳门回归', icon: '归', note: '1999 年 12 月 20 日，澳门回归祖国。', fixed: [12, 20] },
     { id: 'victory', name: '中国人民抗日战争胜利纪念日', greeting: '铭记历史 · 珍爱和平', icon: '和', note: '1945 年 9 月 3 日，中国人民抗日战争胜利。', fixed: [9, 3] },
     { id: 'newyearseve', name: '跨年夜', greeting: '新年快乐', icon: '跨', note: '和这一年好好告别。', fixed: [12, 31] }
   ];
