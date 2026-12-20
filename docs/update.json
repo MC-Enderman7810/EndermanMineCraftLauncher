@@ -1,14 +1,15 @@
 {
-  "version": "1.26.26.64",
-  "releaseDate": "2026-12-16",
+  "version": "1.26.26.67",
+  "releaseDate": "2026-12-20",
   "notes": [
-    "统一所有网络请求的 User-Agent 为当前版本",
-    "启动参数中的 minecraft.launcher.version 使用当前版本号",
-    "修复 1.18.2 缺少 lwjgl-tinyfd 依赖的问题"
+    "新增香港回归纪念日和澳门回归纪念日，分开显示",
+    "补齐 NBT 页面和设置页的 7 种语言翻译",
+    "修复法语、俄语、韩语界面中的混合文本",
+    "包含最新的启动器和多语言修复"
   ],
   "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.64/EMCL-Setup-1.26.26.64.exe",
-  "sha256": "53932D2A2D5E3D40C739DAF029A754F1BD835F80F2D76C13EACF96131B46AA04",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.64.asar",
-  "asarSha256": "5860E182B27B68900D827F82A4C4578FE9AA8C38157D59C7C0BEC82CAC6F562F"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.67/EMCL-Setup-1.26.26.67.exe",
+  "sha256": "7375065356B103F5BCF9E4FE4DE1EC7EFCCC5802E049F5C33FAAE28CF72E54D5",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.67.asar",
+  "asarSha256": "93296D5BA4C1FEE16F54D3EB8E9782C3E155F4726AD34FB731E604AD5DAB120E"
 }
