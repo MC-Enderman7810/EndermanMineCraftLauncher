@@ -1,14 +1,14 @@
 {
-  "version": "1.26.26.64",
-  "releaseDate": "2026-12-16",
+  "version": "1.26.26.67",
+  "releaseDate": "2026-12-20",
   "notes": [
     "帜和语特供版使用特正文字体显示全部界面",
     "使用帜和语词典词语组合并按语法生成界面文本",
     "增加 Fitenkajti 特正文字体与 Fitenka 字形渲染引擎"
   ],
   "url": "https://www.emcl.life/seniva/",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/seniva-v1.26.26.64/EMCL-Seniva-Setup-1.26.26.64.exe",
-  "sha256": "94ABD18C1A3753714C9947177CCC58880B927BAC385BF6CFA5781E6F236FC244",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-seniva-1.26.26.64.asar",
-  "asarSha256": "C34D2BE1D5B18A24F184017742A40DECBCEB20E2C6174258C89719B62546E12E"
+  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/seniva-v1.26.26.67/EMCL-Seniva-Setup-1.26.26.67.exe",
+  "sha256": "D29B8EF938A6556C277736476C35660D7B751D0439AD8C4549E6372CDF467B07",
+  "asarUrl": "https://www.emcl.life/downloads/updates/app-seniva-1.26.26.67.asar",
+  "asarSha256": "B212A3D6D5B94D8D20D0EC82FD1454CF67D67A185E80C20A70E70DC38EF969E5"
 }
