@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新日志与路线图 · EMCL</title>
+  <meta name="description" content="EMCL 稳定版更新日志、各通道状态、已知问题和下一步路线图。">
+  <style>
+    :root { --blue:#2F7FD1; --blue-dark:#1D5FA8; --ink:#14283B; --muted:#62788D; --line:#D8E7F5; --paper:#F3F8FE; --white:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:linear-gradient(180deg,#F9FCFF,var(--paper)); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; }
+    a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:20px 0; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; }
+    .brand img { width:32px; height:32px; border-radius:9px; }
+    nav { display:flex; gap:16px; align-items:center; font-size:13px; font-weight:700; flex-wrap:wrap; }
+    nav a { color:var(--muted); }
+    h1 { font-size:clamp(34px,6vw,52px); margin:26px 0 8px; letter-spacing:-1.5px; }
+    .lead { color:var(--muted); line-height:1.8; margin:0 0 22px; max-width:760px; }
+    .status { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 26px; }
+    .pill { display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:800; border:1px solid var(--line); background:#fff; }
+    .pill.ok { background:#E9F9F1; color:#176C46; border-color:#BFEBD5; }
+    .pill.warn { background:#FFF5E4; color:#8A5A00; border-color:#F2DDB7; }
+    .pill.pause { background:#FFF0F0; color:#9B2C2C; border-color:#F2C7C7; }
+    .item { background:var(--white); border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin-bottom:14px; box-shadow:0 10px 30px rgba(31,80,130,.05); }
+    .item h2 { margin:8px 0 10px; font-size:21px; letter-spacing:-.4px; }
+    .meta { display:flex; gap:9px; align-items:center; flex-wrap:wrap; color:var(--muted); font-size:11.5px; }
+    .tag { display:inline-flex; padding:3px 8px; border-radius:6px; background:#EAF4FF; color:#175EA8; font-weight:800; }
+    .item ul { margin:10px 0 0; padding-left:20px; color:#3C5168; line-height:1.9; font-size:13.5px; }
+    .item p { color:#3C5168; line-height:1.8; font-size:13.5px; }
+    .section-title { margin:30px 0 12px; font-size:22px; letter-spacing:-.4px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .card { background:var(--white); border:1px solid var(--line); border-radius:16px; padding:20px 22px; }
+    .card h3 { margin:0 0 8px; font-size:15px; }
+    .card ul { margin:6px 0 0; padding-left:19px; color:#3C5168; line-height:1.85; font-size:13px; }
+    .card p { margin:0 0 6px; color:#3C5168; line-height:1.8; font-size:13px; }
+    .note { color:var(--muted); font-size:12px; line-height:1.8; }
+    .links { display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:13px; }
+    footer { padding:28px 0 38px; color:var(--muted); font-size:11.5px; }
+    html[data-theme="dark"] body { background:linear-gradient(180deg,#081522,#0B1B2C); color:#EAF2FF; }
+    html[data-theme="dark"] .item, html[data-theme="dark"] .card { background:#0F2234; border-color:#29445F; box-shadow:0 18px 50px rgba(0,0,0,.25); }
+    html[data-theme="dark"] .item ul, html[data-theme="dark"] .item p, html[data-theme="dark"] .card ul, html[data-theme="dark"] .card p { color:#C4D5E8; }
+    html[data-theme="dark"] .pill { background:#132A40; border-color:#29445F; color:#B9CCE0; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } header { flex-direction:column; align-items:flex-start; } }
+  </style>
+  <link rel="stylesheet" href="./site-common.css?v=8">
+  <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" type="image/png" href="./assets/emcl-icon.png">
+  <link rel="apple-touch-icon" href="./assets/emcl-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./index.html"><img src="./assets/emcl-icon.png" alt="EMCL"><span>EMCL</span></a>
+    <nav>
+      <a href="./index.html">首页</a>
+      <a href="./download.html">下载</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./android.html">Android（暂停）</a>
+      <a href="./harmony.html">鸿蒙签名指引</a>
+      <a href="./announcements.html">公告</a>
+      <a href="./feedback/">反馈</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>更新日志与路线图</h1>
+    <p class="lead">这里汇总稳定版版本号、更新摘要、已知问题和下一步计划。路线图不承诺具体日期；状态以实际发布和验收为准。</p>
+    <div class="status" aria-label="当前通道状态">
+      <span class="pill ok">Windows 稳定版 1.26.26.67</span>
+      <span class="pill ok">macOS / Linux / Legacy 1.26.26.67</span>
+      <span class="pill warn">安装包未签名</span>
+      <span class="pill pause">Android 下载暂停</span>
+      <span class="pill warn">HarmonyOS 仅开发者签名</span>
+    </div>
+
+    <h2 class="section-title">稳定版更新</h2>
+
+    <article class="item" id="v1-26-26-67">
+      <div class="meta"><span class="tag">稳定版</span><b>1.26.26.67</b><span>2026-12-20</span></div>
+      <h2>多语言补齐与港澳回归纪念日</h2>
+      <ul>
+        <li>新增香港回归纪念日和澳门回归纪念日，并分开显示，不再混用同一张页面。</li>
+        <li>补齐 NBT 页面、外观设置页和设置项的法语、俄语、韩语、繁体中文、日语翻译。</li>
+        <li>修复法语、俄语、韩语界面里残留的中英混合文本。</li>
+        <li>包含最新的启动器、账户和模组管理修复。</li>
+        <li>同步发布：Windows 主版本、商弦特供版、帜和语特供版、macOS、Linux、Legacy Windows。</li>
+        <li>Microsoft Store 包 `1.26.67.0` 已准备（提交状态以 Partner Center 为准）。</li>
+      </ul>
+      <div class="links"><a href="./download.html">下载 1.26.26.67</a><a href="./sianhgheln/">商弦特供版</a><a href="./seniva/">帜和语特供版</a></div>
+    </article>
+
+    <article class="item" id="v1-26-26-64">
+      <div class="meta"><span class="tag">稳定版</span><b>1.26.26.64</b><span>2026-12-16</span></div>
+      <h2>User-Agent 与启动参数一致化</h2>
+      <ul>
+        <li>统一所有网络请求的 User-Agent 为当前版本号。</li>
+        <li>启动参数中的 <code>minecraft.launcher.version</code> 使用当前版本号。</li>
+        <li>包含 1.18.2 缺少 lwjgl-tinyfd 的修复与假日主页内容。</li>
+      </ul>
+    </article>
+
+    <article class="item" id="v1-26-26-63">
+      <div class="meta"><span class="tag">稳定版</span><b>1.26.26.63</b><span>2026-12-15</span></div>
+      <h2>修复 1.18.2 启动崩溃</h2>
+      <ul>
+        <li>修复 1.18.2 启动时缺少 lwjgl-tinyfd 导致的 NoClassDefFoundError。</li>
+        <li>启动前自动补齐缺失的 LWJGL TinyFileDialogs 依赖。</li>
+        <li>启动命令使用当前启动器版本号。</li>
+      </ul>
+    </article>
+
+    <h2 class="section-title">已知问题</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>移动端</h3>
+        <ul>
+          <li><b>Android 下载暂停</b>：完整 Java 运行时、启动链路、微软/第三方登录、Forge/OptiFine、系统分享导入和正式签名尚未完成。</li>
+          <li><b>HarmonyOS</b>：HAP 需要开发者自行签名，普通用户请勿直接安装；华为应用市场正式上架尚未开始。</li>
+          <li><b>Android 旧版 1.3.1</b> 为调试签名，不能直接升级到后续正式包，请先备份实例和存档。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>桌面端与官网</h3>
+        <ul>
+          <li>Windows 安装包和 macOS 构建目前没有代码签名，SmartScreen / Gatekeeper 可能弹出提示。</li>
+          <li>部分平台下载仍托管在 GitHub Releases；网络不稳定时请使用下载页的镜像提示或 Microsoft Store。</li>
+          <li>EMCL 不包含 Minecraft 游戏本体，在线游戏需要正版账户。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">下一步路线图</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>P0 · 移动端闭环</h3>
+        <ul>
+          <li>Android 完整 Java 运行时与启动链路，离线账户进入原版主菜单。</li>
+          <li>微软登录与至少一种第三方认证（authlib-injector）。</li>
+          <li>Forge / OptiFine 安装与启动。</li>
+          <li>系统“分享 / 打开方式”导入 .jar 到当前实例 mods。</li>
+          <li>Android 正式签名后恢复下载。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>P0 · 官网与下载转化</h3>
+        <ul>
+          <li>首屏三行结构：一句话定位、自动识别系统的主下载按钮、状态徽章。</li>
+          <li>下载区改为平台状态矩阵，明确 Android 暂停与鸿蒙签名限制。</li>
+          <li>首屏直接说明未签名与不包含游戏本体。</li>
+          <li>公开更新日志与路线图（本页）。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>P1 · 桌面端与联机</h3>
+        <ul>
+          <li>实例内容锁文件、模组版本锁定、单模组更新。</li>
+          <li>启动前依赖/版本预检，日志页升级为诊断页。</li>
+          <li>存档快照与回滚。</li>
+          <li>Terracotta / EasyTier 轻量联机入口。</li>
+          <li>ARM 桌面端支持标注与打磨。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>P2 · 体验细节</h3>
+        <ul>
+          <li>实例模板、按 MC 版本自动匹配 JVM 预设。</li>
+          <li>模组来源与完整性信任标识。</li>
+          <li>官网下载 SHA-256、线性指南与 FAQ 搜索。</li>
+          <li>官网与启动器共享设计令牌。</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:18px">版本变更以各 Release 和更新清单为准。反馈请使用官网 <a href="./feedback/">反馈入口</a>；问题排查见 <a href="./guides/index.html">使用指南</a>。</p>
+  </main>
+
+  <footer>© 2026 EMCL Studio · <a href="./privacy.html">隐私政策</a> · <a href="./terms.html">服务条款</a> · <a href="./download.html">下载</a></footer>
+</div>
+<script src="./site-i18n.js?v=1"></script>
+<script src="./site-en.js?v=9"></script>
+<script src="./site-auto.js?v=13"></script>
+<script src="./site-pivot.js?v=1"></script>
+<script src="./site-common.js?v=20"></script>
+</body>
+</html>

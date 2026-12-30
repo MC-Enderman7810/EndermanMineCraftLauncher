@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>鸿蒙版 · EMCL</title>
-  <meta name="description" content="EMCL 鸿蒙版与鸿蒙电脑版下载。当前为未签名测试构建，需要 DevEco Studio 签名后安装。">
+  <title>鸿蒙版签名指引 · EMCL</title>
+  <meta name="description" content="EMCL 鸿蒙版当前不向普通用户提供 HAP 下载；需要开发者自行用 DevEco Studio 签名。HarmonyOS 4 及以下可使用 Android APK（当前暂停）。">
   <style>
     :root { --blue:#2F7FD1; --deep:#0B2B52; --ink:#14283B; --muted:#62788D; --line:#D8E7F5; --paper:#F3F8FE; }
     * { box-sizing:border-box; }
@@ -32,7 +32,7 @@
     .footer { color:var(--muted); font-size:11px; padding:28px 0 36px; }
     @media (max-width:720px) { header { flex-direction:column; align-items:flex-start; } h1 { margin-top:10px; } }
   </style>
-  <link rel="stylesheet" href="./site-common.css?v=7">
+  <link rel="stylesheet" href="./site-common.css?v=8">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
 <link rel="icon" type="image/png" href="./assets/emcl-icon.png">
 <link rel="apple-touch-icon" href="./assets/emcl-icon.png">
@@ -45,6 +45,7 @@
       <a href="./index.html">首页</a>
       <a href="./download.html">下载</a>
       <a href="./harmony.html">鸿蒙版</a>
+      <a href="./changelog.html">更新日志</a>
       <a href="./announcements.html">公告</a>
       <a href="./dev/">开发者</a>
     </nav>
@@ -55,15 +56,17 @@
     <p class="lead">面向 HarmonyOS 手机、平板和鸿蒙电脑的 Minecraft Java 版启动器。基于 ArkTS 原生界面，保留 Java 运行时、版本安装、模组、整合包、账户、皮肤、服务器和日志能力。</p>
 
     <div class="notice" style="border-color:#E6B86A;background:#FFF7E8;color:#8A5700 !important">
-      <b>HarmonyOS 1.0.3 未签名测试构建已更新。</b><br>
-      新增 Fabric API 自动下载、Forge + OptiFine 组合安装、自定义本地首页背景、节日主页和图片选择；仍为未签名 HAP，需按下方说明签名后安装。安卓用户请使用 <a href="./android.html">Android APK</a>。
+      <b>这里不是普通用户的下载页，而是开发者签名指引。</b><br>
+      鸿蒙版 1.0.3 目前没有可公开安装的签名包，本站不提供 HAP / APP 直接下载。普通用户请不要寻找或安装未签名 HAP；HarmonyOS 4 及以下可使用 Android APK，但 Android 下载当前也已暂停。
     </div>
 
     <div class="notice">
-      <b>当前为未签名测试构建，不能直接点按安装。</b><br>
-      HAP 不是 APK：手机文件管理器双击 HAP 不会安装。未签名 HAP 只适用于 DevEco 模拟器；真机必须使用华为开发者证书和 Profile 签名后，通过 DevEco Studio 或 <code>hdc install</code> 安装。正式上架包会在华为 AppGallery Connect 完成发布签名后提供。
+      <b>适用人群</b><br>
+      ✅ 有华为开发者账号、会使用 DevEco Studio 的开发者 / 测试者。<br>
+      ❌ 只想安装即用的普通玩家：请等待华为应用市场正式版，或等待 Android 版恢复。
       <br><br>
-      如果手机是 HarmonyOS 4 或更低版本（兼容 Android），请直接安装 <a href="./android.html">EMCL Android APK</a>，不要使用 HAP。
+      <b>为什么不能直接安装？</b><br>
+      HAP 不是 APK：手机文件管理器双击 HAP 不会安装。未签名 HAP 只适用于 DevEco 模拟器；真机必须使用华为开发者证书和 Profile 签名后，通过 DevEco Studio 或 <code>hdc install</code> 安装。正式上架包会在华为 AppGallery Connect 完成发布签名后提供。
     </div>
 
     <p class="lead" style="font-size:12px">下载与启动会记录 IP、设备型号、网络类型和签名标识，用于防止改包重发、统计安装量和排查安装问题，详见 <a href="./privacy.html">隐私政策</a>。</p>
@@ -73,8 +76,8 @@
         <h2>鸿蒙手机 / 平板</h2>
         <p>支持 phone、tablet、2in1 设备。包含 EMCL 宽屏侧栏、资源推荐、版本管理、设置、日志和关于页。</p>
         <div class="meta"><span class="chip">HAP</span><span class="chip">1.0.3</span><span class="chip">未签名</span></div>
-        <span class="btn ghost disabled" aria-disabled="true" title="HarmonyOS 下载暂时关闭">HarmonyOS 下载暂时关闭</span>
-        <span class="btn ghost disabled" aria-disabled="true" title="APP 包需要华为发布签名">APP 包（需华为发布签名）</span>
+        <span class="btn ghost disabled" aria-disabled="true" title="普通用户不提供下载">不提供公开下载</span>
+        <span class="btn ghost disabled" aria-disabled="true" title="APP 包需要华为发布签名">APP 包需华为发布签名</span>
         <div class="hash">SHA256：D78DA7AAFB22192029F14DD0BD3504883D18F2B1B166D65B23C1DD0BF4A687FD</div>
       </article>
 
@@ -90,7 +93,8 @@
         <h2>安装前准备</h2>
         <p>未签名 HAP 只适合开发测试。安装到真机需要华为开发者账号和 DevEco Studio 自动/发布签名。</p>
         <p>正式上架时使用 <b>APP 包</b>，在 AppGallery Connect 创建应用、上传发布证书和 Profile，再提交审核。</p>
-        <a class="btn ghost" href="./download.html">返回普通下载</a>
+        <a class="btn ghost" href="./changelog.html">查看进度 / 路线图</a>
+        <a class="btn ghost" href="./android.html">HarmonyOS 4 及以下：Android 说明</a>
       </article>
     </section>
 
@@ -107,11 +111,11 @@
       <p>命令行安装已签名 HAP：</p>
       <pre style="font-size:11px;background:#0B2B52;color:#EAF3FF;padding:12px;border-radius:8px;overflow:auto"><code>hdc install EMCL-Harmony-1.0.3-signed.hap</code></pre>
       <p>常见错误：<code>9568289 signature verification failed</code> 表示 HAP 未签名或证书不被设备信任；<code>install failed due to grant request permissions failed</code> 通常是签名 Profile 与设备不匹配。这两种情况都需要重新生成华为签名，不能通过修改文件解决。</p>
-      <p>没有 DevEco Studio 或无法完成华为开发者认证的用户，请使用 Android APK 或等待华为应用市场正式版。上架需要开发者实名认证和发布签名。</p>
+      <p>没有 DevEco Studio 或无法完成华为开发者认证的用户，请不要下载 HAP。HarmonyOS 4 及以下的 Android APK 当前暂停下载；请等待华为应用市场正式版，或等 Android 版补齐运行时并恢复。上架需要开发者实名认证和发布签名。</p>
       <a class="btn ghost" href="./guides/index.html">查看使用说明</a>
     </section>
 
-    <div class="footer">EMCL Studio · 鸿蒙版测试构建 · 2026-12-13</div>
+    <div class="footer">EMCL Studio · 鸿蒙版开发者签名指引 · 2026-12-30 · <a href="./changelog.html">更新日志 / 路线图</a></div>
   </main>
 </div>
 <script src="./site-i18n.js?v=1"></script>

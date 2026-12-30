@@ -390,7 +390,7 @@
   .holiday-feature-aprilfools { background:linear-gradient(120deg,#4b3f72,#6b5aa0); }
   .holiday-feature-newyear, .holiday-feature-newyearseve { background:linear-gradient(120deg,#7d1d1d,#b23a2f 55%,#c99a3d); }
   </style>
-  <link rel="stylesheet" href="./site-common.css?v=7">
+  <link rel="stylesheet" href="./site-common.css?v=8">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
 <link rel="icon" type="image/png" href="./assets/emcl-icon.png">
 <link rel="apple-touch-icon" href="./assets/emcl-icon.png">
@@ -407,7 +407,8 @@
       <a href="#features">功能</a>
       <a href="./guides/index.html">说明</a>
       <a href="./download.html">下载</a>
-      <a href="./android.html">Android 版</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./android.html">Android（暂停）</a>
       <a href="./harmony.html">鸿蒙版</a>
       <a href="./announcements.html">公告</a>
       <a href="./toy/">小游戏</a>
@@ -430,17 +431,26 @@
   <main>
     <section class="hero">
       <div>
-        <div class="kicker"><span class="dot"></span> Windows 10 / 11 · 正式版 1.26.26.64</div>
+        <div class="kicker" id="heroKicker"><span class="dot"></span> Windows 10 / 11 · 正式版 1.26.26.67</div>
         <h1>Minecraft Java 日常<br><span>一个启动器完成。</span></h1>
-        <p class="lead">EMCL 把安装游戏、下载资源、登录账户、管理模组与整合包、换皮肤、开本地服务器和检查更新放在同一个界面里。下面按功能说明，不按主题堆图。</p>
+        <p class="lead">EMCL 把安装游戏、下载资源、登录账户、管理模组与整合包、换皮肤、开本地服务器和检查更新放在同一个界面里。Windows 稳定版已发布，macOS / Linux / 旧版 Windows 通道同步开放；Android 下载暂停，鸿蒙仅提供开发者签名指引。</p>
         <div class="actions">
-          <a class="btn" href="./download.html">下载 EMCL <span>↓</span></a>
+          <a class="btn" id="heroPrimary" href="./download.html">下载 EMCL <span>↓</span></a>
           <a class="btn sianh-btn" href="./sianhgheln/">商弦特供版 <span>→</span></a>
           <a class="store-badge ms-store-badge" href="https://apps.microsoft.com/detail/9PHPTWV56WXB" target="_blank" rel="noopener" aria-label="从商店下载 EMCL">
             <span class="ms-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="ms-badge-copy"><small data-i18n="从商店下载">从商店下载</small><b>Microsoft Store</b></span>
           </a>
           <a class="btn ghost" href="#features">查看功能清单</a>
+        </div>
+        <p class="hero-os-note" id="heroOsNote">正在识别你的设备，准备推荐下载…</p>
+        <div class="hero-badges" aria-label="当前状态">
+          <span class="hero-badge ok">Windows 稳定版 1.26.26.67</span>
+          <span class="hero-badge warn">安装包未签名</span>
+          <span class="hero-badge warn">不含 Minecraft 游戏本体</span>
+          <span class="hero-badge pause">Android 下载暂停</span>
+          <span class="hero-badge">HarmonyOS 需开发者签名</span>
+          <a class="hero-badge" href="./changelog.html">更新日志 →</a>
         </div>
         <div class="quick-facts">
           <span class="fact">微软 / 离线 / 第三方登录</span>
@@ -462,6 +472,11 @@
         <a class="index-row" href="#f7"><i>07</i><b>日志与设置</b><span>Java / 内存 / 目录</span></a>
         <a class="index-row" href="#f8"><i>08</i><b>公告与更新</b><span>三通道 / 反馈</span></a>
       </aside>
+    </section>
+
+    <section class="p0-notice" aria-label="下载前必读">
+      <div><span class="p0-icon">!</span><div><b>未签名提醒</b>Windows 安装包目前没有代码签名，SmartScreen 可能提示“未知发布者”；请点“更多信息 → 仍要运行”，或改用 Microsoft Store 版本。</div></div>
+      <div><span class="p0-icon">i</span><div><b>不包含游戏本体</b>EMCL 不包含、不分发 Minecraft 游戏本体；在线游戏需要拥有 Minecraft: Java Edition 的正版账户。</div></div>
     </section>
 
     <section class="memorial-message" id="memorialMessage" hidden aria-label="南京大屠杀死难者国家公祭日">
@@ -640,7 +655,7 @@
     <section class="section">
       <div class="download">
         <div>
-          <b><span>下载 EMCL</span> <span data-i18n-skip>1.26.26.64</span></b>
+          <b><span>下载 EMCL</span> <span data-i18n-skip>1.26.26.67</span></b>
           <span>Windows 10 / 11 x64 · 安装版、Microsoft Store</span>
         </div>
         <div class="actions">
@@ -657,6 +672,7 @@
       <div>© 2026 EMCL Studio · 支持邮箱：EMCLsupport2026@163.com</div>
       <div class="footer-links">
         <a href="./announcements.html">公告</a>
+        <a href="./changelog.html">更新日志 / 路线图</a>
         <a href="./feedback/">反馈</a>
         <a href="./dev/">开发者模式</a>
         <a href="./privacy.html">隐私政策</a>
@@ -685,5 +701,6 @@
 <script src="./site-auto.js?v=13"></script>
 <script src="./site-pivot.js?v=1"></script>
 <script src="./site-common.js?v=20"></script>
+<script src="./site-p0.js?v=1"></script>
 </body>
 </html>

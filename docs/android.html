@@ -3,70 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EMCL Android 内测版下载</title>
-  <link rel="stylesheet" href="./site-common.css?v=7">
+  <title>EMCL Android · 下载暂停</title>
+  <meta name="description" content="EMCL Android 版当前下载暂停：正在补齐完整 Java 运行时、启动链路、登录、Forge/OptiFine、分享导入与正式签名。">
+  <link rel="stylesheet" href="./site-common.css?v=8">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
   <link rel="icon" type="image/png" href="./assets/emcl-icon.png">
   <link rel="apple-touch-icon" href="./assets/emcl-icon.png">
   <style>
     body { margin: 0; background: #F3F8FF; color: #10243A; font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
-    main { max-width: 860px; margin: 0 auto; padding: 56px 22px 72px; }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 22px 72px; }
     .kicker { color: #2F7FD1; font-weight: 800; letter-spacing: 1.5px; font-size: 12px; }
     h1 { font-size: clamp(32px, 6vw, 52px); margin: 14px 0 12px; letter-spacing: -1.5px; }
     h1 span { color: #2F7FD1; }
-    .lead { color: #5A7188; font-size: 16px; line-height: 1.75; max-width: 680px; }
-    .card { margin-top: 28px; background: #fff; border: 1px solid #DCE8F5; border-radius: 20px; padding: 24px; }
+    .lead { color: #5A7188; font-size: 16px; line-height: 1.75; max-width: 700px; }
+    .card { margin-top: 26px; background: #fff; border: 1px solid #DCE8F5; border-radius: 20px; padding: 24px; }
     .card h2 { margin: 0 0 10px; font-size: 20px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; background: #2F7FD1; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; background: #2F7FD1; color: #fff; text-decoration: none; font-weight: 700; padding: 13px 20px; border-radius: 12px; }
     .btn:hover { background: #1B67B8; }
     .btn.ghost { background: #F4F9FF; color: #1B67B8; border: 1px solid #DCE8F5; margin-left: 8px; }
     ul { color: #526B84; line-height: 1.9; padding-left: 20px; }
     code { background: #F1F7FF; padding: 2px 6px; border-radius: 5px; }
     .note { color: #7088A0; font-size: 13px; line-height: 1.7; }
     a { color: #2F7FD1; }
+    .paused { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 14px; border: 1px solid #F0C9C9; background: #FFF6F6; color: #8F2D2D; border-radius: 12px; font-weight: 700; font-size: 14px; }
+    .roadmap { display: grid; gap: 9px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .roadmap li { display: flex; gap: 9px; align-items: flex-start; color: #526B84; line-height: 1.7; }
+    .roadmap b { color: #173B5F; }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 800; background: #FFF1E0; color: #8A5A00; }
+    html[data-theme="dark"] body { background: #081522; color: #EAF2FF; }
+    html[data-theme="dark"] .lead, html[data-theme="dark"] ul, html[data-theme="dark"] .note, html[data-theme="dark"] .roadmap li { color: #A8BBD0; }
+    html[data-theme="dark"] .card { background: #0F2234; border-color: #29445F; }
+    html[data-theme="dark"] .btn.ghost { background: #132A40; color: #9FD2FF; border-color: #29445F; }
   </style>
-<link rel="icon" type="image/png" href="./assets/emcl-icon.png">
-<link rel="apple-touch-icon" href="./assets/emcl-icon.png">
 </head>
 <body>
 <main>
-  <div class="kicker">EMCL ANDROID · 1.3.1</div>
+  <div class="kicker">EMCL ANDROID · 1.3.1 开发构建</div>
   <h1><span>EMCL Android 版</span></h1>
-  <p class="lead">原生 Android Compose 界面。当前为 1.3.1 开发构建，新增节日主页、节日图片选择和本地日期识别。</p>
+  <p class="lead">原生 Android Compose 界面，目标是让移动端也能完成“安装版本 → 启动游戏”。当前版本仍缺少完整 Java 运行时与启动链路，因此 <strong>下载已暂停</strong>；完成 P0 闭环并正式签名后再恢复。</p>
+  <div class="paused">⏸ Android 下载暂停中</div>
 
   <section class="card">
-    <h2>下载安装包</h2>
-    <p class="note">版本 1.3.1 · 约 139.3 MiB · 正式签名 · 内置 PojavLauncher 核心 · 新增节日横幅、节日详情、公祭日黑白样式、节日主页图片和自定义首页背景 · 新增 Fabric API 自动下载、加载器安装入口、Forge + OptiFine 组合下载、模组导入与启用/禁用 · 保留版本安装、微软/第三方账户和启动能力</p>
-    <a class="btn" href="https://github.com/MC-Enderman7810/EMCL-Android/releases/download/android-v1.3.1/EMCL-Android-1.3.1-arm64.apk">下载 APK</a>
-    <a class="btn ghost" href="./download.html">返回全部下载</a>
+    <h2>暂停原因</h2>
+    <p class="note">当前 1.3.1 是开发构建，APK 使用调试签名。它还不能作为普通玩家的日常启动器使用：已安装版本无法可靠启动，登录、Forge/OptiFine 和系统分享导入也尚未打通。</p>
+    <ul class="roadmap">
+      <li><span class="tag">P0</span><div><b>完整 Java 运行时与启动链路</b>：补齐 Android 端 Java 运行时与资源解包，使离线账户能启动原版实例进入主菜单。</div></li>
+      <li><span class="tag">P0</span><div><b>登录</b>：移植微软正版登录与至少一种第三方认证（authlib-injector）。</div></li>
+      <li><span class="tag">P0</span><div><b>Forge / OptiFine</b>：支持主流版本的 Forge 实例与 OptiFine 安装和启动。</div></li>
+      <li><span class="tag">P0</span><div><b>分享 / 打开方式导入</b>：从系统文件管理器选择 .jar 时可选择 EMCL，并导入当前实例 mods。</div></li>
+      <li><span class="tag">P0</span><div><b>正式签名</b>：发布包使用正式签名，不再分发调试签名 APK。</div></li>
+    </ul>
+    <p class="note" style="margin-top:12px">进度与已完成项见 <a href="./changelog.html">更新日志 / 路线图</a>。</p>
   </section>
 
   <section class="card">
-    <h2>安装说明</h2>
+    <h2>现有开发内容</h2>
     <ul>
-      <li>Android 8.0 或更高版本，支持 arm64 和 x86_64 模拟器。</li>
-      <li>首次安装如被系统拦截，请在浏览器/文件管理器中允许“安装未知应用”。</li>
-      <li>打开 EMCL → 版本 → 安装 1.20.1 → 返回首页 → 启动游戏。</li>
-      <li>首次启动会解包 Java 和游戏资源，请保持屏幕常亮并等待。</li>
-      <li>内测版未上架应用商店，正式包名为 <code>com.emcl.launcher</code>。</li>
+      <li>原生 Compose 界面、节日主页、版本安装入口、模组导入与启用/禁用列表。</li>
+      <li>Fabric API 自动下载、加载器安装入口、Forge + OptiFine 组合下载入口。</li>
+      <li>这些入口目前不代表完整启动能力；请以 P0 验收结果为准。</li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>当前限制</h2>
+    <h2>给已经安装旧版 1.3.1 的用户</h2>
     <ul>
-      <li>当前 Android 工程为开发构建，APK 使用调试签名，尚未接入完整 Java 运行时和游戏启动。</li>
-      <li>微软登录、第三方登录、完整 Forge/OptiFine 与拖拽模组导入尚未移植。</li>
-      <li>鸿蒙版请从 <a href="./harmony.html">鸿蒙下载页</a> 获取。</li>
+      <li>旧版保留了调试签名，无法作为正式版升级；请等待新构建，并先备份重要实例与存档。</li>
+      <li>旧版无法启动游戏属于已知限制，不是你的设备问题。</li>
+      <li>安装包不会上架应用商店；正式包名仍为 <code>com.emcl.launcher</code>。</li>
     </ul>
+    <a class="btn ghost" href="./download.html">返回全部平台状态</a>
+    <a class="btn ghost" href="./changelog.html">查看路线图</a>
   </section>
 
-  <p class="note">问题反馈：请附上 EMCL 设置页中的日志或官网反馈入口。</p>
+  <section class="card">
+    <h2>HarmonyOS 用户</h2>
+    <p class="note">HarmonyOS 4 及以下可兼容 Android APK，但 Android 下载当前同样暂停。HarmonyOS 5 / NEXT 需要使用 HAP，且必须由开发者自行签名；普通用户请先阅读 <a href="./harmony.html">鸿蒙签名指引</a>，不要直接安装未签名 HAP。</p>
+  </section>
+
+  <p class="note">问题反馈：请附上 EMCL 设置页中的日志，或使用官网 <a href="./feedback/">反馈入口</a>。</p>
 </main>
 <script src="./site-i18n.js?v=1"></script>
 <script src="./site-en.js?v=9"></script>
 <script src="./site-auto.js?v=13"></script>
 <script src="./site-pivot.js?v=1"></script>
 <script src="./site-common.js?v=20"></script>
+<script src="./site-p0.js?v=1"></script>
 </body>
 </html>

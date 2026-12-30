@@ -175,7 +175,7 @@
     html[data-theme="dark"] .mirror-box { background:rgba(255,255,255,.05); }
     html[data-theme="dark"] .mirror-box select { background:#13243a; color:#eaf3ff; border-color:rgba(255,255,255,.18); }
 </style>
-  <link rel="stylesheet" href="./site-common.css?v=7">
+  <link rel="stylesheet" href="./site-common.css?v=8">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
 <link rel="icon" type="image/png" href="./assets/emcl-icon.png">
 <link rel="apple-touch-icon" href="./assets/emcl-icon.png">
@@ -190,7 +190,8 @@
     <nav>
       <a href="./index.html">首页</a>
       <a class="active" href="./download.html">下载</a>
-      <a href="./android.html">Android 版</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./android.html">Android（暂停）</a>
       <a href="./harmony.html">鸿蒙版</a>
       <a href="./history.html">历史版本</a>
       <a href="./announcements.html">公告</a>
@@ -214,6 +215,11 @@
       </div>
     </section>
 
+    <section class="p0-notice" aria-label="下载前必读">
+      <div><span class="p0-icon">!</span><div><b>未签名提醒</b>Windows 安装包目前没有代码签名，SmartScreen 可能提示“未知发布者”。请点击“更多信息 → 仍要运行”；想避免提示可使用 Microsoft Store 版本。macOS 构建同样未签名。</div></div>
+      <div><span class="p0-icon">i</span><div><b>不包含游戏本体</b>EMCL 不包含、不分发 Minecraft 游戏本体；在线游戏需要拥有 Minecraft: Java Edition 的正版账户。离线账户仅适合单机或离线服务器。</div></div>
+    </section>
+
     <section class="mirror-box" id="mirrorBox" aria-label="Download mirror">
       <span class="mirror-title">Download mirror</span>
       <select id="downloadMirror" aria-label="Download mirror">
@@ -234,6 +240,24 @@
   <a class="os-jump" href="#allPlatforms">查看全部平台 ↓</a>
 </section>
 
+<section class="p0-status-wrap" id="platformStatus" aria-label="平台状态与下载">
+  <h3>平台状态与下载矩阵</h3>
+  <p class="note">先看状态，再选下载。Windows 为主推稳定版；Android 暂停下载；HarmonyOS 仅面向开发者提供签名指引。</p>
+  <table class="p0-status-table">
+    <thead><tr><th>平台</th><th>状态</th><th>推荐给</th><th>入口</th></tr></thead>
+    <tbody>
+      <tr><td>Windows 10 / 11 x64</td><td><span class="p0-pill ok">稳定版 1.26.26.67</span></td><td>大多数玩家</td><td><a href="https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.67/EMCL-Setup-1.26.26.67.exe">下载安装版</a> · <a href="https://apps.microsoft.com/detail/9PHPTWV56WXB" target="_blank" rel="noopener">Microsoft Store</a></td></tr>
+      <tr><td>macOS Intel / Apple Silicon</td><td><span class="p0-pill ok">可用 1.26.26.67</span></td><td>Mac 玩家</td><td><a href="#allPlatforms">选择 Intel / ARM64</a></td></tr>
+      <tr><td>Linux x64</td><td><span class="p0-pill ok">可用 1.26.26.67</span></td><td>Linux / WSL 玩家</td><td><a href="#allPlatforms">AppImage / .deb</a></td></tr>
+      <tr><td>Windows 7 / 8 / 8.1</td><td><span class="p0-pill ok">可用 1.26.26.67</span></td><td>旧版 Windows</td><td><a href="#allPlatforms">Legacy x64 / x86</a></td></tr>
+      <tr><td>Android</td><td><span class="p0-pill pause">下载暂停</span></td><td>等待完整 Java 运行时与正式签名</td><td><a href="./android.html">查看说明</a></td></tr>
+      <tr><td>HarmonyOS / 鸿蒙电脑</td><td><span class="p0-pill warn">需开发者签名</span></td><td>开发者测试；普通用户暂不建议</td><td><a href="./harmony.html">查看签名指引</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<details class="p0-status-wrap" open>
+  <summary style="cursor:pointer;font-weight:800;margin-bottom:8px">各平台详细说明与下载按钮</summary>
 <section class="platform-grid" id="allPlatforms" aria-label="所有平台下载">
   <article class="platform-card" data-platform="windows">
     <div class="platform-head">
@@ -250,6 +274,7 @@
         </a>
     </div>
     <div class="platform-meta">当前版本 1.26.26.67 · x64 · 安装版 / 便携版 / Store</div>
+    <div class="sha-line"><span>安装版 SHA-256</span><code>73750653…E54D5</code><button type="button" data-copy="7375065356B103F5BCF9E4FE4DE1EC7EFCCC5802E049F5C33FAAE28CF72E54D5">复制</button><span>便携版</span><code>8A570FAB…C6C741</code><button type="button" data-copy="8A570FAB0ECDA618C015A3A78ED95F3F79C7C0D18B12D4B5F42E56293EC6C741">复制</button></div>
   </article>
 
   <article class="platform-card" data-platform="mac">
@@ -263,6 +288,7 @@
       <a class="btn ghost" href="https://github.com/MC-Enderman7810/EMCL-macOS/releases/download/platforms-v1/EMCL-1.26.26.67-arm64-mac.zip">Apple Silicon <span class="arrow">↓</span></a>
     </div>
     <div class="platform-meta">ZIP · 临时签名 · 不需要 Apple 开发者账号</div>
+    <div class="sha-line"><span>Intel SHA-256</span><code>02E3D05E…F9CAAE</code><button type="button" data-copy="02e3d05ea9559ff298811d6552c6f16e1f76108b5822d071f3f880c7a5f9caae">复制</button><span>ARM64</span><code>29447E88…B6AF06</code><button type="button" data-copy="29447e887c2887f354ba7fb100ad3e5e7ae1ce15d8cad1491b6ba8b8e1b6af06">复制</button></div>
     <details class="platform-help"><summary>macOS 提示“已损坏”怎么办？</summary><p>这是下载隔离属性导致的，不是文件损坏。把 App 拖到“应用程序”后，在终端执行：</p><code>xattr -dr com.apple.quarantine /Applications/EMCL.app</code><p>然后右键 App → 打开。若仍在下载目录，先执行 <code>xattr -dr com.apple.quarantine ~/Downloads/EMCL.app</code>。</p></details>
   </article>
 
@@ -277,6 +303,7 @@
       <a class="btn ghost" href="https://github.com/MC-Enderman7810/EMCL-macOS/releases/download/platforms-v1/emcl-launcher_1.26.2-6.67_amd64.deb">下载 .deb <span class="arrow">↓</span></a>
     </div>
     <div class="platform-meta">x64 · WSL / 原生 Linux 均可测试</div>
+    <div class="sha-line"><span>AppImage</span><code>E7F8216F…A604B7</code><button type="button" data-copy="e7f8216f59349e83714e74a82d766f9c44f68ffd7ccd055e38b5ea12f2a604b7">复制</button><span>.deb</span><code>DBB7A2D5…4214FB</code><button type="button" data-copy="dbb7a2d576e66e02d0dc0fcdd9838c3459526957aa63e5eabdac301af24214fb">复制</button></div>
   </article>
 
   <article class="platform-card" data-platform="legacy">
@@ -290,6 +317,7 @@
       <a class="btn ghost" href="https://github.com/MC-Enderman7810/EMCL-macOS/releases/download/platforms-v1/EMCL-Legacy-1.26.2-6.67-ia32.exe">32 位旧版 <span class="arrow">↓</span></a>
     </div>
     <div class="platform-meta">Windows 7 SP1 及以上 · 32 / 64 位</div>
+    <div class="sha-line"><span>x64 SHA-256</span><code>41C0E28C…5DDA11D</code><button type="button" data-copy="41c0e28ce38ce721b731b9fca6a2b03b855a6586307cc25c2ec4b0bbe5dda11d">复制</button><span>x86</span><code>6D5E4CC5…7DC2B4</code><button type="button" data-copy="6d5e4cc5eb10dd6e5f9877ca643b61e235d0401db7735294bc51578ba27dc2b4">复制</button></div>
   </article>
 
   <article class="platform-card" data-platform="android">
@@ -297,12 +325,12 @@
       <img class="platform-icon" src="./assets/emcl-icon.png" alt="EMCL">
       <div><div class="tag">Android 1.3.1</div><h2>EMCL Android</h2></div>
     </div>
-    <p>原生 Compose 界面 + Pojav 游戏内核，专属 EMCL 按键。支持微软登录、第三方 Yggdrasil、离线账户和应用内更新。</p>
+    <p>原生 Compose 界面。当前是开发构建：完整 Java 运行时、游戏启动、微软/第三方登录、Forge/OptiFine 与分享导入仍在开发中；下载已暂停，等待新构建与正式签名。</p>
     <div class="platform-actions">
-      <a class="btn" href="https://github.com/MC-Enderman7810/EMCL-Android/releases/download/android-v1.3.1/EMCL-Android-1.3.1-arm64.apk">下载 APK 1.3.1 <span class="arrow">↓</span></a>
+      <span class="btn ghost disabled" aria-disabled="true" title="Android 下载暂停，等待完整运行时与签名">Android 下载暂停</span>
       <a class="btn ghost" href="./android.html">查看 Android 说明 <span class="arrow">→</span></a>
     </div>
-    <div class="platform-meta">Android 8+ · arm64 / x86_64 · 内测版</div>
+    <div class="platform-meta">下载暂停 · 等待完整 Java 运行时、登录与正式签名</div>
   </article>
 
   <article class="platform-card" data-platform="harmony">
@@ -310,14 +338,15 @@
       <img class="platform-icon" src="./assets/emcl-icon.png" alt="EMCL">
       <div><div class="tag">HarmonyOS / 鸿蒙电脑</div><h2>鸿蒙版</h2></div>
     </div>
-    <p>基于 ArkTS / ArkUI 的鸿蒙原生版本，包含手机、平板、2in1 和鸿蒙电脑构建。</p>
+    <p>基于 ArkTS / ArkUI 的鸿蒙原生版本，目前仅面向能自行完成 DevEco 签名的开发者测试。普通用户请勿直接安装未签名 HAP；HarmonyOS 4 及以下可等待 Android APK 恢复下载。</p>
     <div class="platform-actions">
-      <span class="btn ghost disabled" aria-disabled="true" title="HarmonyOS 下载暂时关闭">HarmonyOS 下载暂时关闭</span>
-      <span class="btn ghost disabled" aria-disabled="true">鸿蒙电脑下载暂时关闭</span>
+      <a class="btn ghost" href="./harmony.html">查看签名指引 <span class="arrow">→</span></a>
+      <a class="btn ghost" href="./android.html">HarmonyOS 4 及以下：Android 说明 <span class="arrow">→</span></a>
     </div>
-    <div class="platform-meta">未签名测试包 · 手机不能点按安装 · 需 DevEco 签名 · <a href="./harmony.html">鸿蒙安装说明</a> · 下载会记录 IP 与设备信息（防改包，见隐私政策）</div>
+    <div class="platform-meta">未签名测试包 · 需 DevEco 签名 · 普通用户不建议安装 · 下载会记录 IP 与设备信息（防改包，见隐私政策）</div>
   </article>
 </section>
+</details>
 
 <section class="panel" style="margin-top:16px">
   <h3>国内加速下载</h3>
@@ -366,8 +395,8 @@
   </main>
 
   <footer>
-    <span>© 2026 Ender Game Studios · EMCL</span>
-    <span>与 Mojang Studios、Microsoft 无隶属关系 · <a href="./terms.html">条款</a></span>
+    <span>© 2026 Ender Game Studios · EMCL · <a href="./changelog.html">更新日志 / 路线图</a></span>
+    <span>与 Mojang Studios、Microsoft 无隶属关系 · <a href="./terms.html">条款</a> · <a href="./harmony.html">鸿蒙签名指引</a></span>
   </footer>
 </div>
   <script src="./site-i18n.js?v=1"></script>
@@ -375,6 +404,7 @@
 <script src="./site-auto.js?v=13"></script>
 <script src="./site-pivot.js?v=1"></script>
 <script src="./site-common.js?v=20"></script>
+  <script src="./site-p0.js?v=1"></script>
   <script src="./download-os.js?v=2"></script>
   <script src="./download-mirror.js?v=1"></script>
 </body>
