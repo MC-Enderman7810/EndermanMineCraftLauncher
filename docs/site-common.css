@@ -299,3 +299,16 @@ html[data-theme="dark"] .hero-badge{background:rgba(15,34,52,.7);border-color:#2
 html[data-theme="dark"] .p0-notice .p0-icon{background:#132C45;color:#9FD2FF}
 @media (max-width:760px){.p0-notice{grid-template-columns:1fr}.p0-status-wrap{overflow-x:auto}.p0-status-table{min-width:640px}}
 
+/* Device support cards (P0 cross-platform) */
+.device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.device-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.device-card h3{margin:0;font-size:17px;letter-spacing:-.3px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.device-card .device-os{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--blue);font-weight:800}
+.device-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75}
+.device-card ul{margin:4px 0 0;padding-left:18px;color:var(--text-2);font-size:12px;line-height:1.85}
+.device-card .device-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:10px;font-size:12px;font-weight:700}
+.device-card.muted{background:var(--surface-soft)}
+html[data-theme="dark"] .device-card{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow)}
+html[data-theme="dark"] .device-card.muted{background:var(--surface-soft)}
+@media (max-width:900px){.device-grid{grid-template-columns:1fr}}
+
