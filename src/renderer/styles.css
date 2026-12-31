@@ -1024,3 +1024,18 @@ html[data-theme="dark"] .player-type-card:hover { background: #142f45; border-co
 html[data-theme="dark"] .diagnosis-banner{background:#2A2314;border-color:#5A4A22;color:#F1D9A8}
 html[data-theme="dark"] .diagnosis-copy b{color:#F7DDA8}
 html[data-theme="dark"] .diagnosis-copy span{color:#D8BF91}
+
+/* P1: 启动前预检 */
+.preflight-list{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.preflight-row{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:9px;border:1px solid #F0D3A4;background:#FFF9EE;font-size:11.5px;line-height:1.65}
+.preflight-row b{font-size:12px;color:#5A3D0C}
+.preflight-row span{color:#7A5A20}
+.preflight-row.err{border-color:#F0B4B4;background:#FFF3F3}
+.preflight-row.err b{color:#8B2F2F}
+.preflight-row.err span{color:#9A4A4A}
+html[data-theme="dark"] .preflight-row{background:#2A2314;border-color:#5A4A22}
+html[data-theme="dark"] .preflight-row b{color:#F7DDA8}
+html[data-theme="dark"] .preflight-row span{color:#D8BF91}
+html[data-theme="dark"] .preflight-row.err{background:#2E1A1A;border-color:#6B3434}
+html[data-theme="dark"] .preflight-row.err b{color:#FFB4B4}
+html[data-theme="dark"] .preflight-row.err span{color:#E8A0A0}

@@ -3430,6 +3430,16 @@ async function handleAction(action, el) {
     case 'publish-remote-announcement': await publishRemoteAnnouncement(); break;
     case 'delete-remote-announcement': await deleteRemoteAnnouncement(dataset.id); break;
     case 'refresh-remote-announcements': await refreshRemoteAnnouncements(); break;
+    case 'preflight-continue': {
+      const pending = state.pendingLaunch;
+      state.pendingPreflight = [];
+      closeModal();
+      if (pending) {
+        state.skipPreflightOnce = true;
+        await doLaunch(pending.id, pending.accountId);
+      }
+      break;
+    }
     case 'close-modal': closeModal(); break;
     case 'pick-java': await pickJava(dataset.path); break;
     default: break;
@@ -4131,6 +4141,30 @@ function showOpenGLWarning() {
   });
 }
 
+async function collectPreflight(versionId) {
+  if (!window.EMCLPreflight) return [];
+  let installedIds = null;
+  let javaCandidates = null;
+  try {
+    const list = await api.listInstalled();
+    if (Array.isArray(list)) installedIds = list.map((v) => v.id);
+  } catch { /* 读取失败时不阻止启动 */ }
+  if (!state.config.javaPath) {
+    try {
+      const list = await api.detectJava();
+      if (Array.isArray(list)) javaCandidates = list;
+    } catch { /* 忽略 */ }
+  }
+  return window.EMCLPreflight.check({
+    versionId,
+    installedIds,
+    accountCount: (state.accounts || []).length,
+    javaCandidates,
+    javaPath: state.config.javaPath,
+    maxMemory: Number(state.config.maxMemory || 0)
+  });
+}
+
 async function doLaunch(versionId, accountId, options) {
   if (state.launching || state.gameRunning) return;
   const id = versionId || currentVersionId();
@@ -4172,6 +4206,31 @@ async function doLaunch(versionId, accountId, options) {
     }
     state.skipModCheckOnce = false;
   } catch { /* 兼容性检查失败不阻止启动 */ }
+  try {
+    if (!state.skipPreflightOnce) {
+      const issues = await collectPreflight(id);
+      if (issues.length) {
+        state.pendingLaunch = { id, accountId };
+        state.pendingPreflight = issues;
+        const hasError = issues.some((it) => it.level === 'error');
+        const rows = issues.map((it) =>
+          '<div class="preflight-row ' + (it.level === 'error' ? 'err' : 'warn') + '"><b>' +
+          esc(it.title) + '</b><span>' + esc(it.hint) + '</span></div>').join('');
+        openModal({
+          title: '启动前检查',
+          desc: hasError ? '发现必须先处理的问题，修正后再启动。' : '发现以下提醒，可以继续启动，也建议先处理。',
+          body: '<div class="card preflight-list">' + rows + '</div>',
+          actions: hasError
+            ? [{ label: '打开设置', kind: 'primary', action: 'goto', page: 'settings' },
+              { label: '取消', action: 'close-modal' }]
+            : [{ label: '取消', action: 'close-modal' },
+              { label: '仍然启动', kind: 'primary', action: 'preflight-continue' }]
+        });
+        return;
+      }
+    }
+    state.skipPreflightOnce = false;
+  } catch { /* 预检失败不阻止启动 */ }
   clearTimeout(state.launchWaitTimer);
   state.launchingVersionId = id;
   state.launching = true;
