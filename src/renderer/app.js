@@ -2906,7 +2906,11 @@ async function addNbtTag(path) {
 
 function pageLogs() {
   const lines = state.logLines.length ? state.logLines : state.latestLog ? state.latestLog.split(/\r?\n/).map((text) => ({level:'out',text})) : [];
-  return '<div class="log-workspace"><div class="section-toolbar log-toolbar"><span class="log-file" title="' + esc(state.launchLogFile || '') + '">' +
+  const diagnosis = window.EMCLDiagnose ? window.EMCLDiagnose.diagnoseLines(lines) : null;
+  const diagnosisHtml = diagnosis
+    ? '<div class="diagnosis-banner" role="status"><div class="diagnosis-mark">!</div><div class="diagnosis-copy"><b>' + esc(diagnosis.title) + '</b><span>' + esc(diagnosis.hint) + '</span></div></div>'
+    : '';
+  return '<div class="log-workspace">' + diagnosisHtml + '<div class="section-toolbar log-toolbar"><span class="log-file" title="' + esc(state.launchLogFile || '') + '">' +
     esc(state.launchLogFile || '当前启动日志') + '</span><div class="spacer"></div>' +
     '<button class="btn btn-ghost" data-action="copy-log">复制</button><button class="btn btn-ghost" data-action="refresh-log">刷新</button>' +
     rowMenu('更多', '<button data-action="open-logs">打开日志目录</button><button data-action="open-feedback">提交错误</button>' +
