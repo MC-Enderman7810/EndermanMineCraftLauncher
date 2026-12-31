@@ -6,6 +6,7 @@ const { pathToFileURL } = require('url');
 const fs = require('fs');
 const fsp = fs.promises;
 const crypto = require('crypto');
+const saves = require('./saves');
 
 // Electron 22 (legacy Windows build) ships Node 16 without global fetch.
 if (typeof globalThis.fetch === 'undefined') {
@@ -1345,6 +1346,38 @@ function registerIpc() {
       return { ok: true, changed };
     } catch (e) {
       return { ok: false, error: e.message || '批量操作失败' };
+    }
+  });
+
+  ipcMain.handle('saves:list', async (event, versionId) => {
+    try {
+      return await saves.list(store.getConfig(), versionId);
+    } catch (error) {
+      return { ok: false, error: error.message || String(error) };
+    }
+  });
+
+  ipcMain.handle('saves:backup', async (event, versionId, world) => {
+    try {
+      return await saves.backupWorld(store.getConfig(), versionId, world);
+    } catch (error) {
+      return { ok: false, error: error.message || String(error) };
+    }
+  });
+
+  ipcMain.handle('saves:restore', async (event, versionId, world, file) => {
+    try {
+      return await saves.restoreWorld(store.getConfig(), versionId, world, file);
+    } catch (error) {
+      return { ok: false, error: error.message || String(error) };
+    }
+  });
+
+  ipcMain.handle('saves:remove', async (event, versionId, world, file) => {
+    try {
+      return await saves.removeBackup(store.getConfig(), versionId, world, file);
+    } catch (error) {
+      return { ok: false, error: error.message || String(error) };
     }
   });
 

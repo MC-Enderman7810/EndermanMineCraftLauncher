@@ -2521,7 +2521,8 @@ function pageSettings() {
     '<button class="btn btn-ghost" data-action="import-folder">导入已有游戏</button></div></section>' +
     settingOption('版本隔离', '为每个版本使用独立的模组、存档和配置。', toggle('isolation','版本隔离')) +
     settingOption('启动后最小化', '游戏启动后收起启动器窗口。', toggle('closeAfterLaunch','启动后最小化')) +
-    settingOption('启动日志', '查看游戏输出与错误信息。', '<button class="btn btn-ghost" data-action="goto-logs">查看日志</button>');
+    settingOption('启动日志', '查看游戏输出与错误信息。', '<button class="btn btn-ghost" data-action="goto-logs">查看日志</button>') +
+    settingOption('存档快照', '为当前实例的存档创建快照并支持回滚；回滚前会自动备份当前存档。', '<button class="btn btn-soft" data-action="saves-open">管理存档快照</button>');
   if (section === 'runtime') {
     const javaState = java && java.ok ? 'Java ' + java.major + (java.tooOld ? ' · 需要 ' + java.required : ' · 已就绪') : '未检测到 Java';
     content = '<h2 class="detail-title">Java 与内存</h2><section class="settings-section"><div class="option-row no-rule"><div><div class="option-title">Java 运行时</div>' +
@@ -3430,6 +3431,25 @@ async function handleAction(action, el) {
     case 'publish-remote-announcement': await publishRemoteAnnouncement(); break;
     case 'delete-remote-announcement': await deleteRemoteAnnouncement(dataset.id); break;
     case 'refresh-remote-announcements': await refreshRemoteAnnouncements(); break;
+    case 'saves-open': await openSavesModal(); break;
+    case 'save-backup': {
+      const r = await api.saveBackup(currentVersionId(), dataset.world);
+      if (r && r.ok) toast('已创建快照', 'success'); else toast('备份失败：' + ((r && r.error) || '未知错误'), 'error');
+      await openSavesModal();
+      break;
+    }
+    case 'save-restore': {
+      const r = await api.saveRestore(currentVersionId(), dataset.world, dataset.file);
+      if (r && r.ok) toast('已回滚存档，原存档已自动备份', 'success'); else toast('回滚失败：' + ((r && r.error) || '未知错误'), 'error');
+      await openSavesModal();
+      break;
+    }
+    case 'save-remove': {
+      const r = await api.saveRemove(currentVersionId(), dataset.world, dataset.file);
+      if (r && r.ok) toast('已删除快照'); else toast('删除失败：' + ((r && r.error) || '未知错误'), 'error');
+      await openSavesModal();
+      break;
+    }
     case 'preflight-continue': {
       const pending = state.pendingLaunch;
       state.pendingPreflight = [];
@@ -4801,6 +4821,49 @@ function closeModal() {
   if (target && target.isConnected) target.focus();
   else if (state.page === 'home') document.querySelector('.scene-notices')?.focus();
   state.modalReturnFocus = null;
+}
+
+function saveSize(bytes) {
+  if (!bytes) return '0 KB';
+  if (bytes >= 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+  return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+}
+
+async function openSavesModal() {
+  const versionId = currentVersionId();
+  if (!versionId) { toast('请先安装并选择一个版本', 'error'); return; }
+  let res;
+  try { res = await api.savesList(versionId); } catch (e) { res = { ok: false, error: e.message }; }
+  if (!res || !res.ok) {
+    toast('读取存档失败：' + ((res && res.error) || '未知错误'), 'error');
+    return;
+  }
+  const worlds = res.worlds || [];
+  let body = '';
+  if (!worlds.length) {
+    body = '<div class="card"><div class="inline-note">当前实例还没有存档。进入游戏创建世界后，这里会出现可备份的存档。</div></div>';
+  } else {
+    body = '<div class="saves-list">' + worlds.map((w) => {
+      const backups = w.backups || [];
+      const rows = backups.length
+        ? backups.map((b) => '<div class="save-backup"><span class="save-backup-name">' + esc(b.label) +
+            ' · ' + saveSize(b.size) + '</span><span class="save-backup-actions">' +
+            '<button class="btn btn-ghost btn-sm" data-action="save-restore" data-world="' + esc(w.name) +
+            '" data-file="' + esc(b.file) + '">回滚</button>' +
+            '<button class="btn btn-ghost btn-sm danger-text" data-action="save-remove" data-world="' + esc(w.name) +
+            '" data-file="' + esc(b.file) + '">删除</button></span></div>').join('')
+        : '<div class="save-empty">暂无快照</div>';
+      return '<div class="save-row"><div class="save-row-head"><div><b>' + esc(w.name) + '</b><span>' +
+        backups.length + ' 个快照</span></div><button class="btn btn-soft btn-sm" data-action="save-backup" data-world="' +
+        esc(w.name) + '">立即备份</button></div>' + rows + '</div>';
+    }).join('') + '</div>';
+  }
+  openModal({
+    title: '存档快照与回滚',
+    desc: '当前实例：' + versionId + '。快照保存在实例目录的 emcl-backups/saves 下；回滚前会自动再备份当前存档。',
+    body,
+    actions: [{ label: '关闭', action: 'close-modal' }]
+  });
 }
 
 const PLAYER_TYPES = {

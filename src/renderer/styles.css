@@ -1039,3 +1039,15 @@ html[data-theme="dark"] .preflight-row span{color:#D8BF91}
 html[data-theme="dark"] .preflight-row.err{background:#2E1A1A;border-color:#6B3434}
 html[data-theme="dark"] .preflight-row.err b{color:#FFB4B4}
 html[data-theme="dark"] .preflight-row.err span{color:#E8A0A0}
+/* P1: 存档快照与回滚 */
+.saves-list{display:flex;flex-direction:column;gap:9px;max-height:330px;overflow:auto}
+.save-row{border:1px solid var(--line,#d8e5f2);border-radius:11px;padding:10px 12px;background:#fff}
+html[data-theme="dark"] .save-row{background:#142433;border-color:#2a3d50}
+.save-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.save-row-head b{font-size:12.5px;display:block}
+.save-row-head span{font-size:10px;color:var(--muted,#60758c)}
+.save-backup{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #edf4fb;font-size:11px}
+html[data-theme="dark"] .save-backup{border-top-color:#223445}
+.save-backup-name{color:var(--muted,#60758c);word-break:break-all}
+.save-backup-actions{display:flex;gap:4px;flex-shrink:0}
+.save-empty{font-size:11px;color:var(--muted,#60758c);padding:6px 0 0}
