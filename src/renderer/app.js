@@ -1411,7 +1411,8 @@ function pageServers() {
       (selected.type === 'remote' ? '<details class="text-disclosure"><summary>远程日志</summary><button class="btn btn-ghost btn-sm" data-action="refresh-remote-log">刷新日志</button>' +
         '<pre class="server-console" id="remoteLogBox">' + esc(state.remoteLogText || '尚未读取远程日志') + '</pre></details>' : '');
   }
-  return '<div class="section-toolbar"><span class="section-meta">本地服务端与远程连接</span><div class="spacer"></div>' + advanced + addMenu +
+  return '<div class="section-toolbar"><span class="section-meta">本地服务端与远程连接</span><div class="spacer"></div>' +
+    '<button class="btn btn-ghost" data-action="light-multiplayer">轻量联机</button>' + advanced + addMenu +
     '</div><div class="split-workspace server-workspace">' + list + '<section class="work-detail">' + detail + '</section></div>';
 }
 
@@ -3431,6 +3432,7 @@ async function handleAction(action, el) {
     case 'publish-remote-announcement': await publishRemoteAnnouncement(); break;
     case 'delete-remote-announcement': await deleteRemoteAnnouncement(dataset.id); break;
     case 'refresh-remote-announcements': await refreshRemoteAnnouncements(); break;
+    case 'light-multiplayer': openLightMultiplayerModal(); break;
     case 'saves-open': await openSavesModal(); break;
     case 'save-backup': {
       const r = await api.saveBackup(currentVersionId(), dataset.world);
@@ -4861,6 +4863,28 @@ async function openSavesModal() {
   openModal({
     title: '存档快照与回滚',
     desc: '当前实例：' + versionId + '。快照保存在实例目录的 emcl-backups/saves 下；回滚前会自动再备份当前存档。',
+    body,
+    actions: [{ label: '关闭', action: 'close-modal' }]
+  });
+}
+
+function openLightMultiplayerModal() {
+  const body = '<div class="card"><div class="inline-note">轻量联机不需要租服务器或做端口映射：房主用组网工具创建房间，伙伴加入同一网络后，在游戏里“对局域网开放”即可联机。EMCL 不内置这些工具，也不会上传存档。</div>' +
+    '<div class="light-mp-grid">' +
+    '<div class="light-mp-card"><b>Terracotta（陶瓦联机）</b><span>专为 Minecraft 局域网联机设计：房主创建房间获得房间码，伙伴输入房间码加入，开箱即用。</span>' +
+    '<div class="inline-actions"><button class="btn btn-soft btn-sm" data-action="open-url" data-url="https://burningtnt.github.io/Terracotta/">使用文档</button>' +
+    '<button class="btn btn-ghost btn-sm" data-action="open-url" data-url="https://github.com/burningtnt/Terracotta">GitHub</button></div></div>' +
+    '<div class="light-mp-card"><b>EasyTier</b><span>通用 P2P 组网：房主和伙伴加入同一个虚拟网络，再按虚拟 IP 连接；适合需要自定义网络或跨平台组网的场景。</span>' +
+    '<div class="inline-actions"><button class="btn btn-soft btn-sm" data-action="open-url" data-url="https://easytier.cn">官网</button>' +
+    '<button class="btn btn-ghost btn-sm" data-action="open-url" data-url="https://github.com/EasyTier/EasyTier">GitHub</button></div></div>' +
+    '</div></div>' +
+    '<div class="card"><b>联机步骤</b><ol class="light-mp-steps"><li>房主下载并打开 Terracotta 或 EasyTier，创建房间/网络，把房间码或虚拟 IP 发给伙伴。</li>' +
+    '<li>伙伴加入同一房间/网络。</li><li>房主进入单人世界，按 Esc → 对局域网开放；记下聊天栏里的端口。</li>' +
+    '<li>伙伴进入多人游戏 → 直接连接，输入“房主虚拟 IP:端口”；Terracotta 通常会自动发现局域网世界。</li></ol></div>' +
+    '<div class="card-subtitle">提示：联机前请确认双方 Minecraft 版本和模组一致；公共网络下不要随意分享房间码。本入口只提供工具说明，不代管账号或流量。</div>';
+  openModal({
+    title: '轻量联机（Terracotta / EasyTier）',
+    desc: '不租服务器，也能和伙伴一起玩。',
     body,
     actions: [{ label: '关闭', action: 'close-modal' }]
   });
