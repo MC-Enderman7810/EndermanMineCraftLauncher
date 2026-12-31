@@ -1,14 +1,14 @@
 {
-    "version":  "1.27.00.02",
+    "version":  "1.27.00.03",
     "releaseDate":  "2026-12-31",
     "notes":  [
-                  "服务器页新增“轻量联机”入口：Terracotta / EasyTier 联机步骤与官方链接",
-                  "资源页新增“导出锁文件”：模组/资源包/光影 SHA-256 清单",
-                  "Windows 便携版 1.27.00.02；macOS / Linux / Legacy 通道仍为 1.26.26.67"
+                  "资源页新增“校验锁文件”：比对当前实例与锁文件，报告变更/缺失/额外文件",
+                  "内容更新支持锁定版本：锁定项跳过检查更新，强制更新会被拒绝",
+                  "Windows 便携版 1.27.00.03；macOS / Linux / Legacy 通道仍为 1.26.26.67"
               ],
     "url":  "https://www.emcl.life/download.html",
-    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.02.exe",
-    "sha256":  "813257EFDB75D0CE0EE15CB31A70C81F51AD20817B7297478A8C481F38AB4410",
-    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.02.asar",
-    "asarSha256":  "8E2FFC01222E1D9B74F1C6966F756DBF7D6F1BD712A7491E73B6D791229BCC62"
+    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.03.exe",
+    "sha256":  "AC655A62BC5E261346561504853DC39D7908D39BD9BB388741A0E5F79264A41B",
+    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.03.asar",
+    "asarSha256":  "C315391B09FD654F9316D9D01BC6B548ECD55D84E9149635F74CE209283A3EB6"
 }

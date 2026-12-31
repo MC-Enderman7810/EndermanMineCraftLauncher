@@ -1,6 +1,6 @@
 {
     "name":  "emcl-launcher",
-    "version":  "1.27.00.02",
+    "version":  "1.27.00.03",
     "description":  "EMCL - a blue PCL2-style Minecraft Java launcher for Windows",
     "main":  "src/main/main.js",
     "author":  {
