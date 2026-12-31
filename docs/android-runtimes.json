@@ -1,0 +1,47 @@
+{
+    "schema":  1,
+    "updated":  "2026-12-31",
+    "source":  "EMCL Android internal runtimes",
+    "runtimes":  [
+                     {
+                         "id":  "jre-17",
+                         "name":  "Internal-17",
+                         "javaMajor":  17,
+                         "version":  "655141c7aed79be8db0a7227faa90e88b3b7e021",
+                         "universal":  "jre-17-universal.tar.xz",
+                         "bins":  {
+                                      "x86_64":  "jre-17-bin-x86_64.tar.xz",
+                                      "x86":  "jre-17-bin-x86.tar.xz",
+                                      "arm":  "jre-17-bin-arm.tar.xz",
+                                      "arm64":  "jre-17-bin-arm64.tar.xz"
+                                  },
+                         "sha256":  {
+                                        "jre-17-universal.tar.xz":  "5BA8002F2A0629F1883DF8BECC5229AB5B6F530CF60D1928E29B56E69D6574F3",
+                                        "jre-17-bin-x86.tar.xz":  "76C058D840BE1E2FDE8A947F5CE1BD1CA18611B51A654BE4D95341EBEFC416E8",
+                                        "jre-17-bin-x86_64.tar.xz":  "14EAA4902F4BDE8E7CACE5E3696036DE90122916C497CB4ADCA09F50E0954761",
+                                        "jre-17-bin-arm64.tar.xz":  "4AB3A01A8571BF40241445A68FF398A307093DC31BFCA7DD19ED43A45B2F7A3E",
+                                        "jre-17-bin-arm.tar.xz":  "F28D32BA7E781F1EE1EFE33CCE551A54E05DF637779BDF8F3CEA528071D5CBF2"
+                                    }
+                     },
+                     {
+                         "id":  "jre-21",
+                         "name":  "Internal-21",
+                         "javaMajor":  21,
+                         "version":  "655141c7aed79be8db0a7227faa90e88b3b7e021",
+                         "universal":  "jre-21-universal.tar.xz",
+                         "bins":  {
+                                      "x86_64":  "jre-21-bin-x86_64.tar.xz",
+                                      "x86":  "jre-21-bin-x86.tar.xz",
+                                      "arm":  "jre-21-bin-arm.tar.xz",
+                                      "arm64":  "jre-21-bin-arm64.tar.xz"
+                                  },
+                         "sha256":  {
+                                        "jre-21-bin-arm64.tar.xz":  "FE948068B5FEC393B2B081D2C550F15777BA2829F36AE9931E2B5FDDA2EC087F",
+                                        "jre-21-bin-x86.tar.xz":  "DDB77F5FB27AB62B8A6D316A74AA2752DF7242992F86878D0A86C2D90CA4F288",
+                                        "jre-21-universal.tar.xz":  "FDDFC0B8A8E8B56BE8EFBF3F413AC787A0D7B96D711CB5CB59573076D299A0C7",
+                                        "jre-21-bin-arm.tar.xz":  "C18520EB81D78532F6AF2158D3A574D0BB5923F9A46C3D51B2F1FF1C96BD1E5C",
+                                        "jre-21-bin-x86_64.tar.xz":  "77DE3C0E8A4AB578C2BA177A52BE83A3A2B1AA227CB2D88D90C32B94DD0C8865"
+                                    }
+                     }
+                 ]
+}

@@ -85,6 +85,102 @@ export default {
         );
       }
 
+      // ---- Android: version manifest / version JSON / downloadable Java runtimes ----
+      if (url.pathname === '/api/android/versions' && request.method === 'GET') {
+        const sources = [
+          'https://bmclapi2.bangbang93.com/mc/game/version_manifest_v2.json',
+          'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'
+        ];
+        let manifest = null;
+        for (const src of sources) {
+          try {
+            const r = await fetch(src, { cf: { cacheTtl: 300 } });
+            if (r.ok) { manifest = await r.json(); break; }
+          } catch { /* try next mirror */ }
+        }
+        if (!manifest || !Array.isArray(manifest.versions)) {
+          return json({ ok: false, error: 'version manifest unavailable' }, cors, 502);
+        }
+        return json({
+          ok: true,
+          source: 'api.emcl.life',
+          latest: manifest.latest || {},
+          versions: manifest.versions.map((v) => ({ id: v.id, type: v.type, releaseTime: v.releaseTime, url: v.url || '' }))
+        }, cors, 200, { 'Cache-Control': 'public, max-age=300' });
+      }
+
+      const androidVersion = url.pathname.match(/^\/api\/android\/version\/([^/]+)\/json$/);
+      if (androidVersion && request.method === 'GET') {
+        const id = decodeURIComponent(androidVersion[1]);
+        if (!/^[0-9A-Za-z._-]{1,80}$/.test(id)) {
+          return json({ ok: false, error: 'invalid version id' }, cors, 400);
+        }
+        const urls = [
+          'https://bmclapi2.bangbang93.com/version/' + encodeURIComponent(id) + '/json',
+          'https://piston-meta.mojang.com/v1/packages/' + encodeURIComponent(id) + '/version.json'
+        ];
+        for (const src of urls.slice(0, 1)) {
+          try {
+            const r = await fetch(src, { cf: { cacheTtl: 300 } });
+            if (r.ok) {
+              const text = await r.text();
+              return new Response(text, {
+                status: 200,
+                headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300', ...corsHeaders(cors) }
+              });
+            }
+          } catch { /* fall through */ }
+        }
+        // Fallback: resolve the version URL from the manifest, then fetch the Mojang JSON.
+        try {
+          const m = await fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json', { cf: { cacheTtl: 300 } });
+          if (m.ok) {
+            const mf = await m.json();
+            const entry = (mf.versions || []).find((v) => v.id === id);
+            if (entry && entry.url) {
+              const r = await fetch(entry.url);
+              if (r.ok) {
+                return new Response(await r.text(), {
+                  status: 200,
+                  headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300', ...corsHeaders(cors) }
+                });
+              }
+            }
+          }
+        } catch { /* ignore */ }
+        return json({ ok: false, error: 'version json unavailable' }, cors, 502);
+      }
+
+      if (url.pathname === '/api/android/runtimes' && request.method === 'GET') {
+        try {
+          const r = await fetch('https://www.emcl.life/android-runtimes.json?t=' + Date.now(), { cf: { cacheTtl: 60 } });
+          if (!r.ok) return json({ ok: false, error: 'runtime manifest unavailable' }, cors, 502);
+          const data = await r.json();
+          for (const rt of (data.runtimes || [])) {
+            if (rt.universal) rt.universalUrl = 'https://api.emcl.life/api/android/runtime/' + encodeURIComponent(rt.universal);
+            if (rt.bins) {
+              rt.binUrls = {};
+              for (const [arch, file] of Object.entries(rt.bins)) {
+                rt.binUrls[arch] = 'https://api.emcl.life/api/android/runtime/' + encodeURIComponent(file);
+              }
+            }
+          }
+          data.source = 'api.emcl.life';
+          return json(data, cors);
+        } catch (e) {
+          return json({ ok: false, error: 'runtime manifest unavailable' }, cors, 502);
+        }
+      }
+
+      const androidRuntime = url.pathname.match(/^\/api\/android\/runtime\/([^/]+)$/);
+      if (androidRuntime && request.method === 'GET') {
+        const name = decodeURIComponent(androidRuntime[1]);
+        if (!/^jre-(17|21)-(universal|bin-(arm|arm64|x86|x86_64))\.tar\.xz$/.test(name)) {
+          return json({ ok: false, error: 'invalid runtime file' }, cors, 400);
+        }
+        return Response.redirect('https://www.emcl.life/downloads/android/runtime/' + encodeURIComponent(name), 302);
+      }
+
       if (url.pathname === '/api/health') {
         return json({ ok: true, service: 'emcl-api', time: Date.now() }, cors);
       }
@@ -332,10 +428,10 @@ function corsHeaders(origin) {
   };
 }
 
-function json(data, origin, status = 200) {
+function json(data, origin, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { ...corsHeaders(origin), 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+    headers: { ...corsHeaders(origin), 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extraHeaders }
   });
 }
 
