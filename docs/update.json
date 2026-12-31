@@ -1,15 +1,15 @@
 {
-  "version": "1.26.26.67",
-  "releaseDate": "2026-12-20",
-  "notes": [
-    "新增香港回归纪念日和澳门回归纪念日，分开显示",
-    "补齐 NBT 页面和设置页的 7 种语言翻译",
-    "修复法语、俄语、韩语界面中的混合文本",
-    "包含最新的启动器和多语言修复"
-  ],
-  "url": "https://www.emcl.life/download.html",
-  "downloadUrl": "https://github.com/MC-Enderman7810/EndermanMineCraftLauncher/releases/download/v1.26.26.67/EMCL-Setup-1.26.26.67.exe",
-  "sha256": "7375065356B103F5BCF9E4FE4DE1EC7EFCCC5802E049F5C33FAAE28CF72E54D5",
-  "asarUrl": "https://www.emcl.life/downloads/updates/app-1.26.26.67.asar",
-  "asarSha256": "93296D5BA4C1FEE16F54D3EB8E9782C3E155F4726AD34FB731E604AD5DAB120E"
+    "version":  "1.27.00.00",
+    "releaseDate":  "2026-12-31",
+    "notes":  [
+                  "日志页新增启动诊断归因：Java 版本、缺失依赖、Forge/OptiFine 冲突、OpenGL、登录失效、内存不足",
+                  "官网补齐 macOS / Linux 设备支持与各平台功能说明",
+                  "Android 1.4.0 候选在模拟器通过离线启动 1.20.1 主菜单，下载仍暂停",
+                  "Windows 便携版 1.27.00.00；macOS / Linux / Legacy 通道仍为 1.26.26.67"
+              ],
+    "url":  "https://www.emcl.life/download.html",
+    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.00.exe",
+    "sha256":  "FC28F28280F731105449B7BDFC617C55D262B715781F607558FE710CAAA6E1B5",
+    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.00.asar",
+    "asarSha256":  "4AD080A33911579ECB7C3CAB337CDD387AB9E76A77FB72CB512075E45D49E1C7"
 }

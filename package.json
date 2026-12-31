@@ -1,92 +1,92 @@
 {
-  "name": "emcl-launcher",
-  "version": "1.26.26.67",
-  "description": "EMCL - a blue PCL2-style Minecraft Java launcher for Windows",
-  "main": "src/main/main.js",
-  "author": {
-    "name": "EMCL",
-    "email": "EMCLsupport2026@163.com"
-  },
-  "license": "MIT",
-  "private": true,
-  "scripts": {
-    "start": "electron .",
-    "test:feedback": "node --test test/feedback.test.js",
-    "dist": "electron-builder --win portable --x64",
-    "pack": "electron-builder --win dir --x64",
-    "postpack": "node scripts/patch-version.js",
-    "dist:linux": "electron-builder --linux AppImage deb --x64",
-    "dist:mac": "electron-builder --mac zip --x64",
-    "dist:legacy": "electron-builder --win portable --ia32 --config electron-builder.legacy.json"
-  },
-  "dependencies": {
-    "adm-zip": "^0.5.16",
-    "prismarine-nbt": "^2.8.0"
-  },
-  "devDependencies": {
-    "electron": "^38.0.0",
-    "electron-builder": "^26.0.12"
-  },
-  "build": {
-    "appId": "com.emcl.launcher",
-    "productName": "EMCL",
-    "electronVersion": "38.8.6",
-    "electronDist": "cache-electron/dist",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "src/**/*",
-      "assets/**/*",
-      "package.json",
-      "channel.json",
-      "!**/*.map"
-    ],
-    "asar": true,
-    "npmRebuild": false,
-    "win": {
-      "target": [
-        {
-          "target": "dir",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "assets/icon.ico"
-    },
-    "appx": {
-      "applicationId": "EMCL",
-      "identityName": "EnderGameStudios.EMCL",
-      "publisher": "CN=A14D6601-52B6-48FA-AD8F-75C965406CE4",
-      "publisherDisplayName": "Ender Game Studios",
-      "displayName": "EMCL",
-      "backgroundColor": "#2F7FD1",
-      "showNameOnTiles": true,
-      "customManifestPath": "AppxManifest.xml"
-    },
-    "linux": {
-      "target": [
-        "AppImage",
-        "deb"
-      ],
-      "icon": "assets/icon.png",
-      "category": "Game",
-      "maintainer": "EMCL <EMCLsupport2026@163.com>"
-    },
-    "mac": {
-      "target": [
-        "zip"
-      ],
-      "icon": "assets/icon.png",
-      "category": "public.app-category.games"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "include": "build/installer.nsh"
-    }
-  }
+    "name":  "emcl-launcher",
+    "version":  "1.27.00.00",
+    "description":  "EMCL - a blue PCL2-style Minecraft Java launcher for Windows",
+    "main":  "src/main/main.js",
+    "author":  {
+                   "name":  "EMCL",
+                   "email":  "EMCLsupport2026@163.com"
+               },
+    "license":  "MIT",
+    "private":  true,
+    "scripts":  {
+                    "start":  "electron .",
+                    "test:feedback":  "node --test test/feedback.test.js",
+                    "dist":  "electron-builder --win portable --x64",
+                    "pack":  "electron-builder --win dir --x64",
+                    "postpack":  "node scripts/patch-version.js",
+                    "dist:linux":  "electron-builder --linux AppImage deb --x64",
+                    "dist:mac":  "electron-builder --mac zip --x64",
+                    "dist:legacy":  "electron-builder --win portable --ia32 --config electron-builder.legacy.json"
+                },
+    "dependencies":  {
+                         "adm-zip":  "^0.5.16",
+                         "prismarine-nbt":  "^2.8.0"
+                     },
+    "devDependencies":  {
+                            "electron":  "^38.0.0",
+                            "electron-builder":  "^26.0.12"
+                        },
+    "build":  {
+                  "appId":  "com.emcl.launcher",
+                  "productName":  "EMCL",
+                  "electronVersion":  "38.8.6",
+                  "electronDist":  "cache-electron/dist",
+                  "directories":  {
+                                      "output":  "dist"
+                                  },
+                  "files":  [
+                                "src/**/*",
+                                "assets/**/*",
+                                "package.json",
+                                "channel.json",
+                                "!**/*.map"
+                            ],
+                  "asar":  true,
+                  "npmRebuild":  false,
+                  "win":  {
+                              "target":  [
+                                             {
+                                                 "target":  "dir",
+                                                 "arch":  [
+                                                              "x64"
+                                                          ]
+                                             }
+                                         ],
+                              "icon":  "assets/icon.ico"
+                          },
+                  "appx":  {
+                               "applicationId":  "EMCL",
+                               "identityName":  "EnderGameStudios.EMCL",
+                               "publisher":  "CN=A14D6601-52B6-48FA-AD8F-75C965406CE4",
+                               "publisherDisplayName":  "Ender Game Studios",
+                               "displayName":  "EMCL",
+                               "backgroundColor":  "#2F7FD1",
+                               "showNameOnTiles":  true,
+                               "customManifestPath":  "AppxManifest.xml"
+                           },
+                  "linux":  {
+                                "target":  [
+                                               "AppImage",
+                                               "deb"
+                                           ],
+                                "icon":  "assets/icon.png",
+                                "category":  "Game",
+                                "maintainer":  "EMCL \u003cEMCLsupport2026@163.com\u003e"
+                            },
+                  "mac":  {
+                              "target":  [
+                                             "zip"
+                                         ],
+                              "icon":  "assets/icon.png",
+                              "category":  "public.app-category.games"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "include":  "build/installer.nsh"
+                           }
+              }
 }
