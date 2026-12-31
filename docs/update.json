@@ -1,14 +1,14 @@
 {
-    "version":  "1.27.00.05",
+    "version":  "1.27.00.06",
     "releaseDate":  "2026-12-31",
     "notes":  [
-                  "本地内容列表显示锁文件一致性：锁文件一致 / 不一致 / 未在锁文件",
-                  "修复内容锁定文件名与信任标识类型映射",
-                  "Windows 便携版 1.27.00.05；macOS / Linux / Legacy 通道仍为 1.26.26.67"
+                  "新增共享设计令牌：启动器与官网统一品牌色、状态色、圆角与字体",
+                  "官网 28 个页面接入 design-tokens.css",
+                  "Windows 便携版 1.27.00.06；macOS / Linux / Legacy 通道仍为 1.26.26.67"
               ],
     "url":  "https://www.emcl.life/download.html",
-    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.05.exe",
-    "sha256":  "5A94E5472ACDDEC3364719646348628568629753E52FB3C143251BB12733F366",
-    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.05.asar",
-    "asarSha256":  "F573A4D2932C9C69AA5C291EE93C84DEEA446EB3D9698A4CF3B4EEBCA534A1AF"
+    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.06.exe",
+    "sha256":  "EC10F72D3118A9F74B01F26563327D416282C0082D3F3DDA219B6088E5B6A5B7",
+    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.06.asar",
+    "asarSha256":  "B2A7D560016026822A7C80E81772C893BFCE1EABBB531E4BEE4AC551D759217D"
 }
