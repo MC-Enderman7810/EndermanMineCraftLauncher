@@ -1,15 +1,14 @@
 {
-    "version":  "1.27.00.01",
+    "version":  "1.27.00.02",
     "releaseDate":  "2026-12-31",
     "notes":  [
-                  "启动前预检：版本、账户、内存、Java 检查，可继续或打开设置",
-                  "存档快照与回滚：设置 → 游戏 → 管理存档快照，回滚前自动备份",
-                  "使用指南支持上一篇/下一篇线性阅读与使用说明搜索",
-                  "Windows 便携版 1.27.00.01；macOS / Linux / Legacy 通道仍为 1.26.26.67"
+                  "服务器页新增“轻量联机”入口：Terracotta / EasyTier 联机步骤与官方链接",
+                  "资源页新增“导出锁文件”：模组/资源包/光影 SHA-256 清单",
+                  "Windows 便携版 1.27.00.02；macOS / Linux / Legacy 通道仍为 1.26.26.67"
               ],
     "url":  "https://www.emcl.life/download.html",
-    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.01.exe",
-    "sha256":  "A269FB1D0322FEA5E4FAE2EFA8BB007874D464585DA3626428168F535AA7ADFC",
-    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.01.asar",
-    "asarSha256":  "97ECB7A93E93431E0C6F25E5318E99CA1A6BF5B209D4D7B7C25AF3F8C2E63095"
+    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.02.exe",
+    "sha256":  "813257EFDB75D0CE0EE15CB31A70C81F51AD20817B7297478A8C481F38AB4410",
+    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.02.asar",
+    "asarSha256":  "8E2FFC01222E1D9B74F1C6966F756DBF7D6F1BD712A7491E73B6D791229BCC62"
 }
