@@ -8,6 +8,7 @@ const fsp = fs.promises;
 const crypto = require('crypto');
 const saves = require('./saves');
 const lockfile = require('./lockfile');
+const contentLocks = require('./content-locks');
 
 // Electron 22 (legacy Windows build) ships Node 16 without global fetch.
 if (typeof globalThis.fetch === 'undefined') {
@@ -1162,6 +1163,22 @@ function registerIpc() {
     }
   });
 
+  ipcMain.handle('content:locks', async (event, versionId) => {
+    try {
+      return await contentLocks.listLocks(store.getConfig(), versionId);
+    } catch (e) {
+      return { ok: false, error: e.message || String(e) };
+    }
+  });
+
+  ipcMain.handle('content:setLock', async (event, versionId, kind, file, locked) => {
+    try {
+      return await contentLocks.setLock(store.getConfig(), versionId, kind, file, !!locked);
+    } catch (e) {
+      return { ok: false, error: e.message || String(e) };
+    }
+  });
+
   ipcMain.handle('content:checkUpdates', async (event, versionId) => {
     try {
       const config = store.getConfig();
@@ -1172,12 +1189,18 @@ function registerIpc() {
       const gameVersion = ver ? (ver.mcVersion || vid) : vid;
       const loader = ver ? String(ver.loader || '').toLowerCase() : '';
       const candidates = [];
+      const locks = await contentLocks.readLocks(config, vid);
+      const locked = [];
       let scanned = 0;
       let errors = 0;
       for (const kind of ['mod', 'shader', 'resourcepack']) {
         const data = await content.list(kind, config, vid);
         for (const file of (data.files || [])) {
           if (file.isDir || scanned >= 60) continue;
+          if (contentLocks.isLocked(locks, kind, file.name)) {
+            locked.push({ kind, file: file.name });
+            continue;
+          }
           scanned += 1;
           try {
             const buffer = await fsp.readFile(file.path);
@@ -1217,7 +1240,7 @@ function registerIpc() {
         }
       });
       const items = results.filter(Boolean);
-      return { ok: true, items, scanned, errors };
+      return { ok: true, items, scanned, errors, locked };
     } catch (e) {
       return { ok: false, error: e.message || '检查内容更新失败' };
     }
@@ -1231,6 +1254,10 @@ function registerIpc() {
     const oldPath = data.filePath;
     const backup = oldPath + '.emcl-before-update';
     try {
+      const locks = await contentLocks.readLocks(store.getConfig(), vid);
+      if (contentLocks.isLocked(locks, kind, oldPath ? path.basename(oldPath) : '')) {
+        throw new Error('该内容已锁定版本，请先解锁后再更新');
+      }
       if (!oldPath || !await exists(oldPath)) throw new Error('原文件不存在');
       const project = await modrinth.getProject(data.projectId);
       await fsp.rename(oldPath, backup);

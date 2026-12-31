@@ -49,6 +49,7 @@ const state = {
   contentUpdatesLoading: false,
   contentUpdatesError: '',
   contentUpdatesKey: '',
+  contentUpdatesLocked: [],
   modsData: null,
   modsLoading: false,
   modsError: '',
@@ -1009,9 +1010,18 @@ function contentUpdatesBlock() {
       '<article class="content-update-row"><div class="content-update-main"><b>' + esc(item.file.name) + '</b>' +
       '<small>' + esc(item.project.title) + ' · ' + esc(item.kind === 'mod' ? '模组' : item.kind === 'shader' ? '光影' : '资源包') + '</small>' +
       '<span>' + esc(item.current.version) + ' → ' + esc(item.latest.version) + '</span></div>' +
+      '<button class="btn btn-ghost btn-sm" data-action="toggle-content-lock" data-kind="' + esc(item.kind) +
+      '" data-file="' + esc(item.file.name) + '" data-locked="1" title="锁定当前版本，检查更新时跳过">锁定</button>' +
       '<button class="btn btn-soft btn-sm" data-action="update-content" data-kind="' + esc(item.kind) + '"' +
       ' data-project="' + esc(item.project.project_id) + '" data-target="' + esc(item.latest.id) + '"' +
       ' data-file="' + esc(item.file.path) + '" data-version="' + esc(state.resourceVersionId || currentVersionId()) + '">更新</button></article>').join('') + '</div>';
+  }
+  const locked = state.contentUpdatesLocked || [];
+  if (locked.length) {
+    html += '<div class="content-locked"><div class="card-subtitle">已锁定版本（检查更新时跳过）</div>' +
+      locked.map((it) => '<div class="content-locked-row"><span>' + esc(it.kind === 'mod' ? '模组' : it.kind === 'shader' ? '光影' : '资源包') +
+        '：' + esc(it.file) + '</span><button class="btn btn-ghost btn-sm" data-action="toggle-content-lock" data-kind="' +
+        esc(it.kind) + '" data-file="' + esc(it.file) + '" data-locked="0">解锁</button></div>').join('') + '</div>';
   }
   return html + '</section>';
 }
@@ -1097,6 +1107,7 @@ async function checkContentUpdates() {
     const res = await api.checkContentUpdates(vid);
     if (!res.ok) throw new Error(res.error || '检查更新失败');
     state.contentUpdates = res.items || [];
+    state.contentUpdatesLocked = res.locked || [];
     state.contentUpdatesKey = vid;
     if (res.errors) toast('有 ' + res.errors + ' 个文件检查失败，其余已完成', 'info');
   } catch (e) {
@@ -3237,6 +3248,15 @@ async function handleAction(action, el) {
       break;
     }
     case 'check-content-updates': await checkContentUpdates(); break;
+    case 'toggle-content-lock': {
+      const vid = state.resourceVersionId || currentVersionId();
+      const wantLock = dataset.locked === '1';
+      const r = await api.setContentLock(vid, dataset.kind, dataset.file, wantLock);
+      if (!r || !r.ok) { toast('操作失败：' + ((r && r.error) || '未知错误'), 'error'); break; }
+      toast(wantLock ? '已锁定当前版本，检查更新时会跳过' : '已解除版本锁定', 'success');
+      await checkContentUpdates();
+      break;
+    }
     case 'update-content': await runContentUpdate(dataset); break;
     case 'account-mode': accountMode = dataset.value || 'microsoft'; state.accountAdding = true; accountError = ''; render(); break;
     case 'login-offline': await loginOffline(); break;

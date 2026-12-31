@@ -1060,3 +1060,7 @@ html[data-theme="dark"] .save-backup{border-top-color:#223445}
 html[data-theme="dark"] .light-mp-card{background:#142433;border-color:#2a3d50}
 html[data-theme="dark"] .light-mp-steps{color:#b9cada}
 @media(max-width:600px){.light-mp-grid{grid-template-columns:1fr}}
+/* P1: 模组版本锁定 */
+.content-locked{margin-top:10px;border-top:1px solid var(--line,#d8e5f2);padding-top:8px}
+.content-locked-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:11.5px;color:var(--muted,#60758c)}
+.content-locked-row span{word-break:break-all}
