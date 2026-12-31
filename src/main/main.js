@@ -1205,8 +1205,8 @@ function registerIpc() {
         const data = await content.list(kind, config, vid);
         for (const file of (data.files || [])) {
           if (file.isDir || scanned >= 60) continue;
-          if (contentLocks.isLocked(locks, kind, file.name)) {
-            locked.push({ kind, file: file.name });
+          if (contentLocks.isLocked(locks, kind, file.filename || file.name)) {
+            locked.push({ kind, file: file.filename || file.name });
             continue;
           }
           scanned += 1;

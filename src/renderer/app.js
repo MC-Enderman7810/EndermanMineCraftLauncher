@@ -1012,7 +1012,7 @@ function contentUpdatesBlock() {
       '<small>' + esc(item.project.title) + ' · ' + esc(item.kind === 'mod' ? '模组' : item.kind === 'shader' ? '光影' : '资源包') + '</small>' +
       '<span>' + esc(item.current.version) + ' → ' + esc(item.latest.version) + '</span></div>' +
       '<button class="btn btn-ghost btn-sm" data-action="toggle-content-lock" data-kind="' + esc(item.kind) +
-      '" data-file="' + esc(item.file.name) + '" data-locked="1" title="锁定当前版本，检查更新时跳过">锁定</button>' +
+      '" data-file="' + esc(item.file.filename || item.file.name) + '" data-locked="1" title="锁定当前版本，检查更新时跳过">锁定</button>' +
       '<button class="btn btn-soft btn-sm" data-action="update-content" data-kind="' + esc(item.kind) + '"' +
       ' data-project="' + esc(item.project.project_id) + '" data-target="' + esc(item.latest.id) + '"' +
       ' data-file="' + esc(item.file.path) + '" data-version="' + esc(state.resourceVersionId || currentVersionId()) + '">更新</button></article>').join('') + '</div>';
@@ -1346,7 +1346,8 @@ async function installRecommendation(slug) {
 function contentTrustBadge(kind, name) {
   const trust = state.contentTrust;
   if (!trust) return '';
-  const item = trust.map && trust.map[kind + ':' + name];
+  const trustKind = kind === 'mod' ? 'mods' : kind === 'shader' ? 'shaderpacks' : kind === 'resourcepack' ? 'resourcepacks' : kind;
+  const item = trust.map && trust.map[trustKind + ':' + name];
   if (!item) return '';
   if (item.status === 'verified') return '<span class="trust-badge ok" title="与实例锁文件 SHA-256 一致">锁文件一致</span>';
   if (item.status === 'changed') return '<span class="trust-badge warn" title="文件内容与实例锁文件不一致">与锁文件不一致</span>';
@@ -1363,7 +1364,7 @@ function resourceInstalled(kindLabel) {
     (files.length ? '<table class="data-table"><thead><tr><th>名称</th><th>大小</th><th>状态</th><th class="align-right">操作</th></tr></thead><tbody>' +
       files.map((f) => '<tr><td><strong>' + esc(f.name) + '</strong><span class="cell-detail">' + esc(f.filename) +
         (f.world ? ' · ' + esc(f.world) : '') + '</span></td><td>' + bytes(f.size) + '</td><td>' + (f.isDir ? '目录' : f.enabled ? '已启用' : '已禁用') +
-        (!f.isDir ? ' ' + contentTrustBadge(state.resourceKind, f.name) : '') + '</td>' +
+        (!f.isDir ? ' ' + contentTrustBadge(state.resourceKind, f.filename || f.name) : '') + '</td>' +
         '<td><div class="table-actions">' + (!f.isDir ? '<button class="btn btn-ghost btn-sm" data-action="toggle-content" data-kind="' + state.resourceKind +
         '" data-path="' + esc(f.path) + '" data-enabled="' + (f.enabled ? '0' : '1') + '">' + (f.enabled ? '禁用' : '启用') + '</button>' : '') +
         '<button class="btn btn-ghost btn-sm danger-text" data-action="remove-content" data-kind="' + state.resourceKind + '" data-path="' + esc(f.path) +
