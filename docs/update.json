@@ -1,14 +1,14 @@
 {
-    "version":  "1.27.00.06",
+    "version":  "1.27.00.07",
     "releaseDate":  "2026-12-31",
     "notes":  [
-                  "新增共享设计令牌：启动器与官网统一品牌色、状态色、圆角与字体",
-                  "官网 28 个页面接入 design-tokens.css",
-                  "Windows 便携版 1.27.00.06；macOS / Linux / Legacy 通道仍为 1.26.26.67"
+                  "版本页新增“模板”：原版生存 / 模组整合 / 服务器服主 / 资源创作四个预设",
+                  "一键配置玩家类型、内存、GC、版本隔离并跳转对应页面",
+                  "Windows 便携版 1.27.00.07；macOS / Linux / Legacy 通道仍为 1.26.26.67"
               ],
     "url":  "https://www.emcl.life/download.html",
-    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.06.exe",
-    "sha256":  "EC10F72D3118A9F74B01F26563327D416282C0082D3F3DDA219B6088E5B6A5B7",
-    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.06.asar",
-    "asarSha256":  "B2A7D560016026822A7C80E81772C893BFCE1EABBB531E4BEE4AC551D759217D"
+    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.07.exe",
+    "sha256":  "5CF2720B14DEAD12F71B35205F4E2F0C8D053DCACD52C1F7A3448E8E491572D7",
+    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.07.asar",
+    "asarSha256":  "E457DB8C3585702090F940E10E5B357796A352146830575FBCC61BF0FC12F16F"
 }
