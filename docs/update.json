@@ -1,15 +1,15 @@
 {
-    "version":  "1.27.00.00",
+    "version":  "1.27.00.01",
     "releaseDate":  "2026-12-31",
     "notes":  [
-                  "日志页新增启动诊断归因：Java 版本、缺失依赖、Forge/OptiFine 冲突、OpenGL、登录失效、内存不足",
-                  "官网补齐 macOS / Linux 设备支持与各平台功能说明",
-                  "Android 1.4.0 候选在模拟器通过离线启动 1.20.1 主菜单，下载仍暂停",
-                  "Windows 便携版 1.27.00.00；macOS / Linux / Legacy 通道仍为 1.26.26.67"
+                  "启动前预检：版本、账户、内存、Java 检查，可继续或打开设置",
+                  "存档快照与回滚：设置 → 游戏 → 管理存档快照，回滚前自动备份",
+                  "使用指南支持上一篇/下一篇线性阅读与使用说明搜索",
+                  "Windows 便携版 1.27.00.01；macOS / Linux / Legacy 通道仍为 1.26.26.67"
               ],
     "url":  "https://www.emcl.life/download.html",
-    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.00.exe",
-    "sha256":  "FC28F28280F731105449B7BDFC617C55D262B715781F607558FE710CAAA6E1B5",
-    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.00.asar",
-    "asarSha256":  "4AD080A33911579ECB7C3CAB337CDD387AB9E76A77FB72CB512075E45D49E1C7"
+    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.01.exe",
+    "sha256":  "A269FB1D0322FEA5E4FAE2EFA8BB007874D464585DA3626428168F535AA7ADFC",
+    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.01.asar",
+    "asarSha256":  "97ECB7A93E93431E0C6F25E5318E99CA1A6BF5B209D4D7B7C25AF3F8C2E63095"
 }
