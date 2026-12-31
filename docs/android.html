@@ -38,39 +38,41 @@
 </head>
 <body>
 <main>
-  <div class="kicker">EMCL ANDROID · 1.3.1 开发构建</div>
+  <div class="kicker">EMCL ANDROID · 1.4.0 候选构建</div>
   <h1><span>EMCL Android 版</span></h1>
-  <p class="lead">原生 Android Compose 界面，目标是让移动端也能完成“安装版本 → 启动游戏”。当前版本仍缺少完整 Java 运行时与启动链路，因此 <strong>下载已暂停</strong>；完成 P0 闭环并正式签名后再恢复。</p>
+  <p class="lead">原生 Android Compose 界面，目标是让移动端也能完成“安装版本 → 启动游戏”。1.4.0 已打包完整 Java 运行时资源、加入系统分享/打开 .jar 导入，并使用正式发布证书签名；但仍需真机验证启动、登录和 Forge/OptiFine 后才恢复下载。</p>
   <div class="paused">⏸ Android 下载暂停中</div>
 
   <section class="card">
     <h2>暂停原因</h2>
-    <p class="note">当前 1.3.1 是开发构建，APK 使用调试签名。它还不能作为普通玩家的日常启动器使用：已安装版本无法可靠启动，登录、Forge/OptiFine 和系统分享导入也尚未打通。</p>
+    <p class="note">1.3.1 及更早版本使用调试签名，且未打包完整 Java 运行时资源；1.4.0 候选包已改为正式发布证书签名，并打包 JRE 资源。但真机启动、微软/第三方登录和 Forge/OptiFine 尚未完成验收，因此仍不开放下载。</p>
     <ul class="roadmap">
-      <li><span class="tag">P0</span><div><b>完整 Java 运行时与启动链路</b>：补齐 Android 端 Java 运行时与资源解包，使离线账户能启动原版实例进入主菜单。</div></li>
-      <li><span class="tag">P0</span><div><b>登录</b>：移植微软正版登录与至少一种第三方认证（authlib-injector）。</div></li>
-      <li><span class="tag">P0</span><div><b>Forge / OptiFine</b>：支持主流版本的 Forge 实例与 OptiFine 安装和启动。</div></li>
-      <li><span class="tag">P0</span><div><b>分享 / 打开方式导入</b>：从系统文件管理器选择 .jar 时可选择 EMCL，并导入当前实例 mods。</div></li>
-      <li><span class="tag">P0</span><div><b>正式签名</b>：发布包使用正式签名，不再分发调试签名 APK。</div></li>
+      <li><span class="tag">P0</span><div><b>完整 Java 运行时与启动链路</b>：1.4.0 已打包 JRE 资源并保留 Pojav 启动桥接；<strong>待真机验收</strong>（离线账户进入原版主菜单）。</div></li>
+      <li><span class="tag">P0</span><div><b>登录</b>：已有微软登录与第三方认证桥接；<strong>待真机验收</strong>（会话保持）。</div></li>
+      <li><span class="tag">P0</span><div><b>Forge / OptiFine</b>：已有安装入口与组合下载；<strong>待真机验收</strong>（安装并启动）。</div></li>
+      <li><span class="tag">P0</span><div><b>分享 / 打开方式导入</b>：已在 1.4.0 实现 VIEW / SEND intent，接收 .jar 到 mods 目录；<strong>待真机验收</strong>。</div></li>
+      <li><span class="tag">P0</span><div><b>正式签名</b>：1.4.0 候选包已使用 EMCL release 证书签名（SHA-256 de35eb8f…6afc41）；未上传公开 Release。</div></li>
     </ul>
     <p class="note" style="margin-top:12px">进度与已完成项见 <a href="./changelog.html">更新日志 / 路线图</a>。</p>
   </section>
 
   <section class="card">
-    <h2>现有开发内容</h2>
+    <h2>1.4.0 候选构建新增</h2>
     <ul>
-      <li>原生 Compose 界面、节日主页、版本安装入口、模组导入与启用/禁用列表。</li>
-      <li>Fabric API 自动下载、加载器安装入口、Forge + OptiFine 组合下载入口。</li>
-      <li>这些入口目前不代表完整启动能力；请以 P0 验收结果为准。</li>
+      <li>APK 打包完整 JRE 资源（jre / jre-21 / jre-new）与 Pojav 启动桥接。</li>
+      <li>系统“打开方式”和“分享”接收 .jar：导入到 <code>.minecraft/mods</code>，同名文件自动编号，失败给出提示。</li>
+      <li>使用 EMCL 正式发布证书签名，版本名 1.4.0，versionCode 2026123101。</li>
+      <li>保留 Compose 界面、节日主页、版本安装、模组列表、Fabric API 与 Forge/OptiFine 入口。</li>
+      <li>以上仍需真机验收；当前不提供下载，也未创建公开 Release。</li>
     </ul>
   </section>
 
   <section class="card">
     <h2>给已经安装旧版 1.3.1 的用户</h2>
     <ul>
-      <li>旧版保留了调试签名，无法作为正式版升级；请等待新构建，并先备份重要实例与存档。</li>
-      <li>旧版无法启动游戏属于已知限制，不是你的设备问题。</li>
-      <li>安装包不会上架应用商店；正式包名仍为 <code>com.emcl.launcher</code>。</li>
+      <li>旧版使用调试签名，无法直接升级到 1.4.0 正式签名包；请等待新构建，并先备份重要实例与存档。</li>
+      <li>旧版未打包完整运行时，启动失败属于已知限制，不是你的设备问题。</li>
+      <li>安装包不会上架应用商店；包名仍为 <code>com.emcl.launcher</code>。</li>
     </ul>
     <a class="btn ghost" href="./download.html">返回全部平台状态</a>
     <a class="btn ghost" href="./changelog.html">查看路线图</a>
