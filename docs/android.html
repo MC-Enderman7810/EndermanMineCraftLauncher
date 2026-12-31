@@ -48,7 +48,7 @@
     <p class="note">1.3.1 及更早版本使用调试签名，且未打包完整 Java 运行时资源；1.4.0 候选包已改为正式发布证书签名，并打包 JRE 资源。但真机启动、微软/第三方登录和 Forge/OptiFine 尚未完成验收，因此仍不开放下载。</p>
     <ul class="roadmap">
       <li><span class="tag">P0</span><div><b>完整 Java 运行时与启动链路</b>：API 35 模拟器 + 离线账户 + 1.20.1 + 资源对象 3600/3600，<strong>正常进入主菜单</strong>（Internal-17、LWJGL/OpenAL）；真机待验收。</div></li>
-      <li><span class="tag">P0</span><div><b>登录</b>：已有微软登录与第三方认证桥接；<strong>待真机验收</strong>（会话保持）。</div></li>
+      <li><span class="tag">P0</span><div><b>登录</b>：微软登录已能打开 Microsoft 账号页；第三方（LittleSkin / 自定义 Yggdrasil）入口存在；<strong>真实账号 OAuth、会话保持与启动仍在验证</strong>。</div></li>
       <li><span class="tag">P0</span><div><b>Forge / OptiFine</b>：已有安装入口与组合下载；<strong>待真机验收</strong>（安装并启动）。</div></li>
       <li><span class="tag">P0</span><div><b>分享 / 打开方式导入</b>：已在 1.4.0 实现 VIEW / SEND intent，接收 .jar 到 mods 目录；<strong>待真机验收</strong>。</div></li>
       <li><span class="tag">P0</span><div><b>正式签名</b>：1.4.0 候选包已使用 EMCL release 证书签名（SHA-256 de35eb8f…6afc41）；未上传公开 Release。</div></li>
