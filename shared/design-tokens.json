@@ -1,0 +1,11 @@
+{
+  "brand": "#2F7FD1",
+  "brandStrong": "#2368AE",
+  "brandSoft": "#E9F2FC",
+  "green": "#1F9D62",
+  "orange": "#D9891B",
+  "red": "#D84B4B",
+  "radius": "14px",
+  "radiusSmall": "10px",
+  "font": "\"Microsoft YaHei UI\", \"HarmonyOS Sans SC\", \"Segoe UI\", system-ui, sans-serif"
+}

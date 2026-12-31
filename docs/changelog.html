@@ -44,7 +44,8 @@
     html[data-theme="dark"] .pill { background:#132A40; border-color:#29445F; color:#B9CCE0; }
     @media (max-width:760px) { .grid { grid-template-columns:1fr; } header { flex-direction:column; align-items:flex-start; } }
   </style>
-  <link rel="stylesheet" href="./site-common.css?v=9">
+  <link rel="stylesheet" href="design-tokens.css?v=1">
+<link rel="stylesheet" href="./site-common.css?v=9">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="icon" type="image/png" href="./assets/emcl-icon.png">
   <link rel="apple-touch-icon" href="./assets/emcl-icon.png">
@@ -240,7 +241,7 @@
           <li>实例模板：待做。</li>
           <li><b>模组来源与完整性信任标识</b>：本地模组/资源包/光影列表显示“锁文件一致 / 与锁文件不一致 / 未在锁文件”标识，用于确认文件是否与导出的实例锁文件一致（已进主分支并实测，待下一版本发布）。</li>
           <li>官网下载 SHA-256、线性指南与 FAQ 搜索：已加入下载校验、指南上一篇/下一篇导航与使用说明搜索（2026-12-31 录入）。</li>
-          <li>官网与启动器共享设计令牌。</li>
+          <li><b>设计令牌</b>：新增 `shared/design-tokens.json` 与 `npm run sync:tokens`，生成启动器与官网共用的 `design-tokens.css`；品牌色、状态色、圆角、字体在两端统一（已接入并实测，待下一版本发布）。</li>
         </ul>
       </div>
     </div>

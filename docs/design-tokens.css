@@ -1,0 +1,12 @@
+/* 由 shared/design-tokens.json 生成，请勿手改；运行 npm run sync:tokens 更新。 */
+:root {
+  --emcl-brand: #2F7FD1;
+  --emcl-brand-strong: #2368AE;
+  --emcl-brand-soft: #E9F2FC;
+  --emcl-green: #1F9D62;
+  --emcl-orange: #D9891B;
+  --emcl-red: #D84B4B;
+  --emcl-radius: 14px;
+  --emcl-radius-small: 10px;
+  --emcl-font: "Microsoft YaHei UI", "HarmonyOS Sans SC", "Segoe UI", system-ui, sans-serif;
+}
