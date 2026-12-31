@@ -49,7 +49,7 @@
     <ul class="roadmap">
       <li><span class="tag">P0</span><div><b>完整 Java 运行时与启动链路</b>：API 35 模拟器 + 离线账户 + 1.20.1 + 资源对象 3600/3600，<strong>正常进入主菜单</strong>（Internal-17、LWJGL/OpenAL）；真机待验收。</div></li>
       <li><span class="tag">P0</span><div><b>登录</b>：微软登录已能打开 Microsoft 账号页；第三方（LittleSkin / 自定义 Yggdrasil）入口存在；<strong>真实账号 OAuth、会话保持与启动仍在验证</strong>。</div></li>
-      <li><span class="tag">P0</span><div><b>Forge / OptiFine</b>：Forge `1.20.1-47.4.5` 已在模拟器进入主菜单；OptiFine I6 / I5 均因 `Base resource not found` 崩溃（混淆基类只在 `client-slim.jar`，Pojav 的 Forge 类路径未含 slim），<strong>OptiFine 仍未通过</strong>。</div></li>
+      <li><span class="tag">P0</span><div><b>Forge / OptiFine</b>：Forge `1.20.1-47.4.5` 已在模拟器进入主菜单；OptiFine I6/I5 因缺 `client-slim.jar` 基类失败，直接把 slim 加入 Forge 类路径又触发模块包冲突（`Modules client and minecraft export package net.minecraft.server to module forge`）；<strong>OptiFine 仍未通过，Forge 已恢复</strong>。</div></li>
       <li><span class="tag">P0</span><div><b>分享 / 打开方式导入</b>：已在 1.4.0 实现 VIEW / SEND intent，接收 .jar 到 mods 目录；<strong>待真机验收</strong>。</div></li>
       <li><span class="tag">P0</span><div><b>正式签名</b>：1.4.0 候选包已使用 EMCL release 证书签名（SHA-256 de35eb8f…6afc41）；未上传公开 Release。</div></li>
     </ul>
