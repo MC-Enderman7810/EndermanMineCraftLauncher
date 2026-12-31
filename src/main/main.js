@@ -7,6 +7,7 @@ const fs = require('fs');
 const fsp = fs.promises;
 const crypto = require('crypto');
 const saves = require('./saves');
+const lockfile = require('./lockfile');
 
 // Electron 22 (legacy Windows build) ships Node 16 without global fetch.
 if (typeof globalThis.fetch === 'undefined') {
@@ -1383,40 +1384,26 @@ function registerIpc() {
 
   ipcMain.handle('instance:lockfile', async (event, versionId) => {
     try {
-      const config = store.getConfig();
-      const vid = versionId || config.lastVersionId;
-      if (!vid) throw new Error('请先选择一个版本');
-      const inst = instanceDir(config, vid);
-      const installed = await scanInstalled(config.gameDir);
-      const ver = installed.find((v) => v.id === vid);
-      const hashDir = async (dir) => {
-        const out = [];
-        let names = [];
-        try { names = await fsp.readdir(dir); } catch { return out; }
-        for (const name of names.sort()) {
-          const full = path.join(dir, name);
-          try {
-            const st = await fsp.stat(full);
-            if (!st.isFile()) continue;
-            out.push({ file: name, size: st.size, sha256: crypto.createHash('sha256').update(await fsp.readFile(full)).digest('hex') });
-          } catch { /* ignore */ }
-        }
-        return out;
-      };
-      const data = {
-        format: 'emcl-instance-lock',
-        version: 1,
-        createdAt: new Date().toISOString(),
-        versionId: vid,
-        gameVersion: ver ? (ver.mcVersion || vid) : vid,
-        loader: ver ? (ver.loader || 'vanilla') : 'vanilla',
-        mods: await hashDir(path.join(inst, 'mods')),
-        resourcepacks: await hashDir(path.join(inst, 'resourcepacks')),
-        shaderpacks: await hashDir(path.join(inst, 'shaderpacks'))
-      };
-      const file = path.join(inst, 'emcl-lock-' + String(vid).replace(/[^A-Za-z0-9._-]/g, '_') + '.json');
-      await fsp.writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
-      return { ok: true, file, data };
+      return await lockfile.exportLock(store.getConfig(), versionId);
+    } catch (error) {
+      return { ok: false, error: error.message || String(error) };
+    }
+  });
+
+  ipcMain.handle('instance:verifyLock', async (event, versionId, filePath) => {
+    try {
+      let file = filePath || '';
+      if (!file) {
+        const win = BrowserWindow.fromWebContents(event.sender);
+        const picked = await dialog.showOpenDialog(win, {
+          title: '选择实例锁文件',
+          filters: [{ name: 'EMCL 实例锁文件', extensions: ['json'] }],
+          properties: ['openFile']
+        });
+        if (picked.canceled || !picked.filePaths || !picked.filePaths[0]) return { ok: false, canceled: true };
+        file = picked.filePaths[0];
+      }
+      return await lockfile.verifyLock(store.getConfig(), versionId, file);
     } catch (error) {
       return { ok: false, error: error.message || String(error) };
     }

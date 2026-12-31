@@ -979,6 +979,7 @@ function pageResources() {
       '<button class="btn btn-ghost btn-sm" data-action="check-content-updates"' + (state.contentUpdatesLoading ? ' disabled' : '') + '>' + (state.contentUpdatesLoading ? '检查中…' : '检查更新') + '</button>' +
       '<button class="btn btn-ghost btn-sm" data-action="refresh-content">刷新本地</button>' +
       '<button class="btn btn-ghost btn-sm" data-action="export-lock" title="导出当前实例的模组/资源包/光影 SHA-256 清单">导出锁文件</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="verify-lock" title="用锁文件校验当前实例是否一致">校验锁文件</button>' +
       (isDeveloper() ? rowMenu('更多', '<button data-action="cf-key-manager">CurseForge 密钥管理</button>') : '') + '</div></div>' +
     categoryRecommendBlock(state.resourceKind, vid, gv, ld) +
     '<div class="resource-source-links">其他来源：' +
@@ -3439,6 +3440,30 @@ async function handleAction(action, el) {
       const r = await api.exportLock(versionId);
       if (r && r.ok) toast('锁文件已导出：' + r.file, 'success');
       else toast('导出失败：' + ((r && r.error) || '未知错误'), 'error');
+      break;
+    }
+    case 'verify-lock': {
+      const versionId = currentVersionId();
+      if (!versionId) { toast('请先选择版本', 'error'); break; }
+      const r = await api.verifyLock(versionId);
+      if (!r || r.canceled) break;
+      if (!r.ok) { toast('校验失败：' + ((r && r.error) || '未知错误'), 'error'); break; }
+      const s = r.summary || { changed: 0, missing: 0, extra: 0 };
+      if (!s.changed && !s.missing && !s.extra) {
+        toast('锁文件与当前实例一致', 'success');
+        break;
+      }
+      const group = (title, items, cls) => !items.length ? '' : '<div class="preflight-row ' + cls + '"><b>' + title + '（' + items.length + '）</b><span>' +
+        items.map((it) => esc(it.label + '：' + it.file)).join('<br>') + '</span></div>';
+      openModal({
+        title: '锁文件校验结果',
+        desc: '与锁文件相比，当前实例存在以下差异；请确认是预期的模组/资源包变更。',
+        body: '<div class="card preflight-list">' +
+          group('文件内容变化', r.changed || [], 'warn') +
+          group('缺失文件', r.missing || [], 'err') +
+          group('额外文件', r.extra || [], 'warn') + '</div>',
+        actions: [{ label: '关闭', action: 'close-modal' }]
+      });
       break;
     }
     case 'light-multiplayer': openLightMultiplayerModal(); break;
