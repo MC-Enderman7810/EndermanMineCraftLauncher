@@ -1381,6 +1381,47 @@ function registerIpc() {
     }
   });
 
+  ipcMain.handle('instance:lockfile', async (event, versionId) => {
+    try {
+      const config = store.getConfig();
+      const vid = versionId || config.lastVersionId;
+      if (!vid) throw new Error('请先选择一个版本');
+      const inst = instanceDir(config, vid);
+      const installed = await scanInstalled(config.gameDir);
+      const ver = installed.find((v) => v.id === vid);
+      const hashDir = async (dir) => {
+        const out = [];
+        let names = [];
+        try { names = await fsp.readdir(dir); } catch { return out; }
+        for (const name of names.sort()) {
+          const full = path.join(dir, name);
+          try {
+            const st = await fsp.stat(full);
+            if (!st.isFile()) continue;
+            out.push({ file: name, size: st.size, sha256: crypto.createHash('sha256').update(await fsp.readFile(full)).digest('hex') });
+          } catch { /* ignore */ }
+        }
+        return out;
+      };
+      const data = {
+        format: 'emcl-instance-lock',
+        version: 1,
+        createdAt: new Date().toISOString(),
+        versionId: vid,
+        gameVersion: ver ? (ver.mcVersion || vid) : vid,
+        loader: ver ? (ver.loader || 'vanilla') : 'vanilla',
+        mods: await hashDir(path.join(inst, 'mods')),
+        resourcepacks: await hashDir(path.join(inst, 'resourcepacks')),
+        shaderpacks: await hashDir(path.join(inst, 'shaderpacks'))
+      };
+      const file = path.join(inst, 'emcl-lock-' + String(vid).replace(/[^A-Za-z0-9._-]/g, '_') + '.json');
+      await fsp.writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
+      return { ok: true, file, data };
+    } catch (error) {
+      return { ok: false, error: error.message || String(error) };
+    }
+  });
+
   ipcMain.handle('content:worlds', async (event, versionId) => {
     try {
       return { ok: true, worlds: await content.worlds(store.getConfig(), versionId) };

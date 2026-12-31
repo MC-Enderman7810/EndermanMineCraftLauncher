@@ -978,6 +978,7 @@ function pageResources() {
       '<div class="spacer"></div><button class="btn btn-ghost btn-sm" data-action="import-local-content">导入本地</button>' +
       '<button class="btn btn-ghost btn-sm" data-action="check-content-updates"' + (state.contentUpdatesLoading ? ' disabled' : '') + '>' + (state.contentUpdatesLoading ? '检查中…' : '检查更新') + '</button>' +
       '<button class="btn btn-ghost btn-sm" data-action="refresh-content">刷新本地</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="export-lock" title="导出当前实例的模组/资源包/光影 SHA-256 清单">导出锁文件</button>' +
       (isDeveloper() ? rowMenu('更多', '<button data-action="cf-key-manager">CurseForge 密钥管理</button>') : '') + '</div></div>' +
     categoryRecommendBlock(state.resourceKind, vid, gv, ld) +
     '<div class="resource-source-links">其他来源：' +
@@ -3432,6 +3433,14 @@ async function handleAction(action, el) {
     case 'publish-remote-announcement': await publishRemoteAnnouncement(); break;
     case 'delete-remote-announcement': await deleteRemoteAnnouncement(dataset.id); break;
     case 'refresh-remote-announcements': await refreshRemoteAnnouncements(); break;
+    case 'export-lock': {
+      const versionId = currentVersionId();
+      if (!versionId) { toast('请先选择版本', 'error'); break; }
+      const r = await api.exportLock(versionId);
+      if (r && r.ok) toast('锁文件已导出：' + r.file, 'success');
+      else toast('导出失败：' + ((r && r.error) || '未知错误'), 'error');
+      break;
+    }
     case 'light-multiplayer': openLightMultiplayerModal(); break;
     case 'saves-open': await openSavesModal(); break;
     case 'save-backup': {

@@ -85,6 +85,7 @@ contextBridge.exposeInMainWorld('emcl', {
   saveBackup: (versionId, world) => ipcRenderer.invoke('saves:backup', versionId, world),
   saveRestore: (versionId, world, file) => ipcRenderer.invoke('saves:restore', versionId, world, file),
   saveRemove: (versionId, world, file) => ipcRenderer.invoke('saves:remove', versionId, world, file),
+  exportLock: (versionId) => ipcRenderer.invoke('instance:lockfile', versionId),
   toggleContent: (kind, filePath, enabled) => ipcRenderer.invoke('content:toggle', kind, filePath, enabled),
   removeContent: (kind, filePath) => ipcRenderer.invoke('content:remove', kind, filePath),
 
