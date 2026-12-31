@@ -192,7 +192,7 @@
       <a href="./index.html">首页</a>
       <a class="active" href="./download.html">下载</a>
       <a href="./changelog.html">更新日志</a>
-      <a href="./android.html">Android（暂停）</a>
+      <a href="./android.html">Android 1.4.1</a>
       <a href="./harmony.html">鸿蒙版</a>
       <a href="./history.html">历史版本</a>
       <a href="./announcements.html">公告</a>
@@ -243,7 +243,7 @@
 
 <section class="p0-status-wrap" id="platformStatus" aria-label="平台状态与下载">
   <h3>平台状态与下载矩阵</h3>
-  <p class="note">先看状态，再选下载。Windows 为主推稳定版；Android 暂停下载；HarmonyOS 仅面向开发者提供签名指引。</p>
+  <p class="note">先看状态，再选下载。Windows 为主推稳定版；Android 1.4.1 已开放下载；HarmonyOS 仅面向开发者提供签名指引。</p>
   <table class="p0-status-table">
     <thead><tr><th>平台</th><th>状态</th><th>推荐给</th><th>入口</th></tr></thead>
     <tbody>
@@ -251,7 +251,7 @@
       <tr><td>macOS Intel / Apple Silicon</td><td><span class="p0-pill ok">可用 1.26.26.67</span></td><td>Mac 玩家</td><td><a href="#allPlatforms">选择 Intel / ARM64</a></td></tr>
       <tr><td>Linux x64</td><td><span class="p0-pill ok">可用 1.26.26.67</span></td><td>Linux / WSL 玩家</td><td><a href="#allPlatforms">AppImage / .deb</a></td></tr>
       <tr><td>Windows 7 / 8 / 8.1</td><td><span class="p0-pill ok">可用 1.26.26.67</span></td><td>旧版 Windows</td><td><a href="#allPlatforms">Legacy x64 / x86</a></td></tr>
-      <tr><td>Android</td><td><span class="p0-pill pause">下载暂停</span></td><td>等待完整 Java 运行时与正式签名</td><td><a href="./android.html">查看说明</a></td></tr>
+      <tr><td>Android</td><td><span class="p0-pill ok">1.4.1 可下载</span></td><td>arm64，约 60MB；Java 运行时按需下载</td><td><a href="./android.html">查看说明</a></td></tr>
       <tr><td>HarmonyOS / 鸿蒙电脑</td><td><span class="p0-pill warn">需开发者签名</span></td><td>开发者测试；普通用户暂不建议</td><td><a href="./harmony.html">查看签名指引</a></td></tr>
     </tbody>
   </table>
@@ -323,14 +323,14 @@
   <article class="platform-card" data-platform="android">
     <div class="platform-head">
       <img class="platform-icon" src="./assets/emcl-icon.png" alt="EMCL">
-      <div><div class="tag">Android 1.4.0 候选</div><h2>EMCL Android</h2></div>
+      <div><div class="tag">Android 1.4.1</div><h2>EMCL Android</h2></div>
     </div>
-    <p>1.4.0 候选包已打包完整 JRE、支持系统分享/打开 .jar 导入，并使用正式发布证书签名；API 35 模拟器已用离线账户启动 1.20.1 并正常进入主菜单。真机、登录和 Forge/OptiFine 验收尚未完成，下载继续暂停。</p>
+    <p>1.4.1 直连 api.emcl.life，支持下载 Java 17 / 21 运行时、多账户、多版本管理与 Forge + OptiFine；APK 约 60MB，使用正式发布证书签名。</p>
     <div class="platform-actions">
-      <span class="btn ghost disabled" aria-disabled="true" title="Android 下载暂停，等待真机验收">Android 下载暂停</span>
+      <a class="btn" href="./downloads/android/EMCL-Android-1.4.1-arm64.apk">下载 Android 1.4.1（arm64） <span class="arrow">↓</span></a>
       <a class="btn ghost" href="./android.html">查看 Android 说明 <span class="arrow">→</span></a>
     </div>
-    <div class="platform-meta">下载暂停 · 1.4.0 候选：模拟器主菜单通过，待真机/登录/Forge 验收</div>
+    <div class="platform-meta">arm64 · 约 60MB · 正式签名 · SHA-256 6FE0EACC…E2683A</div>
   </article>
 
   <article class="platform-card" data-platform="harmony">

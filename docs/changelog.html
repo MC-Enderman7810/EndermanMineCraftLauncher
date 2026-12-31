@@ -58,7 +58,7 @@
       <a href="./index.html">首页</a>
       <a href="./download.html">下载</a>
       <a href="./changelog.html">更新日志</a>
-      <a href="./android.html">Android（暂停）</a>
+      <a href="./android.html">Android 1.4.1</a>
       <a href="./harmony.html">鸿蒙签名指引</a>
       <a href="./announcements.html">公告</a>
       <a href="./feedback/">反馈</a>
@@ -72,9 +72,24 @@
       <span class="pill ok">Windows 稳定版 1.27.00.07</span>
       <span class="pill ok">macOS / Linux / Legacy 1.26.26.67</span>
       <span class="pill warn">安装包未签名</span>
-      <span class="pill pause">Android 下载暂停</span>
+      <span class="pill ok">Android 1.4.1 已发布</span>
       <span class="pill warn">HarmonyOS 仅开发者签名</span>
     </div>
+
+    <h2 class="section-title">Android 更新</h2>
+
+    <article class="item" id="android-1-4-1">
+      <div class="meta"><span class="tag">Android</span><b>1.4.1</b><span>2026-12-31</span></div>
+      <h2>手机版直连 API、按需运行时与多账户</h2>
+      <ul>
+        <li><b>直连 api.emcl.life</b>：版本清单、版本 JSON、运行时清单/下载和更新检查优先走官方 API，失败回退 BMCLAPI / 官网静态文件。</li>
+        <li><b>下载 Java 运行时</b>：设置页可下载 Java 17 / Java 21，首次启动或安装版本时自动下载；APK 从约 143MB 降到约 60MB。</li>
+        <li><b>多账户</b>：离线、微软、第三方 Yggdrasil 账户可同时保存、切换和删除；启动时使用选中账户。</li>
+        <li><b>多版本</b>：版本页从 API 获取 936 个 Mojang 版本，可安装/切换/删除多个版本。</li>
+        <li>下载：<a href="./downloads/android/EMCL-Android-1.4.1-arm64.apk">EMCL-Android-1.4.1-arm64.apk</a>（约 60MB，arm64，正式签名）</li>
+      </ul>
+      <div class="links"><a href="./android.html">Android 1.4.1 说明</a><a href="./download.html">下载页</a></div>
+    </article>
 
     <h2 class="section-title">稳定版更新</h2>
 
@@ -207,7 +222,7 @@
       <div class="card">
         <h3>移动端</h3>
         <ul>
-          <li><b>Android 下载暂停</b>：1.4.0 候选包已打包完整 JRE、分享/打开 .jar 导入与正式签名；模拟器已通过离线 1.20.1、Forge 1.20.1、Forge + OptiFine 1.20.1 主菜单、分享导入与第三方 Yggdrasil 登录联调；真实账号、真机与真实文件管理器 UI 验收尚未完成，暂不公开下载。</li>
+          <li><b>Android 1.4.1</b>：直连 api.emcl.life（版本清单/版本 JSON/Java 运行时/更新检查）；支持 Java 17 / 21 按需下载、多账户（离线/微软/第三方）、多版本管理；APK 约 60MB 正式签名，下载已开放。真机真实账号登录仍待验证。</li>
           <li><b>HarmonyOS</b>：HAP 需要开发者自行签名，普通用户请勿直接安装；华为应用市场正式上架尚未开始。</li>
           <li><b>Android 旧版 1.3.1</b> 为调试签名且未打包完整运行时，不能直接升级到 1.4.0，请先备份实例和存档。</li>
         </ul>

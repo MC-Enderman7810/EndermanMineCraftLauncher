@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EMCL Android · 下载暂停</title>
-  <meta name="description" content="EMCL Android 版当前下载暂停：正在补齐完整 Java 运行时、启动链路、登录、Forge/OptiFine、分享导入与正式签名。">
+  <title>EMCL Android · 1.4.1 下载</title>
+  <meta name="description" content="EMCL Android 1.4.1：直连 api.emcl.life，支持下载 Java 17 / 21 运行时、多账户、多版本管理与 Forge + OptiFine。">
   <link rel="stylesheet" href="design-tokens.css?v=1">
 <link rel="stylesheet" href="./site-common.css?v=9">
   <script>try{var t=localStorage.getItem('emcl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('emcl-lang')||'zh-CN';document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}</script>
@@ -39,43 +39,39 @@
 </head>
 <body>
 <main>
-  <div class="kicker">EMCL ANDROID · 1.4.0 候选构建</div>
+  <div class="kicker">EMCL ANDROID · 1.4.1</div>
   <h1><span>EMCL Android 版</span></h1>
-  <p class="lead">原生 Android Compose 界面，目标是让移动端也能完成“安装版本 → 启动游戏”。1.4.0 已打包完整 Java 运行时资源、加入系统分享/打开 .jar 导入，并使用正式发布证书签名；API 35 模拟器已通过离线 1.20.1、Forge 1.20.1、Forge + OptiFine 主菜单与分享导入，仍需真机与真实账号登录验收后才恢复下载。</p>
-  <div class="paused">⏸ Android 下载暂停中</div>
+  <p class="lead">原生 Android Compose 界面，让移动端也能完成“安装版本 → 下载运行时 → 启动游戏”。1.4.1 直连 <code>api.emcl.life</code>：版本清单、版本 JSON、Java 运行时下载与更新检查均走官方 API；APK 从约 143MB 缩小到约 60MB，并把 Java 17 / Java 21 改为按需下载。</p>
+  <p><a class="btn" href="./downloads/android/EMCL-Android-1.4.1-arm64.apk">下载 EMCL Android 1.4.1（arm64，约 60MB）<span class="arrow">↓</span></a></p>
+  <div class="platform-meta">版本 1.4.1 · arm64-v8a · 正式签名 · SHA-256 6FE0EACC…E2683A</div>
 
   <section class="card">
-    <h2>暂停原因</h2>
-    <p class="note">1.3.1 及更早版本使用调试签名，且未打包完整 Java 运行时资源；1.4.0 候选包已改为正式发布证书签名，并打包 JRE 资源。但真机启动、微软/第三方登录和 Forge/OptiFine 尚未完成验收，因此仍不开放下载。</p>
+    <h2>1.4.1 新增</h2>
+    <ul>
+      <li><b>直连 api.emcl.life</b>：版本清单、版本 JSON、运行时清单/下载与更新检查优先走 <code>api.emcl.life</code>；接口不可用时自动回退 BMCLAPI / www 静态文件。</li>
+      <li><b>下载 Java 运行时</b>：设置页新增“Java 运行时下载”，可安装 Java 17 / Java 21；首次启动对应版本或首次安装版本时自动下载。Java 8 仍内置在 APK 中。</li>
+      <li><b>多账户</b>：可同时保存离线、微软、第三方 Yggdrasil 账户，在设置页切换、删除；启动游戏时使用当前选中的账户。</li>
+      <li><b>多版本管理</b>：版本页从 api.emcl.life 获取 Mojang 全量清单（936 个版本），支持安装多个版本、切换当前版本与删除。</li>
+      <li><b>微软登录修复</b>：Xbox Live <code>RpsTicket</code> 补 <code>d=</code> 前缀、token 请求改 <code>redirect_uri</code>，并按阶段显示失败原因；待真机复测。</li>
+      <li>保留 1.4.0 的：离线 1.20.1 主菜单、Forge 1.20.1、Forge + OptiFine 1.20.1、分享/打开方式导入 .jar、正式签名。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>已验证 / 待验证</h2>
     <ul class="roadmap">
-      <li><span class="tag">P0</span><div><b>完整 Java 运行时与启动链路</b>：API 35 模拟器 + 离线账户 + 1.20.1 + 资源对象 3600/3600，<strong>正常进入主菜单</strong>（Internal-17、LWJGL/OpenAL）；真机待验收。</div></li>
-      <li><span class="tag">P0</span><div><b>登录</b>：微软登录页与返回路径已验证；第三方 Yggdrasil 用本地 mock 服务完成“登录 → authlib-injector → Forge 主菜单”联调（HTTP 明文已放行）；真机微软登录出现 `Bad Request`，已修复 Xbox Live `RpsTicket` 的 `d=` 前缀与 token `redirect_uri` 并重新打包，<strong>待真机复测；真实 LittleSkin 账号仍待验证</strong>。</div></li>
-      <li><span class="tag">P0</span><div><b>Forge / OptiFine</b>：Forge `1.20.1-47.4.5` 与 <b>Forge + OptiFine HD U I6</b> 均已在模拟器进入主菜单；通过 bootclasspath 注入 slim 基类与 OSHI 依赖避开模块冲突，helper 自动完成（<code>EmclOptiFine.kt</code>）；真机待验收。</div></li>
-      <li><span class="tag">P0</span><div><b>分享 / 打开方式导入</b>：已在 1.4.0 实现 VIEW / SEND intent，接收 .jar 到 mods 目录；<strong>待真机验收</strong>。</div></li>
-      <li><span class="tag">P0</span><div><b>正式签名</b>：1.4.0 候选包已使用 EMCL release 证书签名（SHA-256 de35eb8f…6afc41）；未上传公开 Release。</div></li>
-    </ul>
-    <p class="note" style="margin-top:12px">进度与已完成项见 <a href="./changelog.html">更新日志 / 路线图</a>。</p>
-  </section>
-
-  <section class="card">
-    <h2>1.4.0 候选构建新增</h2>
-    <ul>
-      <li>APK 打包完整 JRE 资源（jre / jre-21 / jre-new）与 Pojav 启动桥接。</li>
-      <li>资源对象优先使用 Mojang 官方 CDN，失败回退 BMCLAPI 镜像；24 路并发并支持断点续传（已缓存对象跳过）。</li>
-      <li>系统“打开方式”和“分享”接收 .jar：导入到 <code>.minecraft/mods</code>，同名文件自动编号，失败给出提示。</li>
-      <li>使用 EMCL 正式发布证书签名，版本名 1.4.0，versionCode 2026123101。</li>
-      <li>保留 Compose 界面、节日主页、版本安装、模组列表、Fabric API 与 Forge/OptiFine 入口。</li>
-      <li>已在 API 35 模拟器验证：APK 安装、首页启动、Java 运行时就绪、打开方式导入 .jar 到 mods、模组计数实时刷新、1.20.1 完整资源（3600/3600）离线主菜单、Forge 1.20.1-47.4.5、Forge + OptiFine HD U I6 主菜单、第三方 Yggdrasil 登录联调；真实文件管理器与真机/真实账号登录仍待验收。</li>
-      <li>当前不提供下载，也未创建公开 Release。</li>
+      <li><span class="tag">已验证</span><div>模拟器：Java 21 从 api.emcl.life 下载并安装；版本清单 936 个版本由 api.emcl.life 加载；多账户列表迁移与切换；Forge + OptiFine 1.20.1 主菜单（使用按需 Java 17 运行时）。</div></li>
+      <li><span class="tag">已验证</span><div>真机（用户手机，1.4.0 候选）：安装启动成功，首页显示 Java 运行时就绪。</div></li>
+      <li><span class="tag">待验证</span><div>真实 Microsoft / LittleSkin 登录、真机安装 1.4.1、真实文件管理器“打开方式”导入；首次安装版本时的大文件下载速度取决于网络。</div></li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>给已经安装旧版 1.3.1 的用户</h2>
+    <h2>给已经安装旧版的用户</h2>
     <ul>
-      <li>旧版使用调试签名，无法直接升级到 1.4.0 正式签名包；请等待新构建，并先备份重要实例与存档。</li>
-      <li>旧版未打包完整运行时，启动失败属于已知限制，不是你的设备问题。</li>
-      <li>安装包不会上架应用商店；包名仍为 <code>com.emcl.launcher</code>。</li>
+      <li>1.3.1 及更早版本使用调试签名，无法直接升级到正式签名包；请先备份重要实例与存档。</li>
+      <li>1.4.1 使用 EMCL 正式发布证书签名，包名 <code>com.emcl.launcher</code>；可直接覆盖 1.4.0 / 1.4.0-fix2 测试包。</li>
+      <li>安装包不会上架应用商店；如遇安装失败请先卸载旧版再安装。</li>
     </ul>
     <a class="btn ghost" href="./download.html">返回全部平台状态</a>
     <a class="btn ghost" href="./changelog.html">查看路线图</a>
@@ -83,7 +79,7 @@
 
   <section class="card">
     <h2>HarmonyOS 用户</h2>
-    <p class="note">HarmonyOS 4 及以下可兼容 Android APK，但 Android 下载当前同样暂停。HarmonyOS 5 / NEXT 需要使用 HAP，且必须由开发者自行签名；普通用户请先阅读 <a href="./harmony.html">鸿蒙签名指引</a>，不要直接安装未签名 HAP。</p>
+    <p class="note">HarmonyOS 4 及以下可兼容 Android APK；HarmonyOS 5 / NEXT 需要使用 HAP，且必须由开发者自行签名；普通用户请先阅读 <a href="./harmony.html">鸿蒙签名指引</a>，不要直接安装未签名 HAP。</p>
   </section>
 
   <p class="note">问题反馈：请附上 EMCL 设置页中的日志，或使用官网 <a href="./feedback/">反馈入口</a>。</p>
