@@ -896,7 +896,8 @@ function pageVersions() {
   return '<div class="section-toolbar"><div class="tabs">' +
     '<button class="tab ' + (state.versionTab === 'installed' ? 'active' : '') + '" data-action="vtab" data-value="installed">已安装</button>' +
     '<button class="tab ' + (state.versionTab === 'online' ? 'active' : '') + '" data-action="vtab" data-value="online">下载版本</button></div>' +
-    '<div class="spacer"></div><button class="btn btn-ghost" data-action="refresh-manifest" title="刷新版本清单">刷新</button>' +
+    '<div class="spacer"></div><button class="btn btn-soft" data-action="open-templates" title="按用途预置内存、GC、版本隔离与玩家类型">模板</button>' +
+    '<button class="btn btn-ghost" data-action="refresh-manifest" title="刷新版本清单">刷新</button>' +
     rowMenu('导入与修复', '<button data-action="import-folder">导入游戏文件夹</button>' +
       '<button data-action="import-modpack">导入整合包</button><button data-action="auto-repair-all">补全版本文件</button>') + '</div>' +
     (state.versionTab === 'installed' ? versionsInstalled() : versionsOnline());
@@ -3520,6 +3521,26 @@ async function handleAction(action, el) {
       });
       break;
     }
+    case 'open-templates': openInstanceTemplates(); break;
+    case 'apply-template': {
+      const tpl = INSTANCE_TEMPLATES.find((t) => t.id === dataset.template);
+      if (!tpl) { toast('未知模板', 'error'); break; }
+      try {
+        const patch = { playerType: tpl.playerType, maxMemory: tpl.maxMemory, minMemory: tpl.minMemory, gc: tpl.gc, isolation: tpl.isolation };
+        const res = await api.patchConfig(patch);
+        state.config = Object.assign({}, state.config, patch, (res && res.config) || {});
+        closeModal();
+        toast('已套用模板：' + tpl.title, 'success');
+        if (tpl.page === 'resources') {
+          state.downloadTab = tpl.tab || 'versions';
+          if (tpl.resourceKind) state.resourceKind = tpl.resourceKind;
+        }
+        setPage(tpl.page || 'resources');
+      } catch (e) {
+        toast('套用模板失败：' + (e.message || '未知错误'), 'error');
+      }
+      break;
+    }
     case 'light-multiplayer': openLightMultiplayerModal(); break;
     case 'saves-open': await openSavesModal(); break;
     case 'save-backup': {
@@ -4981,6 +5002,39 @@ function openLightMultiplayerModal() {
   openModal({
     title: '轻量联机（Terracotta / EasyTier）',
     desc: '不租服务器，也能和伙伴一起玩。',
+    body,
+    actions: [{ label: '关闭', action: 'close-modal' }]
+  });
+}
+
+const INSTANCE_TEMPLATES = [
+  {
+    id: 'vanilla', title: '原版生存', desc: '最新正式版、4GB 内存、G1GC；不启用版本隔离，适合只玩原版的玩家。',
+    playerType: 'vanilla', maxMemory: 4096, minMemory: 1024, gc: 'G1GC', isolation: false, page: 'resources', tab: 'versions'
+  },
+  {
+    id: 'modded', title: '模组整合', desc: '4GB 内存、G1GC、开启版本隔离；跳转到整合包页，导入或在线下载整合包。',
+    playerType: 'modded', maxMemory: 4096, minMemory: 1024, gc: 'G1GC', isolation: true, page: 'modpacks'
+  },
+  {
+    id: 'server', title: '服务器服主', desc: '开启版本隔离与 NBT/服务器功能；跳转到服务器页，添加或生成服务端。',
+    playerType: 'server', maxMemory: 4096, minMemory: 1024, gc: 'G1GC', isolation: true, page: 'servers'
+  },
+  {
+    id: 'creator', title: '资源 / 光影创作', desc: '2GB 内存、开启版本隔离；跳转到资源页搜索资源、光影和整合包。',
+    playerType: 'creator', maxMemory: 2048, minMemory: 512, gc: 'G1GC', isolation: true, page: 'resources', tab: 'resources', resourceKind: 'resourcepack'
+  }
+];
+
+function openInstanceTemplates() {
+  const body = '<div class="card"><div class="inline-note">按用途一键预置玩家类型、内存、GC 与版本隔离，然后跳转到对应的安装/管理页面。模板只修改启动器配置，不下载游戏本体；之后仍需要你选择或导入版本。</div>' +
+    '<div class="light-mp-grid template-grid">' + INSTANCE_TEMPLATES.map((t) =>
+      '<div class="light-mp-card"><b>' + esc(t.title) + '</b><span>' + esc(t.desc) + '</span>' +
+      '<div class="inline-actions"><button class="btn btn-soft btn-sm" data-action="apply-template" data-template="' + esc(t.id) + '">套用模板</button></div></div>').join('') +
+    '</div></div>';
+  openModal({
+    title: '实例模板',
+    desc: '选一个最接近你玩法的模板，之后再安装或导入具体版本。',
     body,
     actions: [{ label: '关闭', action: 'close-modal' }]
   });
