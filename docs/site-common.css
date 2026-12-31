@@ -312,3 +312,13 @@ html[data-theme="dark"] .device-card{background:var(--surface);border-color:var(
 html[data-theme="dark"] .device-card.muted{background:var(--surface-soft)}
 @media (max-width:900px){.device-grid{grid-template-columns:1fr}}
 
+
+/* P2: 使用说明线性阅读 + FAQ 搜索 */
+.guide-search{display:flex;gap:10px;align-items:center;margin:0 0 14px;flex-wrap:wrap}
+.guide-search input{flex:1;min-width:220px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:var(--ink,#16324c);font-size:12px;outline:none}
+.guide-search input:focus{border-color:#7FB6EA;box-shadow:0 0 0 3px rgba(47,127,209,.12)}
+.guide-search .guide-empty{color:var(--muted,#63788c);font-size:11px}
+.guide-pager{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12px}
+.guide-pager a{display:inline-flex;align-items:center;gap:6px;max-width:48%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:var(--ink,#16324c);font-weight:700}
+.guide-pager a:hover{border-color:#7FB6EA;text-decoration:none}
+@media(max-width:600px){.guide-pager a{max-width:100%;width:100%}}
