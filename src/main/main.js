@@ -1179,6 +1179,14 @@ function registerIpc() {
     }
   });
 
+  ipcMain.handle('content:trust', async (event, versionId) => {
+    try {
+      return await lockfile.trust(store.getConfig(), versionId);
+    } catch (e) {
+      return { ok: false, error: e.message || String(e) };
+    }
+  });
+
   ipcMain.handle('content:checkUpdates', async (event, versionId) => {
     try {
       const config = store.getConfig();

@@ -50,6 +50,7 @@ const state = {
   contentUpdatesError: '',
   contentUpdatesKey: '',
   contentUpdatesLocked: [],
+  contentTrust: null,
   modsData: null,
   modsLoading: false,
   modsError: '',
@@ -1342,6 +1343,16 @@ async function installRecommendation(slug) {
   await installResource(item.projectId, { project_id: item.projectId, title: item.title, slug: item.slug }, 'mod');
 }
 
+function contentTrustBadge(kind, name) {
+  const trust = state.contentTrust;
+  if (!trust) return '';
+  const item = trust.map && trust.map[kind + ':' + name];
+  if (!item) return '';
+  if (item.status === 'verified') return '<span class="trust-badge ok" title="与实例锁文件 SHA-256 一致">锁文件一致</span>';
+  if (item.status === 'changed') return '<span class="trust-badge warn" title="文件内容与实例锁文件不一致">与锁文件不一致</span>';
+  return '<span class="trust-badge muted" title="尚未记录在实例锁文件中；可导出锁文件固定当前版本">未在锁文件</span>';
+}
+
 function resourceInstalled(kindLabel) {
   if (state.contentLoading) return '<p class="inline-note">正在读取本地文件…</p>';
   if (state.contentError) return '<p class="inline-error" role="alert">' + esc(state.contentError) + '</p>';
@@ -1351,7 +1362,8 @@ function resourceInstalled(kindLabel) {
   return '<section class="local-content">' + sectionHeading('本地' + kindLabel, files.length + ' 项') +
     (files.length ? '<table class="data-table"><thead><tr><th>名称</th><th>大小</th><th>状态</th><th class="align-right">操作</th></tr></thead><tbody>' +
       files.map((f) => '<tr><td><strong>' + esc(f.name) + '</strong><span class="cell-detail">' + esc(f.filename) +
-        (f.world ? ' · ' + esc(f.world) : '') + '</span></td><td>' + bytes(f.size) + '</td><td>' + (f.isDir ? '目录' : f.enabled ? '已启用' : '已禁用') + '</td>' +
+        (f.world ? ' · ' + esc(f.world) : '') + '</span></td><td>' + bytes(f.size) + '</td><td>' + (f.isDir ? '目录' : f.enabled ? '已启用' : '已禁用') +
+        (!f.isDir ? ' ' + contentTrustBadge(state.resourceKind, f.name) : '') + '</td>' +
         '<td><div class="table-actions">' + (!f.isDir ? '<button class="btn btn-ghost btn-sm" data-action="toggle-content" data-kind="' + state.resourceKind +
         '" data-path="' + esc(f.path) + '" data-enabled="' + (f.enabled ? '0' : '1') + '">' + (f.enabled ? '禁用' : '启用') + '</button>' : '') +
         '<button class="btn btn-ghost btn-sm danger-text" data-action="remove-content" data-kind="' + state.resourceKind + '" data-path="' + esc(f.path) +
@@ -4467,6 +4479,14 @@ async function loadContent() {
     const res = await api.listContent(state.resourceKind, vid);
     if (!res.ok) throw new Error(res.error || '读取失败');
     state.contentData = res.data;
+    try {
+      const trust = await api.contentTrust(vid);
+      if (trust && trust.ok) {
+        const map = {};
+        for (const it of (trust.items || [])) map[it.kind + ':' + it.file] = it;
+        state.contentTrust = { hasLock: !!trust.hasLock, map };
+      } else state.contentTrust = null;
+    } catch { state.contentTrust = null; }
     if (state.resourceKind === 'datapack') {
       state.worlds = res.data.worlds || [];
       if (!state.worlds.some((w) => w.name === state.resourceWorld)) {

@@ -96,4 +96,24 @@ async function verifyLock(config, versionId, lockFile) {
   return result;
 }
 
-module.exports = { exportLock, verifyLock, collect, lockPath, KINDS };
+async function trust(config, versionId) {
+  const vid = versionId || config.lastVersionId;
+  const file = lockPath(config, vid);
+  let lock = null;
+  if (fs.existsSync(file)) {
+    try { lock = JSON.parse(await fsp.readFile(file, 'utf8')); } catch { lock = null; }
+  }
+  const { data } = await collect(config, vid);
+  const items = [];
+  for (const [kind, label] of KINDS) {
+    const expected = new Map(((lock && lock[kind]) || []).map((it) => [it.file, it.sha256]));
+    for (const item of (data[kind] || [])) {
+      let status = 'unverified';
+      if (expected.has(item.file)) status = expected.get(item.file) === item.sha256 ? 'verified' : 'changed';
+      items.push({ kind, label, file: item.file, status, inLock: expected.has(item.file) });
+    }
+  }
+  return { ok: true, hasLock: !!lock, items };
+}
+
+module.exports = { exportLock, verifyLock, collect, lockPath, KINDS, trust };
