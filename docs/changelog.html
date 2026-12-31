@@ -68,7 +68,7 @@
     <h1>更新日志与路线图</h1>
     <p class="lead">这里汇总稳定版版本号、更新摘要、已知问题和下一步计划。路线图不承诺具体日期；状态以实际发布和验收为准。</p>
     <div class="status" aria-label="当前通道状态">
-      <span class="pill ok">Windows 稳定版 1.27.00.04</span>
+      <span class="pill ok">Windows 稳定版 1.27.00.05</span>
       <span class="pill ok">macOS / Linux / Legacy 1.26.26.67</span>
       <span class="pill warn">安装包未签名</span>
       <span class="pill pause">Android 下载暂停</span>
@@ -76,6 +76,17 @@
     </div>
 
     <h2 class="section-title">稳定版更新</h2>
+
+    <article class="item" id="v1-27-00-05">
+      <div class="meta"><span class="tag">稳定版</span><b>1.27.00.05</b><span>2026-12-31</span></div>
+      <h2>内容完整性信任标识与锁定修复</h2>
+      <ul>
+        <li>本地模组/资源包/光影列表显示“锁文件一致 / 与锁文件不一致 / 未在锁文件”徽章，用于对照导出的实例锁文件确认完整性。</li>
+        <li>修复内容锁定文件名（是否带 `.jar`）与信任标识类型映射问题；锁定的内容会在检查更新时跳过，强制更新会被拒绝。</li>
+        <li>Windows 便携版更新到 1.27.00.05；macOS、Linux、Legacy 与特供版通道仍为 1.26.26.67。</li>
+      </ul>
+      <div class="links"><a href="./download.html">下载 1.27.00.05</a><a href="./guides/resources.html">资源指南</a></div>
+    </article>
 
     <article class="item" id="v1-27-00-04">
       <div class="meta"><span class="tag">稳定版</span><b>1.27.00.04</b><span>2026-12-31</span></div>

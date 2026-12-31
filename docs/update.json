@@ -1,13 +1,14 @@
 {
-    "version":  "1.27.00.04",
+    "version":  "1.27.00.05",
     "releaseDate":  "2026-12-31",
     "notes":  [
-                  "设置 → Java 与内存新增“推荐 JVM 预设”：按 MC 版本建议 Java / 内存 / GC，一键应用",
-                  "Windows 便携版 1.27.00.04；macOS / Linux / Legacy 通道仍为 1.26.26.67"
+                  "本地内容列表显示锁文件一致性：锁文件一致 / 不一致 / 未在锁文件",
+                  "修复内容锁定文件名与信任标识类型映射",
+                  "Windows 便携版 1.27.00.05；macOS / Linux / Legacy 通道仍为 1.26.26.67"
               ],
     "url":  "https://www.emcl.life/download.html",
-    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.04.exe",
-    "sha256":  "C3790189338AF30C82921E806769F622EEA5C11A1834F5818519EC23B0576562",
-    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.04.asar",
-    "asarSha256":  "84B2C5717078CEEE5DFF0AEEB16F20C0DA180055DB197DD4F6F0F839B0772AA8"
+    "downloadUrl":  "https://www.emcl.life/downloads/EMCL-Portable-1.27.00.05.exe",
+    "sha256":  "5A94E5472ACDDEC3364719646348628568629753E52FB3C143251BB12733F366",
+    "asarUrl":  "https://www.emcl.life/downloads/updates/app-1.27.00.05.asar",
+    "asarSha256":  "F573A4D2932C9C69AA5C291EE93C84DEEA446EB3D9698A4CF3B4EEBCA534A1AF"
 }
