@@ -2523,6 +2523,8 @@ function settingOption(title, hint, controls) {
 
 function pageSettings() {
   const c = state.config, java = state.java;
+  const jvmGame = gameVersionOf(currentVersionId());
+  const jvmPreset = window.EMCLJVM ? window.EMCLJVM.recommend(jvmGame) : null;
   const groups = [['game','游戏'],['runtime','Java 与内存'],['downloads','下载'],['appearance','外观'],['render','渲染'],['features','功能'],
     ...(isDeveloper() && c.featureDevTools !== false ? [['developer','开发者']] : []), ['about','关于']];
   const section = groups.some(([id]) => id === state.settingsSection) ? state.settingsSection : 'game';
@@ -2552,7 +2554,11 @@ function pageSettings() {
       '<input class="input" id="jvmArgs" value="' + esc(c.jvmArgs || '') + '" data-change="jvmArgs"></div>' +
       '<div class="field"><label for="gcSelect">垃圾回收器</label><select id="gcSelect" class="select" data-change="gc">' +
       ['G1GC','ZGC','SerialGC','ParallelGC',''].map((value) => '<option value="' + value + '"' + (c.gc === value ? ' selected' : '') + '>' +
-        (value || '跟随 JVM 默认') + '</option>').join('') + '</select></div></details>';
+        (value || '跟随 JVM 默认') + '</option>').join('') + '</select></div></details>' +
+      (jvmPreset ? '<section class="settings-section jvm-preset"><div class="option-title">推荐 JVM 预设</div>' +
+        '<div class="option-hint">' + esc(jvmPreset.reason) + '</div><div class="inline-actions">' +
+        '<button class="btn btn-soft" data-action="apply-jvm-preset">应用推荐</button>' +
+        '<span class="small">只修改内存、GC 与额外 JVM 参数，不更改 Java 路径</span></div></section>' : '');
   }
   if (section === 'downloads') content = '<h2 class="detail-title">下载</h2>' +
     settingOption('下载源', '版本清单与游戏文件的下载来源。', '<select class="select" data-change="downloadSource" aria-label="下载源">' +
@@ -2941,6 +2947,21 @@ function pageLogs() {
 async function handleAction(action, el) {
   const dataset = el.dataset || {};
   switch (action) {
+    case 'apply-jvm-preset': {
+      const preset = window.EMCLJVM ? window.EMCLJVM.recommend(gameVersionOf(currentVersionId())) : null;
+      if (!preset) { toast('无法识别当前 Minecraft 版本，未应用预设', 'error'); break; }
+      try {
+        const res = await api.patchConfig({ maxMemory: preset.maxMemory, minMemory: preset.minMemory, gc: preset.gc, jvmArgs: preset.jvmArgs });
+        state.config = Object.assign({}, state.config, {
+          maxMemory: preset.maxMemory, minMemory: preset.minMemory, gc: preset.gc, jvmArgs: preset.jvmArgs
+        }, (res && res.config) || {});
+        toast('已应用推荐：Java ' + preset.javaMajor + ' / ' + preset.maxMemory + ' MB / ' + preset.gc, 'success');
+        render();
+      } catch (e) {
+        toast('应用预设失败：' + (e.message || '未知错误'), 'error');
+      }
+      break;
+    }
     case 'settings-section':
       state.settingsSection = dataset.value;
       render();
